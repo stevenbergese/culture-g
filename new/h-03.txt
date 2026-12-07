@@ -1,0 +1,26 @@
+# Histoire : Temps modernes et Révolution
+2 | Quel navigateur portugais a lancé la première expédition de tour du monde, achevée en 1522 ? | Magellan | Vasco de Gama | Bartolomeu Dias | Pedro Álvares Cabral | Il est mort aux Philippines en 1521 ; Elcano a mené le voyage à son terme. | e🧭
+2 | Quel navigateur portugais a atteint l’Inde par la mer en 1498 ? | Vasco de Gama | Magellan | Christophe Colomb | Jacques Cartier | Il a contourné l’Afrique par le cap de Bonne-Espérance et abordé à Calicut. | m 11.25 75.78 IN z12
+2 | Quel moine allemand a lancé la Réforme protestante en 1517 ? | Martin Luther | Jean Calvin | Ulrich Zwingli | Érasme | Il a affiché quatre-vingt-quinze thèses contre la vente des indulgences. | e📜
+2 | En quelle année François Ier a-t-il remporté la bataille de Marignan ? | 1515 | 1415 | 1492 | 1598 | Cette victoire contre les Suisses lui ouvre le duché de Milan. | m 45.35 9.32 IT z6
+2 | Quel roi de France a signé l’édit de Nantes en 1598, qui accorde des droits aux protestants ? | Henri IV | Henri III | Louis XIII | François Ier | Louis XIV a révoqué cet édit en 1685. | m 47.22 -1.55 FR z6
+2 | Quel massacre de protestants a eu lieu à Paris en août 1572 ? | La Saint-Barthélemy | Les dragonnades | La Terreur | La Michelade | Il a débuté dans la nuit du 24 août, à l’occasion du mariage d’Henri de Navarre. | e🕯️
+1 | Quel roi de France est surnommé le Roi-Soleil ? | Louis XIV | Louis XIII | Louis XV | Louis XVI | Il a régné 72 ans, de 1643 à 1715, l’un des plus longs règnes de l’histoire. | e☀️
+3 | Dans quelle salle du château de Versailles l’Empire allemand a-t-il été proclamé, en 1871 ? | La galerie des Glaces | Le salon d’Hercule | La chambre du Roi | La salle du Jeu de paume | Le traité de Versailles y a été signé en 1919. | e🪞
+3 | Quels traités ont mis fin à la guerre de Trente Ans, en 1648 ? | Les traités de Westphalie | Les traités de Nimègue | Les traités d’Utrecht | Les traités de Vienne | Ils ont instauré un équilibre européen fondé sur la souveraineté des États. | m 51.96 7.63 DE z6
+3 | Quel roi d’Angleterre a été exécuté en 1649 ? | Charles Ier | Jacques II | Charles II | Henri VIII | Cromwell a ensuite dirigé la République anglaise. | e🪓
+1 | Quel roi d’Angleterre a rompu avec Rome et eu six épouses ? | Henri VIII | Édouard VI | Richard III | Georges III | Il a fondé l’Église d’Angleterre pour pouvoir répudier Catherine d’Aragon. | e💍
+3 | En quelle année l’Invincible Armada espagnole a-t-elle été défaite ? | 1588 | 1492 | 1571 | 1604 | Les tempêtes ont achevé ce que les navires anglais avaient commencé. | e🚢
+2 | Quel révolutionnaire surnommé l’Incorruptible a dirigé la Terreur ? | Robespierre | Danton | Marat | Saint-Just | Il est guillotiné le 9 thermidor an II, soit fin juillet 1794. | e🔪
+1 | Quel roi de France a été guillotiné le 21 janvier 1793 ? | Louis XVI | Louis XV | Charles X | Louis XVIII | Il avait été arrêté à Varennes en juin 1791, en tentant de fuir. | e💂
+3 | Quelle bataille de 1792 a vu les armées révolutionnaires arrêter les Prussiens ? | Valmy | Jemmapes | Fleurus | Wattignies | Goethe, présent, aurait dit : « De ce lieu date une époque nouvelle. » | m 49.08 4.77 FR z4
+2 | Quelle victoire de Napoléon, le 2 décembre 1805, est surnommée la bataille des Trois Empereurs ? | Austerlitz | Iéna | Wagram | Eylau | Il y bat les armées russe et autrichienne. | m 49.15 16.87 CZ z4
+2 | Quelle campagne de 1812 a détruit la Grande Armée de Napoléon ? | La campagne de Russie | La campagne d’Égypte | La campagne d’Espagne | La campagne d’Italie | Moscou incendiée, le froid et la faim ont brisé l’armée. | e❄️
+2 | Sur quelle île Napoléon est-il mort, en 1821 ? | Sainte-Hélène | L’île d’Elbe | La Corse | Malte | Cette île britannique est perdue au milieu de l’Atlantique Sud. | m -15.95 -5.7 - z25
+2 | Quel texte promulgué en 1804 a rassemblé le droit civil français ? | Le Code civil | La Charte | Le Concordat | Le Code pénal | On l’appelle aussi le Code Napoléon. | e📖
+3 | En quelle année l’esclavage a-t-il été définitivement aboli en France ? | 1848 | 1794 | 1815 | 1870 | Victor Schœlcher a fait adopter le décret d’abolition. | e⛓️
+1 | En quelle année les États-Unis ont-ils proclamé leur indépendance ? | 1776 | 1783 | 1789 | 1812 | La Déclaration a été rédigée surtout par Thomas Jefferson. | m 39.95 -75.15 US z6
+2 | Quel marquis français a combattu aux côtés de Washington pendant la guerre d’Indépendance américaine ? | La Fayette | Rochambeau | Lauzun | Mirabeau | Il est surnommé le héros des deux mondes. | e🎖️
+2 | Quel tsar a fondé Saint-Pétersbourg en 1703 ? | Pierre le Grand | Ivan le Terrible | Alexandre Ier | Nicolas Ier | Il voulait ouvrir la Russie sur l’Europe, face à la mer Baltique. | e⚓
+3 | Quel sultan ottoman, surnommé le Magnifique, a régné de 1520 à 1566 ? | Soliman Ier | Mehmed II | Selim Ier | Mourad IV | Son règne marque l’apogée de l’Empire ottoman. | e🌙
+2 | Quel pays est le berceau de la révolution industrielle, à la fin du XVIIIe siècle ? | Le Royaume-Uni | La France | L’Allemagne | Les États-Unis | La machine à vapeur de Watt y a transformé les usines et les transports. | e🏭

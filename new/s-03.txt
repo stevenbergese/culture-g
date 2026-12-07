@@ -1,0 +1,24 @@
+# Sciences : découvertes, médecine, Terre
+1 | Qui a mis au point l’ampoule électrique à incandescence utilisable commercialement ? | Thomas Edison | Nikola Tesla | Graham Bell | Alessandro Volta | Ses lampes à filament de carbone datent de 1879. | e💡
+2 | Qui a déposé le premier brevet du téléphone, en 1876 ? | Alexander Graham Bell | Thomas Edison | Samuel Morse | Guglielmo Marconi | Sa première phrase au téléphone s’adressait à son assistant, Thomas Watson. | e☎️
+2 | Qui a montré la nature électrique de la foudre avec un cerf-volant, en 1752 ? | Benjamin Franklin | Alessandro Volta | Michael Faraday | James Watt | Cette expérience l’a conduit à inventer le paratonnerre. | e🪁
+2 | Quel duo de chercheurs a proposé en 1953 la structure en double hélice de l’ADN ? | Watson et Crick | Mendel et Morgan | Pasteur et Koch | Hershey et Chase | Ils s’appuyaient notamment sur les clichés de diffraction de Rosalind Franklin. | e🧬
+3 | Quel savant a découvert les lois du mouvement des planètes, au début du XVIIe siècle ? | Johannes Kepler | Tycho Brahe | Galilée | Nicolas Copernic | Il a montré que les planètes décrivent des ellipses autour du Soleil. | e🪐
+3 | Quel physicien italien a inventé la première pile électrique, en 1800 ? | Alessandro Volta | Luigi Galvani | Galilée | Enrico Fermi | L’unité de tension électrique porte son nom. | e🔋
+2 | Quel médecin anglais a mis au point le premier vaccin, contre la variole, en 1796 ? | Edward Jenner | Louis Pasteur | Robert Koch | Alexander Fleming | Il avait remarqué que les trayeuses atteintes de la vaccine étaient protégées. | e💉
+3 | Quel médecin anglais a décrit la circulation du sang, en 1628 ? | William Harvey | Ambroise Paré | Galien | Andreas Vésale | Avant lui, on pensait que le foie fabriquait sans cesse du sang neuf. | e🫀
+2 | Quel savant de la Grèce antique est considéré comme le père de la médecine ? | Hippocrate | Galien | Avicenne | Archimède | Le serment d’Hippocrate sert encore de référence éthique aux médecins. | e⚕️
+3 | Quel physicien britannique a découvert l’électron en 1897 ? | J. J. Thomson | Ernest Rutherford | Niels Bohr | James Chadwick | Il a reçu le prix Nobel de physique en 1906. | e⚛️
+3 | Quel prêtre et astronome belge a proposé l’idée d’un « atome primitif », à l’origine du Big Bang ? | Georges Lemaître | Edwin Hubble | Fred Hoyle | George Gamow | Il a formulé cette hypothèse à la fin des années 1920. | e💥
+3 | Quelle couche de l’atmosphère contient la couche d’ozone ? | La stratosphère | La troposphère | La mésosphère | L’exosphère | Elle nous protège d’une grande partie des rayons ultraviolets du Soleil. | e☀️
+2 | Quelle échelle mesure la magnitude des séismes ? | L’échelle de Richter | L’échelle de Beaufort | L’échelle de Kelvin | L’échelle de Mohs | Elle est logarithmique : chaque degré multiplie l’énergie libérée par plus de trente. | e🏚️
+2 | Comment s’appelait le supercontinent qui rassemblait les terres émergées il y a 300 millions d’années ? | La Pangée | Gondwana | Rodinia | La Laurasie | Elle a commencé à se fragmenter il y a environ 200 millions d’années. | e🗺️
+3 | Quel scientifique allemand a proposé la dérive des continents, en 1912 ? | Alfred Wegener | Charles Lyell | Harry Hess | Eduard Suess | Il s’appuyait notamment sur l’emboîtement des côtes de l’Afrique et de l’Amérique du Sud. | e🧭
+3 | Quelle est la couche la plus épaisse de la Terre ? | Le manteau | La croûte | Le noyau externe | Le noyau interne | Il représente environ 84 % du volume de la planète. | e🌋
+2 | Quelle est la cause des saisons sur Terre ? | L’inclinaison de l’axe de la Terre | La distance au Soleil | La rotation de la Lune | Les taches solaires | La Terre est même plus proche du Soleil en janvier qu’en juillet. | e🍂
+1 | Qui a proposé la théorie de l’évolution par la sélection naturelle ? | Charles Darwin | Gregor Mendel | Jean-Baptiste Lamarck | Louis Pasteur | Il a publié « L’Origine des espèces » en 1859. | e🐢
+2 | Quel moine est considéré comme le père de la génétique ? | Gregor Mendel | Charles Darwin | Thomas Morgan | Francis Crick | Il a étudié l’hérédité en croisant des pois dans le jardin de son monastère. | e🌱
+2 | Quel chimiste français a énoncé « Rien ne se perd, rien ne se crée, tout se transforme » ? | Antoine Lavoisier | Louis Pasteur | Marcellin Berthelot | Pierre-Simon Laplace | Il a été guillotiné en 1794, pendant la Terreur. | e⚗️
+2 | Qui est considéré comme le père de la psychanalyse ? | Sigmund Freud | Carl Gustav Jung | Jacques Lacan | Ivan Pavlov | Il a publié « L’Interprétation des rêves » en 1899-1900. | e🛋️
+2 | Quel physicien français a découvert le polonium et le radium avec son épouse, en 1898 ? | Pierre Curie | Henri Becquerel | Paul Langevin | Jean Perrin | Il est mort en 1906, renversé par une voiture à cheval. | e🧪
+3 | Quel élément chimique est liquide à température ambiante, avec le mercure ? | Le brome | L’iode | Le chlore | Le soufre | Ce liquide brun-rouge dégage des vapeurs toxiques. | e🟤

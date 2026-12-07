@@ -1,0 +1,22 @@
+# Musique : classique, instruments, opéra
+1 | Combien de cordes compte une guitare classique ? | Six | Quatre | Huit | Douze | La guitare basse en compte généralement quatre. | e🎸
+1 | Combien de notes différentes compte la gamme de do majeur ? | Sept | Cinq | Huit | Douze | Do, ré, mi, fa, sol, la, si. | e🎵
+1 | Quel instrument à cordes se joue avec un archet et se tient sous le menton ? | Le violon | Le violoncelle | La contrebasse | La harpe | Ses quatre cordes sont accordées en quintes. | e🎻
+1 | Comment appelle-t-on la personne qui dirige un orchestre ? | Le chef d’orchestre | Le compositeur | Le soliste | Le luthier | Il utilise souvent une baguette. | e🪄
+1 | Quel compositeur autrichien, enfant prodige, a écrit « La Flûte enchantée » ? | Wolfgang Amadeus Mozart | Joseph Haydn | Franz Schubert | Gustav Mahler | Il a composé ses premières pièces à cinq ans. | e🎼
+1 | Quel opéra de Bizet met en scène une cigarière espagnole ? | Carmen | La Traviata | Tosca | Aïda | Il a été créé à Paris en 1875. | e🌹
+1 | Quel instrument est l’emblème de l’Écosse ? | La cornemuse | Le violon | La harpe | L’accordéon | Elle est composée d’une poche d’air et de plusieurs tuyaux. | m 56.5 -4.2 GB z10
+1 | Quel instrument a été inventé par le Belge Adolphe Sax ? | Le saxophone | La clarinette | Le hautbois | Le basson | Il est devenu l’un des instruments emblématiques du jazz. | e🎷
+1 | Comment appelle-t-on un morceau joué par un seul musicien ? | Un solo | Un duo | Un quatuor | Un chœur | Joué à deux, on parle de duo. | e🧍
+2 | Combien de touches compte un piano standard ? | 88 | 66 | 100 | 76 | Il compte 52 touches blanches et 36 touches noires. | e🎹
+2 | Quel compositeur français a écrit « Le Boléro », en 1928 ? | Maurice Ravel | Claude Debussy | Erik Satie | Georges Bizet | Le morceau répète le même thème en crescendo, sur un rythme de caisse claire. | e🥁
+2 | Quel compositeur français a écrit « Clair de lune » ? | Claude Debussy | Maurice Ravel | Erik Satie | Gabriel Fauré | La pièce fait partie de la « Suite bergamasque ». | e🌝
+2 | Dans quel pays est né l’opéra, à la fin du XVIe siècle ? | L’Italie | La France | L’Allemagne | L’Autriche | Il est né à Florence, vers 1600. | m 43.77 11.25 IT z6
+2 | Quel instrument jouait le jazzman Louis Armstrong ? | La trompette | Le saxophone | Le trombone | La clarinette | Surnommé Satchmo, il est né à La Nouvelle-Orléans. | e🎺
+2 | Quel ballet de Tchaïkovski se déroule la veille de Noël ? | Casse-Noisette | Le Lac des cygnes | La Belle au bois dormant | Roméo et Juliette | Il a été créé à Saint-Pétersbourg en 1892. | e🌰
+2 | Quel instrument à coulisse fait partie des cuivres ? | Le trombone | La trompette | Le basson | La clarinette | Son nom italien signifie « grosse trompette ». | e📯
+3 | Quel compositeur baroque, cantor à Leipzig, a écrit « La Passion selon saint Matthieu » ? | Johann Sebastian Bach | Georg Friedrich Haendel | Antonio Vivaldi | Georg Philipp Telemann | Il a aussi composé les « Concertos brandebourgeois ». | e⛪
+3 | Quel compositeur polonais est surnommé le « poète du piano » ? | Frédéric Chopin | Franz Liszt | Robert Schumann | Johannes Brahms | Il a passé la plus grande partie de sa vie d’adulte à Paris. | e🌃
+3 | Quel compositeur italien a écrit « La Traviata » et « Aïda » ? | Giuseppe Verdi | Giacomo Puccini | Gioachino Rossini | Vincenzo Bellini | Il est l’un des maîtres de l’opéra italien au XIXe siècle. | e🎟️
+3 | Quel compositeur américain a écrit « Rhapsody in Blue », en 1924 ? | George Gershwin | Leonard Bernstein | Aaron Copland | Cole Porter | L’œuvre mêle musique classique et jazz. | e🗽
+3 | Quel instrument à cordes pincées, en forme de triangle, compte jusqu’à 47 cordes ? | La harpe | La lyre | Le luth | Le banjo | La harpe de concert possède aussi sept pédales. | e😇

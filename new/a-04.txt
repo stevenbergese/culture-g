@@ -1,0 +1,21 @@
+# Arts & lettres : BD, manga, théâtre, poésie, peinture
+1 | Quel dessinateur belge a créé Tintin ? | Hergé | Goscinny | Morris | Peyo | Les aventures de Tintin ont débuté en 1929. | e🌙
+1 | Quel personnage est tombé dans la marmite de potion magique quand il était petit ? | Obélix | Astérix | Panoramix | Idéfix | Il est livreur de menhirs et adore les sangliers. | e🪨
+1 | Quel cow-boy de bande dessinée tire plus vite que son ombre ? | Lucky Luke | Blueberry | Buffalo Bill | Rantanplan | Il est le héros d’une série créée par Morris en 1946. | e🤠
+1 | De quelle couleur sont les Schtroumpfs ? | Bleus | Verts | Rouges | Jaunes | Ils ont été créés en 1958 par le dessinateur belge Peyo. | e🍄
+1 | Quel manga d’Akira Toriyama a pour héros Son Goku ? | Dragon Ball | Naruto | One Piece | Bleach | Le héros cherche les sept boules de cristal qui exaucent des vœux. | e🔮
+1 | Quel manga a pour héros Luffy, un garçon au chapeau de paille ? | One Piece | Fairy Tail | Naruto | Death Note | Il rêve de devenir le roi des pirates. | e👒
+1 | Dans quel pays est né le manga ? | Le Japon | La Corée du Sud | La Chine | Les États-Unis | Le mot a été popularisé au XIXe siècle par l’artiste Hokusai. | m 36 138 JP
+1 | Quel ballet de Tchaïkovski met en scène une princesse transformée en cygne ? | Le Lac des cygnes | Casse-Noisette | La Belle au bois dormant | Giselle | Il a été créé à Moscou en 1877. | e🩰
+1 | Comment appelle-t-on la personne qui écrit des pièces de théâtre ? | Un dramaturge | Un romancier | Un poète | Un scénariste | Molière et Shakespeare sont deux des plus célèbres. | e📝
+2 | Quel duo a créé Astérix, lancé en 1959 ? | René Goscinny et Albert Uderzo | Hergé et Edgar P. Jacobs | Morris et Peyo | Franquin et Jijé | La série est née dans le magazine Pilote. | e🐗
+2 | Quel peintre italien a réalisé « La Naissance de Vénus » ? | Botticelli | Raphaël | Titien | Giotto | Le tableau est exposé à la galerie des Offices, à Florence. | e🐚
+2 | Quel peintre romantique a réalisé « La Liberté guidant le peuple » ? | Eugène Delacroix | Théodore Géricault | Jacques-Louis David | Gustave Courbet | Le tableau évoque la révolution de juillet 1830. | e🚩
+2 | Quel peintre belge a écrit « Ceci n’est pas une pipe » sur l’une de ses toiles ? | René Magritte | Paul Delvaux | James Ensor | Hergé | Le tableau « La Trahison des images » date de 1929. | e🎩
+2 | Quel street artiste anonyme a fait se déchiqueter une toile en pleine vente aux enchères en 2018 ? | Banksy | Invader | JR | Shepard Fairey | La toile a été revendue plus cher en 2021 sous un nouveau titre. | e🐀
+2 | Quel poème japonais de trois vers compte cinq, sept puis cinq syllabes ? | Le haïku | Le sonnet | La ballade | Le tanka | Il évoque souvent une saison ou un instant de la nature. | e🎋
+3 | Quel dramaturge a écrit « En attendant Godot » ? | Samuel Beckett | Eugène Ionesco | Jean Genet | Harold Pinter | Il a reçu le prix Nobel de littérature en 1969. | e🌳
+3 | Quel dramaturge est l’auteur de « La Cantatrice chauve » ? | Eugène Ionesco | Samuel Beckett | Jean Anouilh | Jean Giraudoux | La pièce se joue au théâtre de la Huchette, à Paris, depuis 1957. | e🎭
+3 | Quel peintre américain pratiquait le « dripping » ? | Jackson Pollock | Mark Rothko | Andy Warhol | Edward Hopper | Il posait ses toiles au sol et y faisait couler la peinture. | e💦
+3 | Quel peintre a réalisé « La Mort de Marat » en 1793 ? | Jacques-Louis David | Eugène Delacroix | Théodore Géricault | Jean-Auguste-Dominique Ingres | Il deviendra ensuite le premier peintre de Napoléon. | e🛁
+3 | Quel peintre naïf, surnommé le Douanier, a peint des jungles sans quitter la France ? | Henri Rousseau | Paul Gauguin | Georges Seurat | Paul Signac | Il s’inspirait des plantes du Jardin des plantes de Paris. | e🌴

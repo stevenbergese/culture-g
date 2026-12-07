@@ -1,0 +1,2151 @@
+<title>Culture G</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+  /* Mise en page : une colonne étroite. Accueil (points, niveau, modes, historique, thèmes, statistiques),
+     thème, historique (liste ou graphique), puis une question par écran avec minuteur, l'image et
+     l'explication sous les choix. Dix segments en haut servent de progression puis de frise des résultats.
+     La couleur garde un sens : vert = juste ou bon résultat, rouge = faux ou résultat faible, ambre = entre les deux (seuils de 70 % et de 50 %).
+     Le reste est en encre et en gris ; les emojis (Twemoji) illustrent les thèmes et les modes de jeu. */
+  :root {
+    --bg: #F6F7F9; --surface: #FFFFFF; --ink: #101216; --ink-2: #5A606B;
+    --line: #DADDE3; --edge: #C2C7D0;
+    --good: #0F6B37; --good-bg: #E2F3E9; --bad: #B3261E; --bad-bg: #FBE6E4; --warn: #9C5A00; --warn-bg: #FBF0DB;
+    --sea: #E3E8F0; --land: #C9D0DB; --tile: #EDEFF3; --shadow: rgba(16, 18, 22, 0.14);
+    --font: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0D0F13; --surface: #161920; --ink: #F2F3F5; --ink-2: #98A0AC; --line: #2A2F38; --edge: #3A404B;
+      --good: #52C98A; --good-bg: #10291C; --bad: #FF8F86; --bad-bg: #341618; --warn: #F0B54A; --warn-bg: #2D2310;
+      --sea: #12161D; --land: #2A3140; --tile: #1B1F27; --shadow: rgba(0, 0, 0, 0.5); color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0D0F13; --surface: #161920; --ink: #F2F3F5; --ink-2: #98A0AC; --line: #2A2F38; --edge: #3A404B;
+    --good: #52C98A; --good-bg: #10291C; --bad: #FF8F86; --bad-bg: #341618; --warn: #F0B54A; --warn-bg: #2D2310;
+    --sea: #12161D; --land: #2A3140; --tile: #1B1F27; --shadow: rgba(0, 0, 0, 0.5); color-scheme: dark;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 400 1rem/1.5 var(--font); -webkit-font-smoothing: antialiased;
+    padding-block: 20px 48px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  main { max-width: 34rem; margin-inline: auto; }
+  .top { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; min-height: 28px; }
+  .brand { font-weight: 600; letter-spacing: -0.01em; }
+  .back { font: inherit; font-weight: 600; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer; }
+  .count { color: var(--ink-2); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+  .track { display: grid; grid-template-columns: repeat(var(--n, 10), 1fr); gap: 4px; margin: 12px 0 0; padding: 0; list-style: none; }
+  .track li { height: 5px; border-radius: 3px; background: var(--line); }
+  .track li.now { background: var(--ink); }
+  .track li.ok { background: var(--good); }
+  .track li.ko { background: var(--bad); }
+
+  .pts { margin: 40px 0 0; font-size: clamp(3.25rem, 17vw, 4.75rem); line-height: 1; font-weight: 600; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
+  .pts small { font-size: 1rem; font-weight: 500; letter-spacing: 0; color: var(--ink-2); }
+  .lvl-line { margin: 8px 0 0; color: var(--ink-2); font-size: 0.9375rem; font-weight: 500; }
+  .modes { display: grid; gap: 10px; margin-top: 28px; }
+  .mode { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: center; column-gap: 14px; width: 100%; padding: 14px 16px; text-align: left; font: inherit; color: var(--ink); background: var(--surface); border: 1.5px solid var(--edge); border-radius: 14px; cursor: pointer; transition: border-color 0.15s; -webkit-tap-highlight-color: transparent; }
+  .mode:disabled { opacity: 0.5; cursor: default; }
+  .m-ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--tile); }
+  .m-ico .emo { width: 26px; height: 26px; margin: 0; vertical-align: 0; }
+  .m-body { display: grid; gap: 2px; min-width: 0; }
+  .m-t { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
+  .m-d { color: var(--ink-2); font-size: 0.9375rem; }
+  .m-body .meter { margin-top: 8px; }
+  .m-body .m-s { font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+  /* Emojis Twemoji : un petit pictogramme devant les thèmes et les modes de jeu */
+  .emo { display: inline-block; flex: none; width: 1.2em; height: 1.2em; margin-right: 0.45em; vertical-align: -0.22em; }
+  .emo svg { display: block; width: 100%; height: 100%; }
+  .pts .emo { width: 0.85em; height: 0.85em; margin-right: 0.3em; vertical-align: -0.08em; }
+  .cat .emo, .fcat .emo { width: 1.35em; height: 1.35em; margin-right: 0.5em; vertical-align: -0.32em; }
+  .muted { margin: 14px 0 0; color: var(--ink-2); font-size: 0.875rem; }
+  .credit { margin: 28px 0 0; color: var(--ink-2); font-size: 0.75rem; line-height: 1.5; }
+
+  /* Listes (thèmes, historique) et cartes de statistiques */
+  h2.sec { margin: 36px 0 10px; color: var(--ink-2); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; }
+  .list { margin: 0; padding: 0; list-style: none; background: var(--surface); border: 1.5px solid var(--edge); border-radius: 14px; overflow: hidden; }
+  .list.gap { margin-top: 10px; }
+  .row { display: block; width: 100%; padding: 13px 16px 12px; text-align: left; font: inherit; color: var(--ink); background: none; border: 0; border-top: 1px solid var(--line); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .list > .row:first-child { border-top: 0; }
+  @media (hover: hover) { .row:hover { background: var(--bg); } }
+  .r-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .r-name { font-weight: 500; }
+  .r-pct { flex: none; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .r-sub { display: flex; align-items: center; gap: 12px; margin-top: 9px; }
+  .meter { flex: 1; height: 5px; border-radius: 3px; background: var(--line); overflow: hidden; }
+  .meter i { display: block; height: 100%; border-radius: 3px; background: var(--ink); }
+  .meter.wide { flex: none; width: 100%; height: 6px; margin: 12px 0 8px; }
+  .r-n { flex: none; min-width: 5ch; text-align: right; color: var(--ink-2); font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+  .chev { color: var(--ink-2); font-weight: 400; }
+
+  .card { background: var(--surface); border: 1.5px solid var(--edge); border-radius: 14px; padding: 2px 18px; }
+  .blk { padding: 18px 0; border-top: 1px solid var(--line); }
+  .card > .blk:first-child { border-top: 0; }
+  .blk h3 { margin: 0 0 8px; color: var(--ink-2); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; }
+  .big { margin: 0; font-size: 1.375rem; line-height: 1.25; font-weight: 600; letter-spacing: -0.015em; }
+  .sub { margin: 4px 0 0; color: var(--ink-2); font-size: 0.9375rem; text-wrap: pretty; }
+  .note { margin: 0; padding: 14px 0 16px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 0.75rem; line-height: 1.5; }
+  .gauge { position: relative; height: 4px; margin: 26px 8px 34px; border-radius: 2px; background: var(--line); }
+  .gauge .avg { position: absolute; left: 50%; top: -7px; width: 2px; height: 18px; margin-left: -1px; border-radius: 1px; background: var(--ink-2); }
+  .gauge .avg-l { position: absolute; left: 50%; top: 18px; transform: translateX(-50%); color: var(--ink-2); font-size: 0.6875rem; white-space: nowrap; }
+  .gauge .me { position: absolute; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 3px var(--surface); }
+  .pair { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 28px; margin: 0; }
+  .pair b { font-size: 1.75rem; font-weight: 600; letter-spacing: -0.03em; }
+  .pair small { color: var(--ink-2); font-size: 0.9375rem; font-weight: 500; }
+
+  /* Historique : résumé, bascule liste/graphique, graphique */
+  .sum { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+  .sum div { padding: 12px 14px; background: var(--surface); border: 1.5px solid var(--edge); border-radius: 12px; }
+  .sum b { display: block; font-size: 1.375rem; line-height: 1.25; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .sum span { color: var(--ink-2); font-size: 0.75rem; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 16px; padding: 4px; background: var(--line); border-radius: 12px; }
+  .seg button { min-height: 40px; font: inherit; font-weight: 500; color: var(--ink-2); background: none; border: 0; border-radius: 9px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .seg button[aria-pressed="true"] { color: var(--ink); background: var(--surface); box-shadow: 0 0 0 1px var(--edge); }
+  .seg button:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+  #hlist { margin-top: 16px; }
+  .hrow { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 12px 16px; border-top: 1px solid var(--line); }
+  #hlist > .hrow:first-child { border-top: 0; }
+  .hrow > div { display: grid; gap: 1px; min-width: 0; }
+  .hrow > div:last-child { text-align: right; flex: none; }
+  .hrow b { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .hrow span { color: var(--ink-2); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 16px 0 0; color: var(--ink-2); font-size: 0.8125rem; }
+  .key-l { display: inline-block; width: 16px; height: 0; margin-right: 7px; vertical-align: middle; border-top: 2px solid var(--ink); }
+  .key-l.avg { border-top-color: var(--ink-2); border-top-style: dashed; }
+  .key-l.reg { border-top-width: 3px; border-top-style: dotted; }
+  .chart { position: relative; margin-top: 10px; padding: 14px 8px 8px; background: var(--surface); border: 1.5px solid var(--edge); border-radius: 14px; }
+  .chart:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .chart svg { display: block; max-width: 100%; touch-action: pan-y; }
+  .gl { stroke: var(--line); stroke-width: 1px; }
+  .al { fill: var(--ink-2); font: 500 11px var(--font); font-variant-numeric: tabular-nums; }
+  .vl { fill: var(--ink); font: 600 12px var(--font); font-variant-numeric: tabular-nums; }
+  .ln { fill: none; stroke-width: 2px; stroke-linejoin: round; stroke-linecap: round; }
+  .ln.me { stroke: var(--ink); }
+  .ln.avg { stroke: var(--ink-2); stroke-dasharray: 5 4; }
+  .ln.reg { stroke: var(--ink); stroke-width: 2.5px; stroke-dasharray: 0.1 6.5; }
+  .dot { fill: var(--ink); stroke: var(--surface); stroke-width: 2px; }
+  .dot2 { fill: var(--surface); stroke: var(--ink-2); stroke-width: 2px; }
+  .cross { stroke: var(--edge); stroke-width: 1px; }
+  .tip { position: absolute; z-index: 2; min-width: 168px; padding: 9px 12px; pointer-events: none; background: var(--surface); border: 1px solid var(--edge); border-radius: 10px; box-shadow: 0 6px 18px var(--shadow); font-size: 0.8125rem; line-height: 1.45; }
+  .tip div { display: flex; align-items: baseline; gap: 0; }
+  .tip .t-h { color: var(--ink-2); margin-bottom: 2px; }
+  .tip b { font-weight: 600; margin-right: 4px; font-variant-numeric: tabular-nums; }
+  .tip .t-r { color: var(--ink-2); }
+  #trend { margin-top: 14px; }
+  #tr-none { margin-top: 12px; }
+
+  #game, #end, #catv, #qlv, #lnv, #histv, #favv, #bkv, #rcv, #bil { margin-top: 22px; }
+  .timer { display: flex; align-items: center; gap: 12px; }
+  .bar { flex: 1; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 100%; background: var(--ink); transition: width 0.1s linear; }
+  .timer b { min-width: 2ch; text-align: right; font-size: 0.9375rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .timer.low .bar i { background: var(--bad); }
+  .timer.low b { color: var(--bad); }
+  .cat { margin: 26px 0 0; color: var(--ink-2); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; }
+  #end .cat, #catv .cat, #qlv .cat, #lnv .cat, #histv .cat, #favv .cat, #bkv .cat, #rcv .cat, #bil .cat { margin-top: 0; }
+  .q { margin: 10px 0 24px; font-size: clamp(1.4rem, 5.4vw, 1.75rem); line-height: 1.22; font-weight: 600; letter-spacing: -0.015em; text-wrap: balance; outline: none; }
+  .choices { display: grid; gap: 8px; }
+  .choice { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 54px; padding: 12px 16px; text-align: left; font: inherit; color: var(--ink); background: var(--surface); border: 1.5px solid var(--edge); border-radius: 12px; cursor: pointer; transition: border-color 0.15s, background-color 0.15s; -webkit-tap-highlight-color: transparent; }
+  .choice:disabled { cursor: default; }
+  .key { flex: none; width: 1.25rem; color: var(--ink-2); font-size: 0.875rem; font-weight: 600; }
+  .txt { flex: 1; min-width: 0; overflow-wrap: break-word; }
+  .mark { flex: none; width: 16px; height: 16px; display: grid; place-items: center; }
+  @media (hover: hover) { .choice:not(:disabled):hover, .mode:not(:disabled):hover { border-color: var(--ink); } }
+  .choice:not(:disabled):active { background: var(--bg); }
+  .choice.good { border-color: var(--good); background: var(--good-bg); }
+  .choice.good .mark { color: var(--good); }
+  .choice.bad { border-color: var(--bad); background: var(--bad-bg); }
+  .choice.bad .mark { color: var(--bad); }
+  .choice.gone { display: none; }
+
+  .verdict { margin-top: 18px; scroll-margin-bottom: 24px; }
+  .v { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; }
+  .v.good, .pt.good { color: var(--good); }
+  .v.bad { color: var(--bad); }
+  .pt { margin: 2px 0 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .pt.bad { color: var(--ink-2); font-weight: 500; }
+  .pd { margin: 0; color: var(--ink-2); font-size: 0.8125rem; }
+  .pic { position: relative; margin: 14px 0 0; aspect-ratio: 2 / 1; max-height: 230px; width: 100%; border-radius: 12px; overflow: hidden; background: var(--sea); display: grid; place-items: center; }
+  .pic.tile { background: var(--tile); }
+  .pic .map { display: block; width: 100%; height: 100%; }
+  .land { fill: var(--land); stroke: var(--sea); stroke-width: 0.6px; vector-effect: non-scaling-stroke; }
+  .land.hit { fill: var(--ink); }
+  .pin { fill: var(--surface); stroke: var(--ink); stroke-width: 2.5px; vector-effect: non-scaling-stroke; }
+  .glyph { width: 32%; aspect-ratio: 1; }
+  .glyph.flag { width: min(46%, 220px); aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 1px var(--edge); }
+  .glyph svg { display: block; width: 100%; height: 100%; }
+  .chip { position: absolute; right: 10px; bottom: 10px; width: 40px; height: 30px; border-radius: 5px; overflow: hidden; box-shadow: 0 0 0 1.5px var(--surface); }
+  .chip svg { display: block; width: 100%; height: 100%; }
+  .why { margin: 12px 0 0; max-width: 60ch; font-size: 0.9375rem; line-height: 1.55; }
+  .why b { font-weight: 600; }
+  .btn { display: block; width: 100%; min-height: 52px; margin-top: 18px; padding: 12px 16px; font: inherit; font-weight: 600; color: var(--bg); background: var(--ink); border: 0; border-radius: 12px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .btn.ghost { color: var(--ink); background: transparent; border: 1.5px solid var(--edge); margin-top: 10px; }
+  @media (hover: hover) { .btn:hover { opacity: 0.88; } }
+  .btn:focus-visible, .choice:focus-visible, .mode:focus-visible, .back:focus-visible, .row:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .score { margin: 14px 0 0; font-size: clamp(4.5rem, 24vw, 7rem); line-height: 1; font-weight: 600; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+  .score small { font-size: 0.4em; font-weight: 500; letter-spacing: -0.02em; color: var(--ink-2); }
+  .lead { margin: 10px 0 0; font-size: 1.0625rem; }
+  .gain { margin: 18px 0 0; font-size: 1.25rem; font-weight: 600; color: var(--good); font-variant-numeric: tabular-nums; }
+  .cmp { display: grid; grid-template-columns: 1fr auto auto; gap: 8px 24px; align-items: baseline; margin-top: 22px; padding: 14px 18px; background: var(--surface); border: 1.5px solid var(--edge); border-radius: 14px; font-variant-numeric: tabular-nums; }
+  .cmp .h { color: var(--ink-2); font-size: 0.75rem; text-align: right; }
+  .cmp b { font-weight: 600; text-align: right; }
+  .cmp .e { color: var(--ink-2); text-align: right; }
+  .cmp .l { color: var(--ink-2); }
+  .cmp .n { grid-column: 1 / -1; margin-top: 2px; padding-top: 10px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 0.75rem; line-height: 1.4; }
+  .ever { margin: 12px 0 0; font-weight: 600; text-wrap: balance; }
+  .lvbox { margin-top: 22px; padding: 16px 18px; background: var(--surface); border: 1.5px solid var(--edge); border-radius: 14px; }
+  .up { margin: 0 0 6px; color: var(--good); font-weight: 600; }
+  .sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  /* Objectif du jour, révision, favoris, récapitulatif de série */
+  .goal { margin-top: 10px; }
+  .goal .lvl-line { margin: 0; font-size: 0.875rem; }
+  .goal .meter { height: 4px; margin-top: 8px; }
+  .star { display: inline-flex; align-items: center; gap: 8px; margin: 12px 0 0; padding: 8px 0; font: inherit; font-size: 0.9375rem; font-weight: 500; color: var(--ink-2); background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .star svg { flex: none; width: 18px; height: 18px; fill: none; }
+  .star[aria-pressed="true"] { color: var(--ink); }
+  .star[aria-pressed="true"] svg { fill: currentColor; }
+  .star:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 6px; }
+  @media (hover: hover) { .star:hover { color: var(--ink); } }
+  .cmp.rv { grid-template-columns: 1fr auto; }
+  .rq { font-weight: 600; text-wrap: pretty; }
+  .ra { font-weight: 500; }
+  .rx { color: var(--ink-2); font-size: 0.9375rem; line-height: 1.55; }
+  .rrow { border-top: 1px solid var(--line); }
+  .list > .rrow:first-child { border-top: 0; }
+  .rrow summary, .qsum { display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; list-style: none; -webkit-tap-highlight-color: transparent; }
+  .rrow summary { cursor: pointer; }
+  .rrow summary::-webkit-details-marker { display: none; }
+  .rrow summary::after { content: "›"; flex: none; color: var(--ink-2); line-height: 1.5; transition: transform 0.15s; }
+  .rrow[open] summary::after { transform: rotate(90deg); }
+  .rrow summary:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+  .rrow .mk { flex: none; display: grid; place-items: center; width: 16px; height: 24px; }
+  .rrow .mk.good { color: var(--good); }
+  .rrow .mk.bad { color: var(--bad); }
+  .rrow .mk.old { color: var(--ink-2); }
+  .rrow .mk.new { color: var(--edge); }
+  .rrow .rq { flex: 1; min-width: 0; font-weight: 500; }
+  .rrow .rp { flex: none; color: var(--ink-2); font-size: 0.8125rem; line-height: 1.85; font-variant-numeric: tabular-nums; }
+  .rbody { padding: 0 16px 14px 44px; }
+  .rbody p { margin: 0; }
+  .rbody .rw { margin-top: 2px; color: var(--ink-2); font-size: 0.875rem; }
+  .rbody .rx { margin-top: 8px; }
+  .frow { padding: 14px 16px 6px; border-top: 1px solid var(--line); }
+  .list > .frow:first-child { border-top: 0; }
+  .frow p { margin: 0; }
+  .frow .fcat { color: var(--ink-2); font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; }
+  .frow .rq { margin-top: 4px; }
+  .frow .ra { margin-top: 6px; }
+  .frow .rx { margin-top: 4px; }
+  /* Toutes les questions d'un thème : barre juste / fausse / inédite, filtres, lignes en surbrillance */
+  #ql-list > h2.sec { margin-top: 26px; }
+  .stack { display: flex; gap: 2px; height: 8px; margin-top: 16px; border-radius: 4px; overflow: hidden; background: var(--line); }
+  .stack.sm { height: 6px; margin-top: 8px; border-radius: 3px; }
+  .stack i { display: block; height: 100%; min-width: 0; }
+  .stack i.ok { background: var(--good); }
+  .stack i.ko { background: var(--bad); }
+  .stack i.old { background: var(--ink-2); }
+  .stack i.new { background: transparent; }
+  .flts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+  .flts.five { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .flt { display: grid; gap: 1px; justify-items: start; min-width: 0; padding: 9px 10px 8px; font: inherit; text-align: left; color: var(--ink-2); background: var(--surface); border: 1.5px solid var(--edge); border-radius: 12px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .flt b { font-size: 1.25rem; line-height: 1.25; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .flt span { font-size: 0.75rem; line-height: 1.3; }
+  .flt.ok b { color: var(--good); }
+  .flt.ko b { color: var(--bad); }
+  .flt[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+  .flt.ok[aria-pressed="true"] { background: var(--good-bg); border-color: var(--good); box-shadow: 0 0 0 1px var(--good); }
+  .flt.ko[aria-pressed="true"] { background: var(--bad-bg); border-color: var(--bad); box-shadow: 0 0 0 1px var(--bad); }
+  .flt:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  @media (hover: hover) { .flt:hover { border-color: var(--ink-2); } }
+  .qrow.ok { background: var(--good-bg); box-shadow: inset 3px 0 0 var(--good); }
+  .qrow.ko { background: var(--bad-bg); box-shadow: inset 3px 0 0 var(--bad); }
+  .qrow.old { background: var(--tile); box-shadow: inset 3px 0 0 var(--ink-2); }
+  .qrow.new .rq { color: var(--ink-2); font-weight: 400; }
+  .rbody .rn { margin-top: 2px; color: var(--ink-2); font-size: 0.8125rem; }
+  /* Seuils de couleur : vert à partir de 70 %, rouge sous 50 %, ambre entre les deux */
+  .meter i.good { background: var(--good); }
+  .meter i.warn { background: var(--warn); }
+  .meter i.bad { background: var(--bad); }
+  .gauge .me.good { background: var(--good); }
+  .gauge .me.warn { background: var(--warn); }
+  .gauge .me.bad { background: var(--bad); }
+  .t-good, .hrow span.t-good { color: var(--good); }
+  .t-warn, .hrow span.t-warn { color: var(--warn); }
+  .t-bad, .hrow span.t-bad { color: var(--bad); }
+  .hrow span.t-good, .hrow span.t-warn, .hrow span.t-bad { font-weight: 500; }
+  /* Révision continue : bouton Finir et barre de progression pleine. Courbes Inédites / Aléatoire / Mixte. Moyenne générale en direct.
+     Banque de questions, fiches « En savoir plus », bilan de session. */
+  .right { display: flex; align-items: baseline; gap: 14px; }
+  .finish { font: inherit; font-size: 0.875rem; font-weight: 600; color: var(--ink); background: var(--surface); border: 1.5px solid var(--edge); border-radius: 999px; padding: 3px 14px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .finish:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  @media (hover: hover) { .finish:hover { border-color: var(--ink); } }
+  .track.solid { display: flex; gap: 2px; }
+  .track.solid li { min-width: 0; }
+  .track.solid li.rest { background: var(--line); }
+  .seg.three { grid-template-columns: repeat(3, 1fr); }
+  .key-d { display: inline-block; width: 11px; height: 11px; margin-right: 6px; vertical-align: -1px; border-radius: 50%; background: var(--ink); border: 2px solid var(--ink); }
+  .key-d.rand { margin-left: 12px; background: var(--surface); }
+  .dot.rand { fill: var(--surface); stroke: var(--ink); }
+  .pavg { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin: 12px 0 0; padding-top: 12px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+  .pavg b { color: var(--ink); font-weight: 600; }
+  .pavg .v-t { font-weight: 600; }
+  .pavg.flat { margin-top: 16px; padding-top: 0; border-top: 0; font-size: 0.9375rem; }
+  .fld { display: block; width: 100%; min-height: 46px; margin-top: 16px; padding: 10px 14px; font: inherit; color: var(--ink); background-color: var(--surface); border: 1.5px solid var(--edge); border-radius: 12px; -webkit-appearance: none; appearance: none; }
+  .fld::placeholder { color: var(--ink-2); opacity: 1; }
+  .fld:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  @media (max-width: 380px) { .selrow .fld { font-size: 14px; padding-left: 12px; padding-right: 28px; background-position: right 11px center; } #bk-seg button { font-size: 13px; padding: 0 4px; } }
+  .selrow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 8px; }
+  .selrow .fld { margin-top: 8px; padding-right: 34px; text-overflow: ellipsis; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%238A919D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5l4.5 4.5 4.5-4.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
+  #bk-list > h2.sec { margin-top: 26px; }
+  .bq { flex: 1; min-width: 0; display: grid; gap: 4px; }
+  .brow .rq { font-weight: 500; }
+  .bsub { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .sans { min-width: 0; color: var(--good); font-weight: 600; font-size: 0.9375rem; overflow-wrap: anywhere; }
+  .rl { flex: none; margin-left: auto; color: var(--ink-2); font-size: 0.75rem; }
+  .bans { display: none; margin: 0 0 8px; color: var(--good); font-weight: 600; }
+  #bk-list.hide .sans { display: none; }
+  #bk-list.hide .bans { display: block; }
+  .brow .rbody { padding: 0 16px 14px; }
+  .brow .pic { margin: 10px 0 0; }
+  .brow .rx { margin-top: 10px; }
+  .ln-i { margin: 14px 0 0; max-width: 62ch; font-size: 0.9375rem; line-height: 1.6; text-wrap: pretty; }
+  .tl { display: grid; grid-template-columns: 6.25rem minmax(0, 1fr); gap: 4px 14px; padding: 12px 16px; border-top: 1px solid var(--line); font-size: 0.9375rem; line-height: 1.5; }
+  .tl b { font-weight: 600; font-variant-numeric: tabular-nums; }
+  @media (max-width: 360px) { .tl { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+  .nt { padding: 12px 16px; border-top: 1px solid var(--line); font-size: 0.9375rem; line-height: 1.5; }
+  .nt p { margin: 0; }
+  .nt b { font-weight: 600; }
+  .list > .tl:first-child, .list > .nt:first-child { border-top: 0; }
+  a.row { text-decoration: none; }
+  .src-t { display: block; margin-top: 3px; color: var(--ink-2); font-size: 0.8125rem; line-height: 1.4; }
+  .srow { padding: 13px 16px 12px; border-top: 1px solid var(--line); }
+  .list > .srow:first-child { border-top: 0; }
+  .bl-d { margin-top: 0; }
+  /* Hors ligne et sauvegarde */
+  #svv { margin-top: 22px; }
+  #svv .cat { margin-top: 0; }
+  #svv h2.sec { margin-top: 32px; }
+  #svv h2.sec + .btn { margin-top: 0; }
+  #svv p + .btn { margin-top: 16px; }
+  #svv .btn:disabled { opacity: 0.45; cursor: default; }
+  a.btn { display: flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; }
+  .msg { margin: 10px 0 0; color: var(--ink-2); font-size: 0.875rem; line-height: 1.45; text-wrap: pretty; }
+  .warnbox { margin: 16px 0 0; padding: 12px 14px; color: var(--warn); background: var(--warn-bg); border-radius: 12px; font-size: 0.875rem; font-weight: 500; line-height: 1.45; }
+  .fld.area { min-height: 92px; resize: vertical; font: 400 0.8125rem/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+  /* Application installée : bandeau (aide à l'installation sur iPhone, mise à jour prête) */
+  .note { display: flex; align-items: center; gap: 8px; margin: 16px 0 0; padding: 6px 6px 6px 14px; background: var(--surface); border: 1.5px solid var(--edge); border-radius: 12px; font-size: 0.9375rem; line-height: 1.45; }
+  .note p { flex: 1; min-width: 0; margin: 0; padding: 6px 0; text-wrap: pretty; }
+  .note .nw { white-space: nowrap; }
+  .note .shr { display: inline-block; width: 1.1em; height: 1.1em; margin: 0 0.3em; vertical-align: -0.2em; }
+  .note-b { flex: none; min-width: 44px; min-height: 44px; padding: 0 14px; font: inherit; font-weight: 600; color: var(--ink); background: var(--tile); border: 0; border-radius: 9px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  /* iPhone : un champ sous 16 px fait zoomer la page à la sélection ; le double-tap ne doit pas zoomer entre deux réponses */
+  @supports (-webkit-touch-callout: none) { .fld, .fld.area, .selrow .fld { font-size: 16px; } }
+  html { -webkit-text-size-adjust: 100%; }
+  body { touch-action: manipulation; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<main>
+  <div class="top">
+    <span class="brand" id="brand">Culture G</span>
+    <button class="back" id="back" type="button" hidden>‹ Accueil</button>
+    <span class="right"><span class="count" id="meta"></span><button class="finish" id="finish" type="button" hidden>Finir</button></span>
+  </div>
+  <ol class="track" id="track" aria-hidden="true" hidden></ol>
+
+  <section id="home">
+    <div class="note" id="note" hidden><p id="note-t" role="status"></p><button class="note-b" id="note-b" type="button"></button></div>
+    <p class="pts"><span id="total">0</span> <small>points</small></p>
+    <p class="lvl-line" id="hlvl"></p>
+    <div class="goal"><p class="lvl-line" id="goal-t"></p><div class="meter"><i id="goal-bar"></i></div></div>
+    <div class="modes">
+      <button class="mode" id="m-new" type="button"><span class="m-ico" id="m-new-i" aria-hidden="true"></span><span class="m-body"><span class="m-t">Inédites</span><span class="m-d" id="m-new-d"></span><span class="meter" aria-hidden="true"><i id="m-new-bar"></i></span><span class="m-d m-s" id="m-new-t"></span></span></button>
+      <button class="mode" id="m-rand" type="button"><span class="m-ico" id="m-rand-i" aria-hidden="true"></span><span class="m-body"><span class="m-t">Aléatoire</span><span class="m-d" id="m-rand-d"></span></span></button>
+      <button class="mode" id="m-rev" type="button"><span class="m-ico" id="m-rev-i" aria-hidden="true"></span><span class="m-body"><span class="m-t">Révision</span><span class="m-d" id="m-rev-d"></span></span></button>
+    </div>
+    <p class="muted" id="stats"></p>
+
+    <div class="list gap">
+      <button class="row" id="hist-open" type="button"><span class="r-top"><span class="r-name">Historique des séries</span><span class="r-pct"><span id="hist-n"></span> <span class="chev" aria-hidden="true">›</span></span></span></button>
+      <button class="row" id="fav-open" type="button"><span class="r-top"><span class="r-name">Favoris</span><span class="r-pct"><span id="fav-n"></span> <span class="chev" aria-hidden="true">›</span></span></span></button>
+      <button class="row" id="bank-open" type="button"><span class="r-top"><span class="r-name">Banque de questions</span><span class="r-pct"><span class="chev" aria-hidden="true">›</span></span></span></button>
+      <button class="row" id="sv-open" type="button"><span class="r-top"><span class="r-name">Hors ligne et sauvegarde</span><span class="r-pct"><span class="chev" aria-hidden="true">›</span></span></span></button>
+    </div>
+
+    <h2 class="sec">Catégories</h2>
+    <div class="list" id="cats"></div>
+
+    <h2 class="sec">Statistiques</h2>
+    <div class="card" id="stat">
+      <div class="blk">
+        <h3>Moyenne générale</h3>
+        <div id="cu-empty"><p class="sub" style="margin:0">Réponds à quelques questions : ta moyenne sera comparée à la moyenne nationale estimée.</p></div>
+        <div id="cu-body" hidden>
+          <p class="pair"><span><b id="cu-pct">–</b><small> de bonnes réponses</small></span></p>
+          <p class="big" id="cu-verd" style="margin-top:6px"></p>
+          <p class="sub" id="cu-sub"></p>
+          <div class="gauge" id="cu-gauge" role="img" aria-label=""><i class="avg"></i><span class="avg-l">moyenne nationale</span><i class="me" id="cu-me"></i></div>
+          <p class="sub" id="cu-cmp" style="margin:0"></p>
+        </div>
+      </div>
+      <div class="blk">
+        <h3>Score moyen par série</h3>
+        <p class="pair"><span><b id="av10">–</b><small> / 10</small></span><span><b id="avp">–</b><small> points</small></span></p>
+        <p class="sub" id="avn"></p>
+        <p class="sub" id="avt" hidden></p>
+      </div>
+      <div class="blk">
+        <h3>Niveau</h3>
+        <p class="big" id="lv-t"></p>
+        <div class="meter wide"><i id="lv-bar"></i></div>
+        <p class="sub" id="lv-d" style="margin:0"></p>
+      </div>
+      <p class="note">Estimations calculées d’après la difficulté des questions : ce ne sont pas des statistiques officielles. La moyenne générale retient ta dernière réponse à chaque question.</p>
+    </div>
+
+    <p class="muted" id="sync"></p>
+    <p class="credit">Cartes : Natural Earth. Drapeaux : flag-icons. Illustrations : Twemoji (CC BY 4.0).</p>
+  </section>
+
+  <section id="catv" hidden>
+    <p class="cat">Catégorie</p>
+    <p class="pts" style="margin-top:12px;font-size:clamp(2rem,9vw,2.75rem);letter-spacing:-0.03em" id="cv-t"></p>
+    <p class="lvl-line" id="cv-p"></p>
+    <p class="muted" id="cv-d" style="margin-top:6px"></p>
+    <div class="modes">
+      <button class="mode" id="c-new" type="button"><span class="m-ico" id="c-new-i" aria-hidden="true"></span><span class="m-body"><span class="m-t">Inédites</span><span class="m-d" id="c-new-d"></span></span></button>
+      <button class="mode" id="c-rand" type="button"><span class="m-ico" id="c-rand-i" aria-hidden="true"></span><span class="m-body"><span class="m-t">Aléatoire</span><span class="m-d" id="c-rand-d"></span></span></button>
+      <button class="mode" id="c-all" type="button"><span class="m-ico" id="c-all-i" aria-hidden="true"></span><span class="m-body"><span class="m-t">Toutes les questions</span><span class="m-d">Tes réussites en vert, tes erreurs en rouge</span><span class="stack sm" id="c-all-bar" aria-hidden="true"></span></span></button>
+      <button class="mode" id="c-learn" type="button"><span class="m-ico" id="c-learn-i" aria-hidden="true"></span><span class="m-body"><span class="m-t">En savoir plus</span><span class="m-d">Repères, notions clés et sources vérifiées</span></span></button>
+    </div>
+  </section>
+
+  <section id="qlv" hidden>
+    <p class="cat">Toutes les questions</p>
+    <p class="pts" style="margin-top:12px;font-size:clamp(2rem,9vw,2.75rem);letter-spacing:-0.03em" id="ql-t"></p>
+    <div class="stack" id="ql-stack" role="img" aria-label=""></div>
+    <div class="flts" id="ql-flts" role="group" aria-label="Filtrer les questions"></div>
+    <div id="ql-list"></div>
+  </section>
+
+  <section id="lnv" hidden>
+    <p class="cat">Culture personnelle</p>
+    <p class="pts" style="margin-top:12px;font-size:clamp(2rem,9vw,2.75rem);letter-spacing:-0.03em" id="ln-t"></p>
+    <p class="ln-i" id="ln-i"></p>
+    <h2 class="sec">Repères</h2>
+    <div class="list" id="ln-dates"></div>
+    <h2 class="sec">Notions clés</h2>
+    <div class="list" id="ln-terms"></div>
+    <h2 class="sec">Pour aller plus loin</h2>
+    <div class="list" id="ln-src"></div>
+    <p class="muted" id="ln-note"></p>
+  </section>
+
+  <section id="bkv" hidden>
+    <p class="cat">Banque de questions</p>
+    <p class="pts" style="margin-top:12px;font-size:clamp(2rem,9vw,2.75rem);letter-spacing:-0.03em" id="bk-t"></p>
+    <p class="muted" style="margin-top:6px">Toutes les questions avec leur seule bonne réponse. Touche une question pour voir l’illustration et l’explication.</p>
+    <input class="fld" id="bk-q" type="search" placeholder="Chercher une question ou une réponse" aria-label="Chercher dans la banque de questions" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+    <div class="selrow">
+      <select class="fld" id="bk-cat" aria-label="Thème"><option value="">Tous thèmes</option></select>
+      <select class="fld" id="bk-lvl" aria-label="Difficulté"><option value="">Tous niveaux</option><option value="1">Facile</option><option value="2">Moyen</option><option value="3">Difficile</option></select>
+    </div>
+    <div class="seg" id="bk-seg" role="group" aria-label="Réponses">
+      <button type="button" id="bk-show" aria-pressed="true">Réponses visibles</button>
+      <button type="button" id="bk-hide" aria-pressed="false">Réponses masquées</button>
+    </div>
+    <p class="muted" id="bk-e" hidden>Aucune question ne correspond à cette recherche.</p>
+    <div id="bk-list"></div>
+  </section>
+
+  <section id="svv" hidden>
+    <p class="cat">Hors ligne et sauvegarde</p>
+    <p class="pts" style="margin-top:12px;font-size:clamp(2rem,9vw,2.75rem);letter-spacing:-0.03em" id="sv-t"></p>
+    <p class="muted" id="sv-d" style="margin-top:6px"></p>
+    <p class="warnbox" id="sv-warn" role="alert" hidden>Ce navigateur n’autorise pas l’enregistrement local : ta progression disparaîtra à la fermeture de la page. Enregistre un fichier avant de quitter.</p>
+
+    <h2 class="sec">Sauvegarder</h2>
+    <button class="btn" id="sv-save" type="button">Enregistrer un fichier</button>
+    <button class="btn ghost" id="sv-copy" type="button">Copier le code</button>
+    <p class="msg" id="sv-m1" role="status" hidden></p>
+    <textarea class="fld area" id="sv-out" readonly rows="3" aria-label="Code de sauvegarde à copier" hidden></textarea>
+    <p class="muted" id="sv-last"></p>
+
+    <h2 class="sec">Restaurer ou fusionner</h2>
+    <button class="btn ghost" id="sv-pick" type="button" style="margin-top:0">Choisir un fichier</button>
+    <input type="file" id="sv-file" accept=".json,.txt,application/json,text/plain" hidden>
+    <textarea class="fld area" id="sv-code" rows="3" placeholder="Ou colle ici un code de sauvegarde" aria-label="Code de sauvegarde à importer" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+    <button class="btn ghost" id="sv-import" type="button" disabled>Importer le code</button>
+    <p class="msg" id="sv-m2" role="status" hidden></p>
+    <p class="muted">La fusion garde le meilleur des deux côtés&nbsp;: rien n’est écrasé, tu peux importer plusieurs fois sans risque.</p>
+
+    <div id="sv-app-on" hidden>
+      <h2 class="sec">Jouer sans connexion</h2>
+      <p class="muted" style="margin-top:0">Télécharge Culture G en un seul fichier, à ouvrir dans ton navigateur même sans réseau. Au retour de la connexion, enregistre ta progression depuis ce fichier puis importe-la ici.</p>
+      <button class="btn" id="sv-get" type="button">Télécharger la version hors ligne</button>
+      <p class="msg" id="sv-m3" role="status" hidden></p>
+    </div>
+    <div id="sv-app-off" hidden>
+      <h2 class="sec">Nouvelles questions</h2>
+      <p class="muted" id="sv-up-f" style="margin-top:0">Les nouvelles questions arrivent avec un nouveau fichier&nbsp;: ouvre la version en ligne, télécharge-y de nouveau la version hors ligne, puis importe ta sauvegarde. Ta progression suit, rien n’est perdu.</p>
+      <p class="muted" id="sv-up-p" style="margin-top:0" hidden>De nouvelles questions arrivent toutes seules&nbsp;: ouvre l’app quand tu as du réseau, la mise à jour se télécharge en arrière-plan.</p>
+      <button class="btn" id="sv-upd" type="button" hidden>Vérifier les mises à jour</button>
+      <p class="msg" id="sv-m4" role="status" hidden></p>
+      <a class="btn ghost" id="sv-link" href="#" target="_blank" rel="noopener" hidden>Ouvrir la version en ligne</a>
+    </div>
+    <p class="muted" id="sv-ver"></p>
+  </section>
+
+  <section id="histv" hidden>
+    <p class="cat">Historique des séries</p>
+    <div class="sum" id="hsum">
+      <div><b id="hs-n">0</b><span>séries</span></div>
+      <div><b id="hs-avg">–</b><span>points en moyenne</span></div>
+      <div><b id="hs-max">–</b><span>meilleure série</span></div>
+    </div>
+    <p class="muted" id="hempty" hidden>Termine une série de questions pour la voir apparaître ici, avec son graphique.</p>
+    <div class="seg" id="hseg" role="group" aria-label="Affichage">
+      <button type="button" id="tab-list" aria-pressed="true">Liste</button>
+      <button type="button" id="tab-chart" aria-pressed="false">Graphique</button>
+    </div>
+    <div class="list" id="hlist"></div>
+    <div id="hchart" hidden>
+      <div class="seg three" id="cseg" role="group" aria-label="Courbe affichée">
+        <button type="button" id="cm-new" aria-pressed="false">Inédites</button>
+        <button type="button" id="cm-rand" aria-pressed="false">Aléatoire</button>
+        <button type="button" id="cm-mix" aria-pressed="true">Mixte</button>
+      </div>
+      <p class="muted" id="hc-none" hidden></p>
+      <p class="legend" id="hleg" aria-hidden="true"><span><i class="key-l"></i>Tes points</span><span id="leg-mix" hidden><i class="key-d"></i>Inédites<i class="key-d rand"></i>Aléatoire</span><span id="leg-reg" hidden><i class="key-l reg"></i>Tendance</span><span><i class="key-l avg"></i>Moyenne estimée des gens</span></p>
+      <div class="chart" id="chart" tabindex="0" role="group" aria-label="Graphique des points par série. Flèches gauche et droite pour parcourir les séries ; la liste donne les mêmes valeurs.">
+        <div class="tip" id="tip" hidden></div>
+      </div>
+      <div class="card" id="trend" hidden>
+        <div class="blk">
+          <h3>Tendance · régression linéaire</h3>
+          <p class="pair"><span><b id="tr-s">–</b><small id="tr-u"></small></span><span id="tr-r2w"><b id="tr-r2">–</b><small> R²</small></span></p>
+          <p class="sub" id="tr-d"></p>
+        </div>
+        <p class="note">Le R² indique à quel point tes séries suivent la droite&nbsp;: 1&nbsp;= parfaitement, 0&nbsp;= pas du tout.</p>
+      </div>
+      <p class="muted" id="tr-none" hidden>La courbe de tendance apparaît à partir de 3 séries.</p>
+    </div>
+  </section>
+
+  <section id="favv" hidden>
+    <p class="cat">Favoris</p>
+    <p class="pts" style="margin-top:12px;font-size:clamp(2rem,9vw,2.75rem);letter-spacing:-0.03em" id="fv-t"></p>
+    <p class="muted" id="fv-d" style="margin-top:6px"></p>
+    <button class="btn" id="fv-play" type="button">S’entraîner sur mes favoris</button>
+    <div class="list gap" id="fv-list"></div>
+  </section>
+
+  <section id="rcv" hidden>
+    <p class="cat">Revoir la série</p>
+    <p class="muted" id="rc-d" style="margin-top:6px"></p>
+    <div class="list gap" id="rc-list"></div>
+    <button class="btn ghost" id="rc-back" type="button">Retour au résultat</button>
+  </section>
+
+  <section id="game" hidden>
+    <div class="timer" id="timer" aria-hidden="true"><div class="bar"><i id="bar"></i></div><b id="secs">20</b></div>
+    <p class="cat" id="cat"></p>
+    <h1 class="q" id="q" tabindex="-1"></h1>
+    <div class="choices" id="choices"></div>
+    <div class="verdict" id="verdict" hidden>
+      <p class="v" id="v"></p>
+      <p class="pt" id="pt"></p>
+      <p class="pd" id="pd"></p>
+      <p class="pavg" id="pavg" hidden></p>
+      <figure class="pic" id="pic"></figure>
+      <p class="why" id="why"></p>
+      <button class="star" id="star" type="button" aria-pressed="false"></button>
+      <button class="btn" id="next" type="button"></button>
+    </div>
+  </section>
+
+  <section id="end" hidden>
+    <p class="cat" id="ecat">Résultat</p>
+    <p class="score" id="escore"></p>
+    <p class="lead" id="elead"></p>
+    <p class="gain" id="egain"></p>
+    <div class="cmp" id="ecmp">
+      <span></span><span class="h">Toi</span><span class="h">Moyenne des gens</span>
+      <span class="l">Score</span><b id="es1"></b><span class="e" id="es2"></span>
+      <span class="l">Points</span><b id="ep1"></b><span class="e" id="ep2"></span>
+      <span class="n">Estimée d’après la difficulté des questions.</span>
+    </div>
+    <p class="ever" id="ever"></p>
+    <p class="pavg flat" id="egen" hidden></p>
+    <div class="lvbox">
+      <p class="up" id="eup" hidden></p>
+      <p class="big" id="elv"></p>
+      <div class="meter wide"><i id="elbar"></i></div>
+      <p class="sub" id="eld" style="margin:0"></p>
+      <p class="ever t-good" id="egoal" hidden></p>
+    </div>
+    <p class="muted" id="etotal"></p>
+    <button class="btn" id="again" type="button"></button>
+    <button class="btn ghost" id="recap-open" type="button">Revoir ma série</button>
+    <button class="btn ghost" id="home2" type="button">Accueil</button>
+  </section>
+
+  <section id="bil" hidden>
+    <p class="cat">Bilan de la session</p>
+    <p class="score" id="bl-score"></p>
+    <p class="lead" id="bl-lead"></p>
+    <p class="gain" id="bl-gain"></p>
+    <p class="pavg flat" id="bl-gen" hidden></p>
+    <h2 class="sec">Ce que tu as appris</h2>
+    <p class="muted bl-d" id="bl-ld"></p>
+    <div class="list gap" id="bl-learn"></div>
+    <h2 class="sec">À améliorer</h2>
+    <p class="muted bl-d" id="bl-im"></p>
+    <div class="list gap" id="bl-imp"></div>
+    <h2 class="sec">À revoir</h2>
+    <p class="muted bl-d" id="bl-rd"></p>
+    <div class="list gap" id="bl-redo"></div>
+    <button class="btn" id="bl-again" type="button">Réviser encore</button>
+    <button class="btn ghost" id="bl-home" type="button">Accueil</button>
+    <p class="muted">Une bonne réponse espace le rappel (1, 3, 7, 16 puis 35&nbsp;jours)&nbsp;; une erreur revient tout de suite.</p>
+  </section>
+
+  <div class="sr" id="live" aria-live="polite"></div>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var RAW = __BANK__, WORLD = __WORLD__, FLAGS = __FLAGS__, EMOJI = __EMOJI__, LEARN = __LEARN__;
+  var ST = __STATS__;
+  var ROUND = 10, T = 20000, MULT = ST.MULT, LEVEL = { 1: 'Facile', 2: 'Moyen', 3: 'Difficile' };
+  var KEY = 'cultureg.v2', OLD = 'cultureg.vues', MAX_SESSIONS = 2000, META_KEY = 'cultureg.meta';
+  /* Fichier autonome (hors ligne), page en ligne ou application installable (PWA : hors ligne + service worker) ; date de fabrication ;
+     adresse de la version en ligne (seulement dans le fichier hors ligne). */
+  var OFFLINE = __OFFLINE__, PWA = __PWA__, BUILD = __BUILD__, ONLINE_URL = __ONLINE_URL__, APP_FILE = 'hors-ligne.html', SV_EMO = '1f4be', HINT_KEY = 'cultureg.hint';
+  var CATS = ['Histoire', 'Géographie', 'Sciences', 'Nature', 'Arts & lettres', 'Cinéma & musique', 'Sport', 'Langue', 'Mythologie & religions', 'Gastronomie', 'Technologie', 'Société'];
+  var MODE_NAME = { 'new': 'Inédites', rand: 'Aléatoire', rev: 'Révision', fav: 'Favoris' };
+  /* Emojis Twemoji (codes de points) : un par thème et un par mode de jeu ou rubrique */
+  var CAT_EMO = { 'Histoire': '1f3db', 'Géographie': '1f30d', 'Sciences': '1f52c', 'Nature': '1f33f', 'Arts & lettres': '1f3a8', 'Cinéma & musique': '1f3ac', 'Sport': '26bd', 'Langue': '1f5e3', 'Mythologie & religions': '1f531', 'Gastronomie': '1f950', 'Technologie': '1f4bb', 'Société': '1f465' };
+  var MODE_EMO = { 'new': '2728', rand: '1f3b2', rev: '1f9e0', fav: '2b50' }, ALL_EMO = '1f4cb', HIST_EMO = '1f4c8', BANK_EMO = '1f4da', LEARN_EMO = '1f4d6';
+  var DAY = 86400000, GAPS = [0, 1, 3, 7, 16, 35], GOAL = 10, SLOW = 5000;   // rappels (en jours) par boîte, objectif du jour (questions), hésitation (ms restantes)
+  var STAR = '<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7L12 16.7l-5.1 2.6 1-5.7-4.1-4 5.7-.8L12 3.6z"/></svg>';
+  var NS = 'http://www.w3.org/2000/svg';
+  var SVG = '<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+  var ICON = { ok: SVG + '<path d="M3 8.5l3.2 3L13 4.5"/></svg>', ko: SVG + '<path d="M4 4l8 8M12 4l-8 8"/></svg>', dash: SVG + '<path d="M4.5 8h7"/></svg>', ring: SVG + '<circle cx="8" cy="8" r="4"/></svg>' };
+  var calm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  var el = {};
+  ['brand', 'back', 'meta', 'track', 'home', 'total', 'hlvl', 'm-new', 'm-new-d', 'm-rand', 'm-rand-d', 'stats', 'hist-open', 'hist-n', 'cats',
+    'cu-empty', 'cu-body', 'cu-verd', 'cu-sub', 'cu-gauge', 'cu-me', 'cu-cmp', 'av10', 'avp', 'avn', 'lv-t', 'lv-bar', 'lv-d', 'sync',
+    'catv', 'cv-t', 'cv-p', 'cv-d', 'c-new', 'c-new-d', 'c-rand', 'c-rand-d',
+    'histv', 'hs-n', 'hs-avg', 'hs-max', 'hempty', 'hseg', 'tab-list', 'tab-chart', 'hlist', 'hchart', 'chart', 'tip',
+    'game', 'timer', 'bar', 'secs', 'cat', 'q', 'choices', 'verdict', 'v', 'pt', 'pd', 'pic', 'why', 'next',
+    'end', 'ecat', 'escore', 'elead', 'egain', 'es1', 'es2', 'ep1', 'ep2', 'ever', 'eup', 'elv', 'elbar', 'eld', 'etotal', 'again', 'home2', 'live',
+    'm-rev', 'm-rev-d', 'goal-t', 'goal-bar', 'fav-open', 'fav-n', 'favv', 'fv-t', 'fv-d', 'fv-play', 'fv-list',
+    'rcv', 'rc-d', 'rc-list', 'rc-back', 'star', 'ecmp', 'egen', 'egoal', 'recap-open',
+    'avt', 'leg-reg', 'trend', 'tr-s', 'tr-u', 'tr-r2', 'tr-r2w', 'tr-d', 'tr-none',
+    'm-new-i', 'm-new-bar', 'm-new-t', 'm-rand-i', 'm-rev-i', 'c-new-i', 'c-rand-i', 'c-all', 'c-all-i', 'c-all-bar',
+    'qlv', 'ql-t', 'ql-stack', 'ql-flts', 'ql-list',
+    'finish', 'bank-open', 'cu-pct', 'c-learn', 'c-learn-i', 'lnv', 'ln-t', 'ln-i', 'ln-dates', 'ln-terms', 'ln-src', 'ln-note',
+    'bkv', 'bk-t', 'bk-q', 'bk-cat', 'bk-lvl', 'bk-show', 'bk-hide', 'bk-list', 'bk-e',
+    'cm-new', 'cm-rand', 'cm-mix', 'hc-none', 'hleg', 'leg-mix', 'pavg',
+    'bil', 'bl-score', 'bl-lead', 'bl-gain', 'bl-gen', 'bl-ld', 'bl-learn', 'bl-im', 'bl-imp', 'bl-rd', 'bl-redo', 'bl-again', 'bl-home',
+    'sv-open', 'svv', 'sv-t', 'sv-d', 'sv-warn', 'sv-save', 'sv-copy', 'sv-m1', 'sv-out', 'sv-last', 'sv-pick', 'sv-file', 'sv-code', 'sv-import', 'sv-m2',
+    'sv-app-on', 'sv-get', 'sv-m3', 'sv-app-off', 'sv-link', 'sv-ver', 'sv-up-f', 'sv-up-p', 'sv-upd', 'sv-m4', 'note', 'note-t', 'note-b'
+  ].forEach(function (id) { el[id] = document.getElementById(id); });
+  function fmt(n) { return Number(n).toLocaleString('fr-FR'); }
+  function plural(n, one, many) { return fmt(n) + ' ' + (n > 1 ? many : one); }
+  function fr1(x) { return (Math.round(x * 10) / 10).toFixed(1).replace('.', ','); }
+  function mk(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  /* Pictogramme Twemoji en ligne (décoratif) et seuils de couleur : vert à 70 % et plus, rouge sous 50 %, ambre entre les deux. */
+  function emo(code) { var s = mk('span', 'emo'); s.setAttribute('aria-hidden', 'true'); s.innerHTML = EMOJI[code] || ''; return s; }
+  function addEmo(node, code) { if (node && code) node.insertBefore(emo(code), node.firstChild); return node; }
+  function tone(p) { return p === null || p === undefined ? '' : p >= 70 ? 'good' : p < 50 ? 'bad' : 'warn'; }
+  /* Message de niveau d'après le rang dans la population (50 = la moyenne) : vert au-dessus de la moyenne, rouge nettement en dessous. */
+  var VERD = [[25, 'Sous la moyenne', 'bad'], [45, 'Un peu sous la moyenne', 'warn'], [55, 'Dans la moyenne', 'warn'], [75, 'Au-dessus de la moyenne', 'good'], [90, 'Très au-dessus de la moyenne', 'good'], [97, 'Excellent niveau', 'good'], [101, 'Niveau exceptionnel', 'good']];
+  function verdictOf(pct) { for (var i = 0; i < VERD.length; i++) { if (pct < VERD[i][0]) return { t: VERD[i][1], tone: VERD[i][2] }; } return { t: VERD[6][1], tone: VERD[6][2] }; }
+
+  function hash(s) { var h = 5381; for (var n = 0; n < s.length; n++) h = ((h << 5) + h + s.charCodeAt(n)) | 0; return (h >>> 0).toString(36); }
+  var BANK = RAW.map(function (r) { return { id: hash(r[1]), cat: r[0], q: r[1], ok: r[2], all: [r[2], r[3], r[4], r[5]], why: r[6], lvl: r[7], vis: r[8] }; });
+  var cats = []; BANK.forEach(function (q) { if (cats.indexOf(q.cat) < 0) cats.push(q.cat); });
+  cats.sort(function (a, b) { var i = CATS.indexOf(a), j = CATS.indexOf(b); return (i < 0 ? 99 : i) - (j < 0 ? 99 : j); });
+  var BYID = {}; BANK.forEach(function (q) { BYID[q.id] = q; });
+  function shuffle(a) { for (var n = a.length - 1; n > 0; n--) { var j = Math.floor(Math.random() * (n + 1)), t = a[n]; a[n] = a[j]; a[j] = t; } return a; }
+
+  /* ---------- Progression ----------
+     seen : { id de question : [bonnes, erreurs, points, résultat de la première réponse (0 ou 1)] }
+     sessions : une entrée par série terminée { i: identifiant, t: date, m: mode, c: thème, n: nombre de questions,
+       r: bonnes réponses, p: points, a: points moyens estimés des gens, e: bonnes réponses moyennes estimées, g: rang de la moyenne générale après la série (m = rev ou fav : révision et favoris, hors graphique) }
+     rev : révision espacée { id de question : [boîte 0 à 6, échéance, date de mise à jour] } ; boîte 0 = ratée, à revoir tout de suite, 6 = acquise
+     fav : favoris { id de question : [1 ou 0, date] } (0 = retiré)
+     days : questions répondues par jour { 'AAAA-MM-JJ' : nombre } pour l'objectif du jour
+     last : dernière réponse à chaque question { id de question : [1 si juste ou 0 si fausse, date] }, pour le code couleur de « Toutes les questions » */
+  var S = { seen: {}, sessions: [], rev: {}, fav: {}, days: {}, last: {} };
+  function num(x) { return typeof x === 'number' && isFinite(x); }
+  function okEntry(r) { return Array.isArray(r) && (r.length === 3 || r.length === 4) && r.every(num); }
+  function okSession(s) { return !!s && typeof s.i === 'string' && num(s.t) && num(s.n) && num(s.r) && num(s.p) && s.n >= 1 && s.n <= 5000 && s.r >= 0 && s.r <= s.n && s.p >= 0 && s.p <= 200000; }
+  function okRev(r) { return Array.isArray(r) && r.length === 3 && r.every(num) && r[0] >= 0 && r[0] <= 6 && Math.floor(r[0]) === r[0]; }
+  function okFav(r) { return Array.isArray(r) && r.length === 2 && (r[0] === 0 || r[0] === 1) && num(r[1]); }
+  function okLast(r) { return okFav(r); }   // même forme que les favoris : [0 ou 1, date]
+  function okDay(v, k) { return /^\d{4}-\d{2}-\d{2}$/.test(k) && num(v) && v >= 0 && v <= 100000; }
+  function pick(src, ok) { var out = {}; if (src && typeof src === 'object') Object.keys(src).forEach(function (k) { if (ok(src[k], k)) out[k] = src[k]; }); return out; }
+  /* Questions ratées avant la révision espacée : jamais réussies, on les met à revoir (date 0 : toute vraie mise à jour l'emporte). */
+  function seedRev() {
+    var ch = false;
+    Object.keys(S.seen).forEach(function (id) { var e = S.seen[id]; if (e[1] > 0 && e[0] === 0 && !S.rev[id]) { S.rev[id] = [0, 0, 0]; ch = true; } });
+    return ch;
+  }
+  function loadLocal() {
+    try { localStorage.setItem('cultureg.probe', '1'); localStorage.removeItem('cultureg.probe'); store.ok = true; } catch (e) { store.ok = false; }
+    loadMeta();
+    try {
+      var o = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (o && o.seen) S.seen = o.seen;
+      if (o && Array.isArray(o.sessions)) S.sessions = o.sessions.filter(okSession).sort(function (a, b) { return a.t - b.t; });
+      if (o) { S.rev = pick(o.rev, okRev); S.fav = pick(o.fav, okFav); S.days = pick(o.days, okDay); S.last = pick(o.last, okLast); }
+    } catch (e) {}
+    try { var old = JSON.parse(localStorage.getItem(OLD) || '[]'); if (Array.isArray(old)) old.forEach(function (id) { if (!S.seen[id]) S.seen[id] = [0, 0, 0]; }); } catch (e) {}
+    seedRev();
+  }
+  function saveLocal() {
+    sv.code = null; sv.rev++;   // le code de sauvegarde calculé d'avance n'est plus à jour
+    try { localStorage.setItem(KEY, JSON.stringify({ seen: S.seen, sessions: S.sessions, rev: S.rev, fav: S.fav, days: S.days, last: S.last })); if (!store.ok) { store.ok = true; paintSync(); } }
+    catch (e) { if (store.ok) { store.ok = false; paintSync(); } }
+  }
+  function totals() { var r = 0, w = 0, p = 0; for (var id in S.seen) { var e = S.seen[id]; r += e[0]; w += e[1]; p += e[2]; } return { r: r, w: w, p: p }; }
+  function unseen(cat) { return BANK.filter(function (q) { return !S.seen[q.id] && (!cat || q.cat === cat); }); }
+  /* Séries = parties en Inédites ou en Aléatoire. La révision et les favoris, ce sont des questions déjà vues : ils restent dans l'historique
+     mais ne comptent ni dans le graphique ni dans les moyennes. */
+  function isSeries(s) { return s.m !== 'rev' && s.m !== 'fav'; }
+  function series() { return S.sessions.filter(isSeries); }
+
+  /* ---------- Statistiques affichées ---------- */
+  /* Moyenne générale : on retient la dernière réponse à chaque question vue (juste ou fausse) et on la compare à la réussite moyenne estimée
+     des gens sur les mêmes questions. Elle bouge donc à chaque réponse : une erreur corrigée en révision la fait monter. */
+  function culture() {
+    var R = { 1: 0, 2: 0, 3: 0 }, W = { 1: 0, 2: 0, 3: 0 }, n = 0, obs = 0, exp = 0;
+    BANK.forEach(function (q) {
+      var e = S.seen[q.id], l, r, w, t;
+      if (!e) return;
+      l = lastOf(q.id);
+      if (l === 1 || l === 0) { r = l; w = 1 - l; }
+      else if (e.length > 3 && (e[3] === 0 || e[3] === 1)) { r = e[3]; w = 1 - e[3]; }   // dernier résultat inconnu (anciennes données) : on retombe sur la première réponse
+      else { t = e[0] + e[1]; if (!t) return; r = e[0] / t; w = e[1] / t; }
+      R[q.lvl] += r; W[q.lvl] += w; n++; obs += r; exp += ST.SUC[q.lvl];
+    });
+    if (!n) return { n: 0 };
+    var a = ST.assess(R, W), p = a.pct;   // le rang ne contredit jamais l'écart à la moyenne nationale estimée sur les mêmes questions
+    if (obs >= exp && p < 45) p = 45; else if (obs <= exp && p > 54.9) p = 54.9;
+    return { n: n, rate: obs / n, avg: exp / n, pct: p, sd: a.sd };
+  }
+  function catStats(cat) {
+    var r = 0, w = 0, seen = 0, tot = 0;
+    BANK.forEach(function (q) { if (q.cat !== cat) return; tot++; var e = S.seen[q.id]; if (!e) return; seen++; r += e[0]; w += e[1]; });
+    return { tot: tot, seen: seen, unseen: tot - seen, r: r, w: w, pct: r + w ? Math.round(100 * r / (r + w)) : null };
+  }
+
+  /* Dernier résultat d'une question : 1 = juste, 0 = fausse, null = répondue mais résultat inconnu.
+     Les réponses enregistrées avant ce suivi n'ont pas de date : on déduit le résultat quand c'est certain (toujours juste, toujours fausse,
+     boîte de révision, ou une seule erreur ou bonne réponse qui est la première), sinon on ne devine pas. */
+  function lastOf(id) {
+    var l = S.last[id], e = S.seen[id], r = S.rev[id];
+    if (l) return l[0];
+    if (!e || e[0] + e[1] === 0) return null;
+    if (e[1] === 0) return 1;
+    if (e[0] === 0) return 0;
+    if (r) return r[0] === 0 ? 0 : 1;
+    if (e.length > 3) {
+      if (e[3] === 0 && e[1] === 1) return 1;
+      if (e[3] === 1 && e[0] === 1) return 0;
+    }
+    return null;
+  }
+  function stateOf(q) {   // 'new' inédite, 'ok' dernière réponse juste, 'ko' fausse, 'old' répondue sans résultat connu
+    if (!S.seen[q.id]) return 'new';
+    var l = lastOf(q.id);
+    return l === 1 ? 'ok' : l === 0 ? 'ko' : 'old';
+  }
+  function counts(cat) {
+    var k = { all: 0, ok: 0, ko: 0, 'new': 0, old: 0 };
+    BANK.forEach(function (q) { if (cat && q.cat !== cat) return; var s = stateOf(q); k.all++; k[s]++; });
+    return k;
+  }
+
+  /* ---------- Synchronisation entre appareils (db), avec repli local ----------
+     Hors connexion on joue normalement : tout est écrit sur l'appareil (localStorage) et l'envoi attend le retour du réseau
+     (événement « online »). Une écriture refusée (« unavailable ») est retentée de plus en plus lentement (2 s, 4 s … 60 s) au lieu de boucler. */
+  var sync = { state: 'local', ref: null, timer: null, busy: false, again: false, dirty: false, fails: 0, tok: 0, sure: false };
+  var SYNC_TXT = { local: 'Progression gardée sur cet appareil seulement.', connecting: 'Synchronisation en cours…', slow: 'Synchronisation lente : ta progression reste gardée sur cet appareil.', on: 'Progression synchronisée entre tes appareils.', offline: 'Hors connexion : ta progression est gardée sur cet appareil et sera envoyée dès le retour du réseau.' };
+  var SV_DESC = { local: 'Ta progression est gardée sur cet appareil seulement.', connecting: 'Mise à jour avec tes autres appareils…', slow: 'La synchronisation est lente : ta progression reste gardée sur cet appareil.', on: 'Ta progression est partagée entre tes appareils.', offline: 'Ta progression est gardée sur cet appareil et sera envoyée dès le retour du réseau.' };
+  var SYNC_TAG = { local: 'Sur cet appareil', connecting: 'Synchronisation…', slow: 'Connexion lente', on: 'Synchronisé', offline: 'Hors connexion' };
+  var store = { ok: true }, meta = { exp: 0, imp: 0 };   // store : le navigateur accepte-t-il l'enregistrement local ? meta : dernières sauvegarde et importation sur CET appareil
+  function isOnline() { return window.navigator.onLine !== false; }
+  function agoText(t) {
+    var k = Math.round((dayStart(Date.now()) - dayStart(t)) / DAY), d = new Date(t);
+    if (k <= 0) return 'aujourd’hui à ' + d.getHours() + ' h ' + ('0' + d.getMinutes()).slice(-2);
+    if (k === 1) return 'hier';
+    if (k < 30) return 'il y a ' + k + ' jours';
+    return 'le ' + d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+  }
+  function unsafe() { return !store.ok && (OFFLINE || !sync.ref); }   // rien ne garde la progression : ni l'appareil, ni la synchro
+  function syncMsg() {
+    if (unsafe()) return { t: 'Attention : ce navigateur n’enregistre pas ta progression. Ouvre « Hors ligne et sauvegarde » pour l’enregistrer dans un fichier avant de quitter.', bad: true };
+    if (OFFLINE) return { t: (PWA ? 'Progression gardée sur cet appareil. ' : 'Version hors ligne : progression gardée sur cet appareil. ') + (meta.exp ? 'Dernière sauvegarde ' + agoText(meta.exp) + '.' : 'Pas encore de sauvegarde dans un fichier.') };
+    return { t: SYNC_TXT[sync.state] };
+  }
+  function paintSync() {
+    var m = syncMsg();
+    el.sync.textContent = nb(m.t); el.sync.className = 'muted' + (m.bad ? ' t-bad' : '');
+    if (!el.svv.hidden) renderSv();
+  }
+  function setSync(s) { sync.state = s; paintSync(); }
+  function sameEntry(a, b) { return a.length === b.length && a.every(function (x, i) { return x === b[i]; }); }
+  function mergeEntry(r, l) {
+    var m = [Math.max(l[0], r[0]), Math.max(l[1], r[1]), Math.max(l[2], r[2])];
+    var fl = l.length > 3 ? l[3] : null, fr = r.length > 3 ? r[3] : null, f = fl === null ? fr : fr === null ? fl : Math.max(fl, fr);
+    if (f !== null) m.push(f);
+    return m;
+  }
+  function remoteSeen(d) { return d && d.seen && typeof d.seen === 'object' ? d.seen : {}; }
+  function remoteSessions(d) { return d && Array.isArray(d.sessions) ? d.sessions : []; }
+  function sameDoc(d) {
+    var rs = remoteSeen(d), ka = Object.keys(rs), kb = Object.keys(S.seen);
+    if (ka.length !== kb.length) return false;
+    if (!kb.every(function (k) { return okEntry(rs[k]) && sameEntry(rs[k], S.seen[k]); })) return false;
+    var rl = remoteSessions(d), have = {};
+    if (rl.length !== S.sessions.length) return false;
+    rl.forEach(function (s) { if (s) have[s.i] = 1; });
+    if (!S.sessions.every(function (s) { return have[s.i]; })) return false;
+    return sameMap(d && d.rev, S.rev, okRev, sameEntry) && sameMap(d && d.fav, S.fav, okFav, sameEntry) && sameMap(d && d.last, S.last, okLast, sameEntry) &&
+      sameMap(d && d.days, S.days, okDay, function (a, b) { return a === b; });
+  }
+  function sameMap(r, l, ok, eq) {
+    r = r && typeof r === 'object' ? r : {};
+    var kb = Object.keys(l);
+    return Object.keys(r).length === kb.length && kb.every(function (k) { return ok(r[k], k) && eq(r[k], l[k]); });
+  }
+  /* Révision et favoris : l'entrée à la date la plus récente (dernier élément) l'emporte. Jours : le plus grand nombre. */
+  function mergeStamped(remote, local, ok) {
+    var changed = false;
+    if (!remote || typeof remote !== 'object') return false;
+    Object.keys(remote).forEach(function (k) {
+      var r = remote[k], l = local[k];
+      if (!ok(r)) return;
+      if (!l || r[r.length - 1] > l[l.length - 1]) { local[k] = r.slice(); changed = true; }
+    });
+    return changed;
+  }
+  function mergeDays(remote) {
+    var changed = false;
+    if (!remote || typeof remote !== 'object') return false;
+    Object.keys(remote).forEach(function (k) { var v = remote[k]; if (okDay(v, k) && v > (S.days[k] || 0)) { S.days[k] = v; changed = true; } });
+    return changed;
+  }
+  function mergeRemote(d) {
+    var changed = false, rs = remoteSeen(d), have = {};
+    Object.keys(rs).forEach(function (id) {
+      var r = rs[id], l = S.seen[id];
+      if (!okEntry(r)) return;
+      if (!l) { S.seen[id] = r.slice(); changed = true; return; }
+      var m = mergeEntry(r, l);
+      if (!sameEntry(m, l)) { S.seen[id] = m; changed = true; }
+    });
+    S.sessions.forEach(function (s) { have[s.i] = 1; });
+    remoteSessions(d).forEach(function (s) { if (okSession(s) && !have[s.i]) { S.sessions.push(s); have[s.i] = 1; changed = true; } });
+    if (changed) S.sessions.sort(function (a, b) { return a.t - b.t; });
+    if (mergeStamped(d && d.rev, S.rev, okRev)) changed = true;
+    if (mergeStamped(d && d.fav, S.fav, okFav)) changed = true;
+    if (mergeStamped(d && d.last, S.last, okLast)) changed = true;
+    if (mergeDays(d && d.days)) changed = true;
+    if (seedRev()) changed = true;
+    return changed;
+  }
+  function doc() { return { v: 3, seen: S.seen, sessions: S.sessions, rev: S.rev, fav: S.fav, days: S.days, last: S.last }; }
+  function scheduleWrite(delay) {
+    sync.dirty = true;
+    if (!sync.ref) return;
+    clearTimeout(sync.timer);
+    sync.timer = setTimeout(flush, delay == null ? 800 : delay);
+  }
+  function retryDelay() { return Math.min(60000, 1000 * Math.pow(2, sync.fails)); }   // 2 s, 4 s, 8 s … 60 s
+  function flush() {
+    if (!sync.ref) return;
+    if (!isOnline()) { if (sync.state !== 'offline') setSync('offline'); return; }   // l'événement « online » reprendra l'envoi
+    if (sync.busy) { sync.again = true; return; }
+    var tok = ++sync.tok, guard;
+    sync.busy = true; sync.dirty = false;   // cette écriture emporte tout ce qui est fait jusqu'ici
+    function done(ok, unavailable) {
+      if (tok !== sync.tok) return;   // réponse tardive d'une écriture déjà abandonnée
+      sync.tok++; clearTimeout(guard); sync.busy = false;
+      if (ok) { sync.fails = 0; setSync('on'); }
+      else if (unavailable) { sync.fails++; sync.dirty = true; sync.again = true; setSync('offline'); }
+      else { sync.dirty = true; setSync('local'); sync.ref = null; return; }
+      if (sync.again) { sync.again = false; scheduleWrite(ok ? 800 : retryDelay()); }
+    }
+    guard = setTimeout(function () { done(false, true); }, 45000);   // écriture sans réponse : on abandonne et on réessaiera plus tard
+    try { sync.ref.set(doc()).then(function () { done(true); }, function (e) { done(false, !!e && e.code === 'unavailable'); }); }
+    catch (e) { done(false, false); }
+  }
+  function onNet() {   // le réseau part ou revient
+    if (!sync.ref) { paintSync(); return; }
+    if (!isOnline()) { if (sync.state !== 'offline') setSync('offline'); return; }
+    if (sync.state !== 'offline') return;
+    sync.fails = 0;
+    if (sync.dirty) { setSync('connecting'); clearTimeout(sync.timer); sync.timer = setTimeout(flush, 300); }
+    else setSync(sync.sure ? 'on' : 'connecting');
+  }
+  function initSync() {
+    if (!window.claude || !window.claude.use) return;
+    Promise.all([window.claude.use('user'), window.claude.use('db')]).then(function (c) {
+      var user = c[0], db = c[1];
+      if (!user || !db) return null;
+      return user.id().then(function (uid) {
+        if (!uid) return null;
+        sync.ref = db.doc('data/users/' + uid + '/progress');
+        setSync(isOnline() ? 'connecting' : 'offline');
+        var slow = setTimeout(function () { if (sync.state === 'connecting') setSync('slow'); }, 10000);
+        sync.ref.onSnapshot(function (snap) {
+          clearTimeout(slow);
+          var d = snap.exists ? snap.data() : null;
+          if (mergeRemote(d)) {
+            saveLocal();
+            if (!game) { renderHome(); if (!el.histv.hidden) renderHist(); if (!el.catv.hidden) renderCat(); if (!el.qlv.hidden) renderQl(); }
+          }
+          if (!snap.metadata.fromCache) { sync.sure = true; setSync('on'); if (!sameDoc(d)) scheduleWrite(); }
+          else if (sync.state !== 'on' && sync.state !== 'offline') setSync('connecting');
+        }, function () { clearTimeout(slow); setSync('local'); sync.ref = null; });
+      });
+    }).catch(function () { setSync('local'); });
+  }
+
+  /* ---------- Hors ligne et sauvegarde : fichier ou code, fusion sans perte ----------
+     Une sauvegarde est le document de progression complet. L'importer le FUSIONNE (mêmes règles que la synchro : le plus grand compte,
+     la date la plus récente, l'union des séries) : importer deux fois, ou une vieille sauvegarde, n'écrase donc jamais rien.
+     Le fichier hors ligne (OFFLINE) n'a pas de base en ligne : c'est ce passage par fichier ou par code qui relie les deux versions. */
+  var FORMAT = 'culture-g', sv = { code: null, rev: 0 }, dlp = null;
+  function exportText() { return JSON.stringify({ app: FORMAT, format: 1, exported: new Date().toISOString(), source: PWA ? 'application' : OFFLINE ? 'hors-ligne' : 'en-ligne', build: BUILD, data: doc() }); }
+  function bad(kind) { var e = new Error(kind); e.kind = kind; return e; }
+  function b64(bytes) {
+    var s = '', i;
+    for (i = 0; i < bytes.length; i += 8192) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
+    return window.btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function unb64(t) {
+    t = t.replace(/-/g, '+').replace(/_/g, '/');
+    while (t.length % 4) t += '=';
+    var s = window.atob(t), b = new Uint8Array(s.length), i;
+    for (i = 0; i < s.length; i++) b[i] = s.charCodeAt(i);
+    return b;
+  }
+  function gz(bytes, up) {   // gzip du navigateur (CompressionStream) ; rejette s'il n'existe pas ou si les données sont abîmées
+    var C = up ? window.CompressionStream : window.DecompressionStream;
+    if (!C || !window.Response) return Promise.reject(bad('nogz'));
+    try {
+      var s = new C('gzip'), w = s.writable.getWriter();
+      w.write(bytes).catch(function () {}); w.close().catch(function () {});
+      return new window.Response(s.readable).arrayBuffer().then(function (b) { return new Uint8Array(b); });
+    } catch (e) { return Promise.reject(bad('nogz')); }
+  }
+  function encodeCode(text) {   // CG1 : gzip + base64 ; CG0 : base64 seul quand le navigateur ne sait pas compresser
+    var bytes = new TextEncoder().encode(text);
+    return gz(bytes, true).then(function (z) { return 'CG1:' + b64(z); }, function () { return 'CG0:' + b64(bytes); });
+  }
+  function decodeCode(code) {
+    var m = /^CG([01]):([A-Za-z0-9_-]+)$/.exec(code.replace(/\s+/g, '')), bytes;
+    if (!m) return Promise.reject(bad('code'));
+    try { bytes = unb64(m[2]); } catch (e) { return Promise.reject(bad('code')); }
+    if (m[1] === '0') return Promise.resolve(new TextDecoder().decode(bytes));
+    return gz(bytes, false).then(function (b) { return new TextDecoder().decode(b); }, function (e) { throw e && e.kind === 'nogz' ? e : bad('code'); });
+  }
+  /* Un fichier peut avoir été modifié à la main : on reconstruit un document propre (identifiants plausibles, valeurs bien formées). */
+  function safeKeys(src, ok) {
+    var out = {};
+    if (src && typeof src === 'object') Object.keys(src).forEach(function (k) { if (/^[0-9a-z]{1,12}$/.test(k) && ok(src[k], k)) out[k] = src[k]; });
+    return out;
+  }
+  function cleanDoc(d) {
+    return { v: 3, seen: safeKeys(d.seen, okEntry), sessions: (Array.isArray(d.sessions) ? d.sessions : []).filter(okSession), rev: safeKeys(d.rev, okRev), fav: safeKeys(d.fav, okFav), last: safeKeys(d.last, okLast), days: pick(d.days, okDay) };
+  }
+  function parseBackup(text) {
+    text = String(text || '').trim();
+    if (!text) return Promise.reject(bad('vide'));
+    var compact = text.replace(/\s+/g, '');
+    return (/^CG[01]:/.test(compact) ? decodeCode(compact) : Promise.resolve(text)).then(function (t) {
+      var o, d;
+      try { o = JSON.parse(t); } catch (e) { throw bad('json'); }
+      if (!o || typeof o !== 'object' || Array.isArray(o)) throw bad('json');
+      if (o.app !== undefined && o.app !== FORMAT) throw bad('app');
+      d = o.app === FORMAT ? o.data : o;   // une sauvegarde complète, ou directement un document de progression
+      if (!d || typeof d !== 'object' || !d.seen || typeof d.seen !== 'object' || Array.isArray(d.seen)) throw bad('forme');
+      return { doc: cleanDoc(d) };
+    });
+  }
+  var ERR = {
+    vide: 'Rien à importer : choisis un fichier ou colle un code.',
+    code: 'Ce code n’est pas valide. Copie-le en entier, sans rien ajouter ni retirer.',
+    nogz: 'Ce navigateur ne sait pas lire ce code : utilise plutôt le fichier de sauvegarde.',
+    json: 'Ce texte n’est pas une sauvegarde de Culture G.',
+    app: 'Ce fichier n’est pas une sauvegarde de Culture G.',
+    forme: 'Cette sauvegarde est incomplète ou illisible.',
+    lecture: 'Impossible de lire ce fichier.',
+    echec: 'L’importation a échoué.'
+  };
+  function errMsg(e) { return ERR[e && e.kind] || ERR.echec; }
+  function countsNow() { return { q: Object.keys(S.seen).length, s: S.sessions.length, f: favList().length, p: totals().p }; }
+  function importDoc(d) {
+    var a = countsNow(), changed = mergeRemote(d), b = countsNow();
+    if (changed) { saveLocal(); scheduleWrite(); }
+    return { changed: changed, q: b.q - a.q, s: b.s - a.s, f: b.f - a.f, p: b.p - a.p };
+  }
+  function importMsg(r) {
+    if (!r.changed) return 'Rien de nouveau : cette sauvegarde est déjà incluse dans tes données.';
+    var parts = [];
+    if (r.q > 0) parts.push(plural(r.q, 'question vue', 'questions vues'));
+    if (r.s > 0) parts.push(plural(r.s, 'série', 'séries'));
+    if (r.f > 0) parts.push(plural(r.f, 'favori', 'favoris'));
+    if (r.p > 0) parts.push(plural(r.p, 'point', 'points'));
+    return 'Fusion terminée' + (parts.length ? ' : +' + parts.join(', +') : ' : tes données sont à jour') + '.';
+  }
+  function loadMeta() {
+    try { var o = JSON.parse(localStorage.getItem(META_KEY) || 'null'); if (o) { meta.exp = num(o.exp) ? o.exp : 0; meta.imp = num(o.imp) ? o.imp : 0; } } catch (e) {}
+  }
+  function saveMeta() { try { localStorage.setItem(META_KEY, JSON.stringify(meta)); } catch (e) {} }
+  function say(id, text, tone) {
+    var p = el[id];
+    if (!text) { p.hidden = true; p.textContent = ''; return; }
+    p.hidden = false; p.className = 'msg' + (tone ? ' t-' + tone : ''); p.textContent = nb(text);
+  }
+  function buildDate() { var d = new Date(BUILD + 'T12:00:00'); return isNaN(d.getTime()) ? BUILD : d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }); }
+  function svDesc(inst) {
+    if (!PWA) return OFFLINE ? 'Tout fonctionne sans connexion. Ta progression est gardée sur cet appareil, dans ce navigateur : enregistre-la dans un fichier pour la retrouver ailleurs.' : SV_DESC[sync.state];
+    if (inst || !isIOS()) return 'Tout fonctionne sans connexion. Ta progression est gardée sur cet appareil : enregistre-la dans un fichier ou copie le code pour la retrouver ailleurs.';
+    return 'Tu joues dans le navigateur, sans l’app installée. Sur iPhone, la progression du navigateur est séparée de celle de l’app : installe l’app avant de jouer.';
+  }
+  function renderSv() {
+    var inst = PWA && standalone(), away = PWA && !inst && isIOS();
+    var tag = PWA ? (inst ? 'Application installée' : 'Dans le navigateur') : OFFLINE ? 'Version hors ligne' : sync.state === 'local' && !isOnline() ? 'Hors connexion' : SYNC_TAG[sync.state];
+    el['sv-t'].textContent = tag;
+    el['sv-t'].className = 'pts' + (tag === 'Synchronisé' ? ' t-good' : tag === 'Hors connexion' || away ? ' t-warn' : '');
+    el['sv-d'].textContent = nb(svDesc(inst));
+    el['sv-warn'].hidden = !unsafe();
+    el['sv-last'].textContent = nb(meta.exp ? 'Dernière sauvegarde : ' + agoText(meta.exp) + '.' : 'Pas encore de sauvegarde sur cet appareil.');
+    el['sv-app-on'].hidden = OFFLINE; el['sv-app-off'].hidden = !OFFLINE;
+    el['sv-up-f'].hidden = PWA; el['sv-up-p'].hidden = !PWA; el['sv-upd'].hidden = !PWA;
+    el['sv-upd'].textContent = up.ready ? 'Relancer pour mettre à jour' : 'Vérifier les mises à jour';
+    el['sv-link'].hidden = !(OFFLINE && ONLINE_URL); if (ONLINE_URL) el['sv-link'].href = ONLINE_URL;
+    el['sv-ver'].textContent = nb('Version du ' + buildDate() + ' · ' + plural(BANK.length, 'question', 'questions') + '.');
+    el['sv-import'].disabled = !el['sv-code'].value.trim();
+  }
+  function prepCode() {   // le code est calculé d'avance : la copie doit se faire pendant le geste de l'utilisateur
+    var r = sv.rev;
+    encodeCode(exportText()).then(function (c) { if (sv.rev === r) sv.code = c; });
+  }
+  function openSv() {
+    say('sv-m1'); say('sv-m2'); say('sv-m3'); el['sv-out'].hidden = true;
+    view('svv'); renderSv();
+    if (!sv.code) prepCode();
+  }
+  function legacyCopy(t) {
+    var ta = document.createElement('textarea'), ok = false;
+    ta.value = t; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    try { ta.setSelectionRange(0, t.length); ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyNow(t) {
+    try { if (window.navigator.clipboard && window.navigator.clipboard.writeText) return window.navigator.clipboard.writeText(t).then(function () { return true; }, function () { return legacyCopy(t); }); } catch (e) {}
+    return Promise.resolve(legacyCopy(t));
+  }
+  function finishCopy(code) {
+    return copyNow(code).then(function (ok) {
+      if (ok) { meta.exp = Date.now(); saveMeta(); say('sv-m1', 'Code copié. Colle-le dans l’autre version, dans « Restaurer ou fusionner ».', 'good'); paintSync(); }
+      else { el['sv-out'].value = code; el['sv-out'].hidden = false; el['sv-out'].focus(); el['sv-out'].select(); say('sv-m1', 'Copie automatique impossible : sélectionne le code ci-dessous et copie-le.'); }
+    });
+  }
+  function onCopy() {
+    say('sv-m1'); el['sv-out'].hidden = true;
+    if (sv.code) finishCopy(sv.code); else encodeCode(exportText()).then(finishCopy);
+  }
+  function viaLink(name, data) {
+    try {
+      var blob = data instanceof window.Blob ? data : new window.Blob([data], { type: /\.html$/.test(name) ? 'text/html' : 'application/json' });
+      var url = window.URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = url; a.download = name; a.rel = 'noopener'; a.style.display = 'none';
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { window.URL.revokeObjectURL(url); if (a.parentNode) a.parentNode.removeChild(a); }, 4000);
+      return 'sent';
+    } catch (e) { return 'unavailable'; }
+  }
+  function getDl() {   // capacité « downloads » de l'artefact : obtenue d'avance, avant le clic
+    if (!dlp) dlp = !OFFLINE && window.claude && window.claude.use ? Promise.resolve(window.claude.use('downloads')).catch(function () { return null; }) : Promise.resolve(null);
+    return dlp;
+  }
+  function saveFile(name, data) {   // 'saved' (confirmé), 'sent' (téléchargement lancé), 'declined', 'unavailable'
+    var framed = !OFFLINE && !!(window.claude && window.claude.use);
+    return getDl().then(function (dl) {
+      if (!dl) return framed ? 'unavailable' : viaLink(name, data);   // dans l'artefact, un lien « download » ne fait rien : seule la capacité enregistre
+      try { return dl.save({ filename: name, data: data }).then(function () { return 'saved'; }, function (e) { return e && e.code === 'declined' ? 'declined' : 'unavailable'; }); }
+      catch (e) { return 'unavailable'; }
+    });
+  }
+  function shareFile(name, text) {   // feuille de partage du téléphone (« Enregistrer dans Fichiers », AirDrop, Messages…) ; null si elle n'existe pas
+    try {
+      var n = window.navigator;
+      if (!PWA || !n.share || !n.canShare || !window.File) return null;
+      var f = new window.File([text], name, { type: 'application/json' });
+      if (!n.canShare({ files: [f] })) return null;
+      return n.share({ files: [f] }).then(function () { return 'shared'; }, function (e) { return e && e.name === 'AbortError' ? 'declined' : 'unavailable'; });
+    } catch (e) { return null; }
+  }
+  function onSave() {
+    var name = 'culture-g-sauvegarde-' + dayKey(Date.now()) + '.json', text = exportText();
+    var p = shareFile(name, text);   // la feuille de partage doit s'ouvrir pendant le geste : appel direct, sans attente
+    say('sv-m1'); el['sv-out'].hidden = true;
+    (p || saveFile(name, text)).then(function (r) {
+      if (r === 'saved' || r === 'sent' || r === 'shared') {
+        meta.exp = Date.now(); saveMeta();
+        say('sv-m1', r === 'shared' ? 'Sauvegarde partagée : « ' + name + ' ». Importe-la dans l’autre version pour tout retrouver.' :
+          (r === 'saved' ? 'Fichier enregistré' : 'Téléchargement lancé') + ' : « ' + name + ' ». Importe-le dans l’autre version pour tout retrouver.', 'good'); paintSync();
+      } else if (r === 'declined') say('sv-m1', 'Enregistrement annulé.');
+      else say('sv-m1', 'L’enregistrement d’un fichier n’est pas disponible ici : copie plutôt le code.', 'bad');
+    });
+  }
+  function readText(f) {
+    if (f.text) return f.text();
+    return new Promise(function (ok, ko) { var r = new FileReader(); r.onload = function () { ok(String(r.result)); }; r.onerror = function () { ko(bad('lecture')); }; r.readAsText(f); });
+  }
+  function runImport(text) {
+    say('sv-m2');
+    return parseBackup(text).then(function (p) {
+      var r = importDoc(p.doc);
+      meta.imp = Date.now(); saveMeta();
+      el['sv-code'].value = ''; el['sv-import'].disabled = true;
+      say('sv-m2', importMsg(r), 'good'); prepCode(); paintSync();
+    }).catch(function (e) { say('sv-m2', errMsg(e), 'bad'); });
+  }
+  function onFile() {
+    var f = el['sv-file'].files && el['sv-file'].files[0];
+    if (!f) return;
+    if (f.size > 30e6) { say('sv-m2', 'Ce fichier est trop volumineux pour être une sauvegarde.', 'bad'); el['sv-file'].value = ''; return; }
+    readText(f).then(runImport, function (e) { say('sv-m2', errMsg(e), 'bad'); }).then(function () { el['sv-file'].value = ''; });
+  }
+  function onGet() {   // version en ligne : récupère le fichier autonome publié à côté de la page et propose de l'enregistrer
+    var b = el['sv-get'];
+    b.disabled = true; say('sv-m3', 'Préparation du fichier…');
+    var fail = function (t) { b.disabled = false; say('sv-m3', t, 'bad'); };
+    Promise.resolve().then(function () { return window.fetch(APP_FILE, { cache: 'no-store' }); }).then(function (r) {
+      if (!r.ok) throw bad('http');
+      return r.blob();
+    }).then(function (blob) {
+      if (!blob.size) throw bad('http');
+      return saveFile('culture-g-hors-ligne.html', blob);
+    }).then(function (r) {
+      b.disabled = false;
+      if (r === 'saved' || r === 'sent') say('sv-m3', (r === 'saved' ? 'Fichier enregistré' : 'Téléchargement lancé') + ' : « culture-g-hors-ligne.html ». Ouvre-le dans ton navigateur : il fonctionne sans connexion.', 'good');
+      else if (r === 'declined') say('sv-m3', 'Enregistrement annulé.');
+      else fail('L’enregistrement d’un fichier n’est pas disponible ici.');
+    }, function () { fail('Impossible de récupérer le fichier : vérifie ta connexion puis réessaie.'); });
+  }
+
+  /* ---------- Application installée (PWA) : service worker, mises à jour, aide à l'installation ----------
+     Le service worker (sw.js) garde l'app en cache : elle s'ouvre sans réseau. Une nouvelle version publiée se télécharge en arrière-plan
+     (au lancement, au retour sur l'app, au retour du réseau, ou sur demande), puis un bandeau propose de relancer. La progression ne bouge pas :
+     elle vit dans localStorage, que le service worker ne touche pas. */
+  var up = { reg: null, had: false, ready: false, found: false, last: 0 }, hintGone = false;
+  var SHARE = '<svg class="shr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3.5M8 7l4-4 4 4M7 10H6a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
+  function standalone() { var n = window.navigator; return !!(n.standalone || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)); }
+  function isIOS() { var n = window.navigator, u = n.userAgent || ''; return /iPad|iPhone|iPod/.test(u) || (/Macintosh/.test(u) && n.maxTouchPoints > 1); }
+  function hintSeen() { try { return hintGone || window.localStorage.getItem(HINT_KEY) === '1'; } catch (e) { return hintGone; } }
+  function renderNote() {
+    var n = el.note, t = el['note-t'], b = el['note-b'], s;
+    if (!PWA) { n.hidden = true; return; }
+    if (up.ready) {
+      t.textContent = nb('Mise à jour prête : de nouvelles questions t’attendent.');
+      b.textContent = 'Relancer'; b.dataset.act = 'reload'; n.hidden = false;
+    } else if (isIOS() && !standalone() && !hintSeen()) {
+      t.textContent = nb('Pour jouer sans connexion, installe l’app : touche ');
+      s = document.createElement('span'); s.className = 'nw'; s.innerHTML = SHARE; s.appendChild(document.createTextNode('Partager')); t.appendChild(s);
+      t.appendChild(document.createTextNode(nb(', puis « Sur l’écran d’accueil ».')));
+      b.textContent = 'Compris'; b.dataset.act = 'hint'; n.hidden = false;
+    } else n.hidden = true;
+  }
+  function onNote() {
+    if (el['note-b'].dataset.act === 'reload') { window.location.reload(); return; }
+    hintGone = true;
+    try { window.localStorage.setItem(HINT_KEY, '1'); } catch (e) {}
+    renderNote();
+  }
+  function checkUpdate(manual) {   // 'ready' (prête) · 'wait' (se télécharge) · 'current' · 'offline' · 'error'
+    var reg = up.reg;
+    if (!reg) return Promise.resolve('error');
+    if (up.ready) return Promise.resolve('ready');
+    if (!isOnline()) return Promise.resolve('offline');
+    up.last = Date.now(); up.found = false;
+    return reg.update().then(function () {
+      return new Promise(function (ok) { setTimeout(ok, manual ? 2500 : 0); });   // laisse à une nouvelle version le temps de s'installer et de prendre la main
+    }).then(function () { return up.ready ? 'ready' : up.found || reg.installing || reg.waiting ? 'wait' : 'current'; }, function () { return 'error'; });
+  }
+  function onUpdate() {
+    var b = el['sv-upd'];
+    if (up.ready) { window.location.reload(); return; }
+    b.disabled = true; say('sv-m4', 'Recherche d’une nouvelle version…');
+    checkUpdate(true).then(function (r) {
+      b.disabled = false;
+      if (r === 'ready') say('sv-m4', 'Mise à jour prête : relance l’application.', 'good');
+      else if (r === 'wait') say('sv-m4', 'Une nouvelle version se télécharge : elle sera prête dans un instant.');
+      else if (r === 'current') say('sv-m4', 'Tu as la dernière version.', 'good');
+      else if (r === 'offline') say('sv-m4', 'Pas de connexion : réessaie quand le réseau sera de retour.');
+      else say('sv-m4', 'Impossible de vérifier pour l’instant : réessaie dans un moment.', 'bad');
+      renderSv();
+    });
+  }
+  function autoCheck() { if (PWA && up.reg && Date.now() - up.last > 20 * 60000) checkUpdate(false); }
+  function initApp() {
+    if (!PWA) return;
+    renderNote();
+    var sw = window.navigator.serviceWorker;
+    try { if (window.navigator.storage && window.navigator.storage.persist) window.navigator.storage.persist().catch(function () {}); } catch (e) {}   // garder les données même si l'appareil manque de place
+    if (!sw || !/^https?:$/.test(window.location.protocol)) return;
+    up.had = !!sw.controller;   // la toute première prise de contrôle n'est pas une mise à jour
+    sw.addEventListener('controllerchange', function () {
+      if (up.had) {
+        up.ready = true; renderNote();
+        if (!el.svv.hidden) { renderSv(); say('sv-m4', 'Mise à jour prête : relance l’application.', 'good'); }
+      }
+      up.had = true;
+    });
+    sw.register('sw.js', { scope: './', updateViaCache: 'none' }).then(function (reg) {
+      up.reg = reg; reg.addEventListener('updatefound', function () { up.found = true; });
+      checkUpdate(false);
+    }).catch(function () {});
+  }
+
+  /* ---------- Carte, drapeau, illustration ---------- */
+  var world = null;
+  function buildWorld() {
+    var svg = document.createElementNS(NS, 'svg'), g = document.createElementNS(NS, 'g'), by = {};
+    svg.setAttribute('class', 'map'); svg.setAttribute('viewBox', '0 0 1800 900'); svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+    Object.keys(WORLD).forEach(function (cc) {
+      var p = document.createElementNS(NS, 'path'); p.setAttribute('d', WORLD[cc]); p.setAttribute('class', 'land'); p.setAttribute('fill-rule', 'evenodd'); g.appendChild(p); by[cc] = p;
+    });
+    var pin = document.createElementNS(NS, 'circle'); pin.setAttribute('class', 'pin');
+    svg.appendChild(g); svg.appendChild(pin);
+    world = { svg: svg, by: by, pin: pin, on: [] };
+  }
+  function drawMap(v) {
+    if (!world) buildWorld();
+    world.on.forEach(function (p) { p.setAttribute('class', 'land'); }); world.on = [];
+    (v.cc || []).forEach(function (cc) { var p = world.by[cc]; if (p) { p.setAttribute('class', 'land hit'); world.on.push(p); } });
+    var cx = (v.ll[1] + 180) * 5, cy = (90 - v.ll[0]) * 5, vw = v.z * 5, vh = vw / 2;
+    var x0 = Math.max(0, Math.min(1800 - vw, cx - vw / 2)), y0 = Math.max(0, Math.min(900 - vh, cy - vh / 2));
+    world.svg.setAttribute('viewBox', x0 + ' ' + y0 + ' ' + vw + ' ' + vh);
+    world.pin.setAttribute('cx', cx); world.pin.setAttribute('cy', cy); world.pin.setAttribute('r', vw * 0.014);
+    return world.svg;
+  }
+  function glyph(svg, kind) { var d = document.createElement('div'); d.className = 'glyph ' + kind; d.innerHTML = svg || ''; return d; }
+  function picInto(fig, v) {
+    fig.textContent = '';
+    if (v.t === 'map') {
+      fig.className = 'pic'; fig.appendChild(drawMap(v));
+      if (v.f && FLAGS[v.f]) { var c = document.createElement('div'); c.className = 'chip'; c.innerHTML = FLAGS[v.f]; fig.appendChild(c); }
+    } else if (v.t === 'flag') { fig.className = 'pic tile'; fig.appendChild(glyph(FLAGS[v.cc], 'flag')); }
+    else { fig.className = 'pic tile'; fig.appendChild(glyph(EMOJI[v.e], 'emoji')); }
+  }
+  function drawPic(v) { picInto(el.pic, v); }
+  /* ---------- Tirage d'une partie : dix questions, trois niveaux, thèmes alternés ---------- */
+  function balanced(list, k) {
+    var g = {}; shuffle(list.slice()).forEach(function (q) { (g[q.cat] = g[q.cat] || []).push(q); });
+    var names = shuffle(Object.keys(g)), out = [];
+    while (out.length < k) {
+      var took = false;
+      for (var i = 0; i < names.length && out.length < k; i++) { var a = g[names[i]]; if (a.length) { out.push(a.pop()); took = true; } }
+      if (!took) break;
+    }
+    return out;
+  }
+  function pickRound(pool, n) {
+    var by = { 1: [], 2: [], 3: [] }, out = [], want = { 1: 4, 2: 4, 3: 2 };
+    pool.forEach(function (q) { by[q.lvl].push(q); });
+    [1, 2, 3].forEach(function (l) { out = out.concat(balanced(by[l], want[l])); });
+    if (out.length < n) {
+      var used = {}; out.forEach(function (q) { used[q.id] = 1; });
+      out = out.concat(balanced(pool.filter(function (q) { return !used[q.id]; }), n - out.length));
+    }
+    return shuffle(out).slice(0, n);
+  }
+
+  /* ---------- Révision espacée ----------
+     Une erreur (ou un temps écoulé) remet la question en boîte 0 : elle est à revoir tout de suite. Une bonne réponse faite quand la question
+     est due la monte d'une boîte, donc le rappel s'espace : 1, 3, 7, 16 puis 35 jours, après quoi elle est acquise (boîte 6).
+     Une bonne réponse donnée dans les cinq dernières secondes compte comme une hésitation : la boîte ne monte pas (minimum boîte 1).
+     Revoir une question avant son échéance ne change rien. */
+  function reviewUpdate(id, right, slow, now) {
+    var r = S.rev[id];
+    if (!right) { S.rev[id] = [0, now, now]; return 'again'; }
+    if (r && r[0] >= 6) return null;
+    if (r) {
+      if (r[1] > now) return null;
+      var b = slow ? Math.max(1, r[0]) : r[0] + 1;
+      if (b > 5) { S.rev[id] = [6, 0, now]; return 'acquired'; }
+      S.rev[id] = [b, now + GAPS[b] * DAY, now]; return 'later';
+    }
+    if (slow) { S.rev[id] = [1, now + DAY, now]; return 'later'; }
+    return null;
+  }
+  function dueList(now) {
+    var out = [];
+    BANK.forEach(function (q) { var r = S.rev[q.id]; if (r && r[0] < 6 && r[1] <= now) out.push(q); });
+    return out.sort(function (a, b) { return S.rev[a.id][1] - S.rev[b.id][1]; });
+  }
+  function nextDue(now) {
+    var m = null;
+    BANK.forEach(function (q) { var r = S.rev[q.id]; if (r && r[0] < 6 && r[1] > now && (m === null || r[1] < m)) m = r[1]; });
+    return m;
+  }
+  function dayStart(t) { var d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); }
+  function whenDue(t, now) { var k = Math.round((dayStart(t) - dayStart(now)) / DAY); return k <= 0 ? 'plus tard aujourd’hui' : k === 1 ? 'demain' : 'dans ' + k + ' jours'; }
+
+  /* ---------- Objectif du jour : dix questions répondues par jour, jours d'affilée ---------- */
+  function dayKey(t) { var d = new Date(t); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function bumpDay(now) { var k = dayKey(now); S.days[k] = (S.days[k] || 0) + 1; }
+  function streak() {
+    var d = new Date(), n = 0;
+    d.setHours(12, 0, 0, 0);
+    if ((S.days[dayKey(d)] || 0) < GOAL) d.setDate(d.getDate() - 1);
+    while ((S.days[dayKey(d)] || 0) >= GOAL && n < 5000) { n++; d.setDate(d.getDate() - 1); }
+    return n;
+  }
+  function todayCount() { return S.days[dayKey(Date.now())] || 0; }
+
+  /* ---------- Favoris ---------- */
+  function isFav(id) { var f = S.fav[id]; return !!f && f[0] === 1; }
+  function favList() { return BANK.filter(function (q) { return isFav(q.id); }).sort(function (a, b) { return S.fav[b.id][1] - S.fav[a.id][1]; }); }
+  function paintStar(b, on) {
+    b.setAttribute('aria-pressed', String(on));
+    var t = b.querySelector('.star-t'); if (t) t.textContent = on ? 'Dans tes favoris' : 'Ajouter aux favoris';
+  }
+  function toggleFav(id) {
+    var on = !isFav(id);
+    S.fav[id] = [on ? 1 : 0, Date.now()];
+    saveLocal(); scheduleWrite();
+    Array.prototype.forEach.call(document.querySelectorAll('[data-star="' + id + '"]'), function (b) { paintStar(b, on); });
+    if (!el.favv.hidden) renderFavHead();
+    el.live.textContent = on ? 'Ajouté aux favoris.' : 'Retiré des favoris.';
+  }
+  function starBtn(id) {
+    var b = mk('button', 'star'); b.type = 'button'; b.dataset.star = id; b.innerHTML = STAR + '<span class="star-t"></span>';
+    paintStar(b, isFav(id));
+    b.addEventListener('click', function () { toggleFav(id); });
+    return b;
+  }
+
+  /* ---------- Écrans ---------- */
+  var game = null, tick = null, cur = { cat: null }, tab = 'list';
+  function view(n) {
+    ['home', 'catv', 'qlv', 'lnv', 'histv', 'favv', 'bkv', 'svv', 'rcv', 'game', 'end', 'bil'].forEach(function (k) { el[k].hidden = k !== n; });
+    el.brand.hidden = n !== 'home'; el.back.hidden = n === 'home'; el.track.hidden = n !== 'game' && n !== 'end';
+    el.finish.hidden = !(n === 'game' && game && game.mode === 'rev');
+    el.back.textContent = n === 'rcv' ? '‹ Résultat' : n === 'qlv' || n === 'lnv' ? '‹ ' + cur.cat : '‹ Accueil';
+    if (n !== 'game') { el.meta.textContent = ''; stopTimer(); }
+    hideTip();
+    if (n === 'home') renderHome();
+    window.scrollTo(0, 0);
+  }
+  /* Typographie française : espaces insécables avant ? ! : ; » % et les unités, entre un nombre et son unité. */
+  function nb(s) {
+    return String(s).replace(/ ([?!:;»])/g, ' $1').replace(/« /g, '« ')
+      .replace(/(\d) (?=\d{3}(?!\d))/g, '$1 ')
+      .replace(/(\d) (km\/h|km|cm|mm|m|kg|g|°C|°|%|€|h|min|s|pts|points?)(?![\p{L}\d’'])/gu, '$1 $2');
+  }
+
+  /* Accueil */
+  function renderHome() {
+    var t = totals(), u = unseen().length, lv = ST.level(t.p), n = series().length;
+    el.total.textContent = fmt(t.p);
+    el.hlvl.textContent = 'Niveau ' + lv.n + ' · ' + lv.title;
+    el['m-new'].disabled = u === 0;
+    var answered = BANK.length - u;
+    el['m-new-d'].textContent = u === 0 ? 'Tu as répondu à toutes les questions' : plural(u, 'question jamais répondue', 'questions jamais répondues');
+    el['m-new-bar'].style.width = Math.round(100 * answered / BANK.length) + '%';
+    el['m-new-t'].textContent = plural(answered, 'question répondue', 'questions répondues') + ' sur ' + fmt(BANK.length);
+    el['m-rand-d'].textContent = 'Tout le catalogue, y compris les questions déjà vues';
+    var now = Date.now(), due = dueList(now).length, nd = due ? null : nextDue(now), cnt = todayCount(), st = streak(), nf = favList().length;
+    el['m-rev'].disabled = due === 0;
+    el['m-rev-d'].textContent = due ? plural(due, 'question à revoir', 'questions à revoir') : nd ? 'Rien à revoir pour le moment · prochain rappel ' + whenDue(nd, now) : 'Les questions ratées reviendront ici, à intervalles espacés';
+    el['goal-t'].textContent = nb((cnt >= GOAL ? 'Objectif atteint aujourd’hui' : 'Aujourd’hui : ' + cnt + ' / ' + GOAL + ' questions') + (st ? ' · ' + plural(st, 'jour d’affilée', 'jours d’affilée') : ''));
+    el['goal-bar'].style.width = Math.min(100, Math.round(100 * cnt / GOAL)) + '%';
+    el['goal-bar'].className = cnt >= GOAL ? 'good' : '';
+    el['goal-t'].className = 'lvl-line' + (cnt >= GOAL ? ' t-good' : '');
+    el['fav-n'].textContent = nf ? plural(nf, 'question', 'questions') : 'Aucun';
+    el.stats.hidden = t.r + t.w > 0;
+    el.stats.textContent = '10 questions par partie, 20 secondes pour répondre.';
+    el['hist-n'].textContent = n ? plural(n, 'série', 'séries') : 'Aucune série';
+    renderCats(); renderStats();
+    paintSync(); renderNote();
+  }
+  function renderCats() {
+    el.cats.textContent = '';
+    cats.forEach(function (c) {
+      var s = catStats(c), tn = tone(s.pct), b = mk('button', 'row'), top = mk('span', 'r-top'), sub = mk('span', 'r-sub'), m = mk('span', 'meter'), bar = mk('i');
+      b.type = 'button'; b.dataset.cat = c;
+      top.appendChild(addEmo(mk('span', 'r-name', c), CAT_EMO[c])); top.appendChild(mk('span', 'r-pct' + (tn ? ' t-' + tn : ''), s.pct === null ? '–' : nb(s.pct + ' %')));
+      bar.style.width = (s.pct === null ? 0 : s.pct) + '%'; if (tn) bar.className = tn; m.appendChild(bar);
+      sub.appendChild(m); sub.appendChild(mk('span', 'r-n', s.seen + ' / ' + s.tot));
+      b.appendChild(top); b.appendChild(sub);
+      b.setAttribute('aria-label', c + ', ' + (s.pct === null ? 'pas encore de réponse' : s.pct + ' % de bonnes réponses') + ', ' + s.seen + ' questions vues sur ' + s.tot);
+      el.cats.appendChild(b);
+    });
+  }
+  function renderStats() {
+    var c = culture(), t = totals(), lv = ST.level(t.p), ss = series(), n = ss.length, i;
+    // Moyenne générale face à la moyenne nationale estimée
+    var ok = c.n >= 5;
+    el['cu-empty'].hidden = ok; el['cu-body'].hidden = !ok;
+    if (ok) {
+      var vd = verdictOf(c.pct), p = Math.min(99, Math.max(1, Math.round(c.pct))), d = null, tail = ' depuis la série précédente', gs = ss.filter(function (s) { return num(s.g); });
+      if (gs.length >= 2) d = gs[gs.length - 1].g - gs[gs.length - 2].g;
+      el['cu-pct'].textContent = nb(fr1(100 * c.rate) + ' %');
+      el['cu-verd'].textContent = vd.t; el['cu-verd'].className = 'big t-' + vd.tone;
+      el['cu-me'].className = 'me ' + vd.tone;
+      el['cu-sub'].textContent = nb('Mieux que ' + p + ' % des gens');
+      if (d !== null) {   // la variation depuis la série précédente prend la couleur de son sens
+        el['cu-sub'].appendChild(document.createTextNode(' · '));
+        el['cu-sub'].appendChild(mk('span', d > 0 ? 't-good' : d < 0 ? 't-bad' : '', nb(d > 0 ? '▲ +' + plural(d, 'point', 'points') : d < 0 ? '▼ −' + plural(-d, 'point', 'points') : '= stable')));
+        el['cu-sub'].appendChild(document.createTextNode(tail));
+      }
+      el['cu-me'].style.left = Math.min(97, Math.max(3, c.pct)) + '%';
+      el['cu-gauge'].setAttribute('aria-label', 'Ta moyenne générale : mieux que ' + p + ' % des gens ; la moyenne nationale estimée est à 50 %.');
+      var rel = c.n < 30 || c.sd >= 0.6 ? 'estimation provisoire' : c.sd >= 0.4 ? 'estimation assez fiable' : 'estimation fiable';
+      el['cu-cmp'].textContent = nb('Moyenne nationale estimée sur tes ' + plural(c.n, 'question', 'questions') + ' : ' + Math.round(100 * c.avg) + ' % (' + rel + ').');
+    }
+    // Score moyen par série
+    if (n) {
+      var s10 = 0, sp = 0, se = 0, sa = 0;
+      ss.forEach(function (s) { s10 += s.r / s.n * 10; sp += s.p; se += num(s.e) ? s.e : 0; sa += num(s.a) ? s.a : 0; });
+      el.av10.textContent = fr1(s10 / n); el.av10.className = 't-' + tone(10 * s10 / n); el.avp.textContent = fmt(Math.round(sp / n));
+      el.avn.textContent = nb('Sur ' + plural(n, 'série', 'séries') + ' · moyenne estimée des gens : ' + fr1(se / n) + ' / 10, ' + fmt(Math.round(sa / n)) + ' points.');
+      var tg = trendOf(ss); el.avt.hidden = !tg;
+      if (tg) { el.avt.textContent = nb('Tendance : ' + trendShort(tg)); el.avt.className = 'sub' + (trendReading(tg).go ? (tg.slope > 0 ? ' t-good' : ' t-bad') : ''); }
+    } else { el.av10.textContent = '–'; el.av10.className = ''; el.avp.textContent = '–'; el.avn.textContent = 'Termine une série pour voir ta moyenne.'; el.avt.hidden = true; }
+    // Niveau
+    el['lv-t'].textContent = 'Niveau ' + lv.n + ' · ' + lv.title;
+    el['lv-bar'].style.width = Math.round(100 * lv.cur / lv.span) + '%';
+    el['lv-d'].textContent = fmt(t.p) + ' points cumulés · plus que ' + fmt(lv.to - t.p) + ' pour le niveau ' + (lv.n + 1) + '.';
+  }
+
+  /* Catégorie */
+  function openCat(c) { cur.cat = c; view('catv'); renderCat(); }
+  function renderCat() {
+    var c = cur.cat, s = catStats(c);
+    el['cv-t'].textContent = c; addEmo(el['cv-t'], CAT_EMO[c]);
+    el['cv-p'].textContent = s.pct === null ? 'Pas encore de réponse' : nb(s.pct + ' % de bonnes réponses');
+    el['cv-d'].textContent = plural(s.seen, 'question vue', 'questions vues') + ' sur ' + fmt(s.tot) + (s.r + s.w ? ' · ' + plural(s.r, 'bonne réponse', 'bonnes réponses') + ' sur ' + plural(s.r + s.w, 'réponse', 'réponses') : '');
+    el['cv-p'].className = 'lvl-line' + (s.pct === null ? '' : ' t-' + tone(s.pct));
+    el['c-new'].disabled = s.unseen === 0;
+    el['c-new-d'].textContent = s.unseen === 0 ? 'Tu as répondu à toutes les questions de cette catégorie' : plural(s.unseen, 'question jamais répondue', 'questions jamais répondues');
+    el['c-rand-d'].textContent = 'Tout le thème, y compris les questions déjà vues';
+    paintStack(el['c-all-bar'], counts(c));
+    el['c-learn'].hidden = !LEARN[c];
+  }
+
+  /* Toutes les questions d'un thème, regroupées par difficulté : les répondues en surbrillance (vert = dernière réponse juste,
+     rouge = fausse), les inédites en gris sans réponse affichée. Filtres : toutes, justes, fausses, inédites. */
+  var QF = ['all', 'ok', 'ko', 'new', 'old'];
+  var QF_NAME = { all: 'Toutes', ok: 'Justes', ko: 'Fausses', 'new': 'Inédites', old: 'Résultat inconnu' };
+  var QF_EMPTY = { all: 'Aucune question.', ok: 'Aucune bonne réponse pour le moment.', ko: 'Aucune erreur pour le moment.', 'new': 'Tu as répondu à toutes les questions de ce thème.', old: 'Aucune question dans cette sélection.' };
+  function paintStack(box, k) {   // barre empilée : justes, fausses, résultat inconnu, puis le reste (inédites) en fond
+    box.textContent = '';
+    ['ok', 'ko', 'old', 'new'].forEach(function (s) { if (k[s]) { var i = mk('i', s); i.style.flex = k[s] + ' 1 0%'; box.appendChild(i); } });
+  }
+  function tally(e, s) {
+    var a = [];
+    if (e[0] > 0) a.push('juste ' + fmt(e[0]) + ' fois');
+    if (e[1] > 0) a.push('fausse ' + fmt(e[1]) + ' fois');
+    var t = a.length ? 'Répondue ' + a.join(', ') + '.' : 'Déjà répondue.';
+    return s === 'old' ? t + ' Le résultat de la dernière réponse n’est pas connu : réponds-y de nouveau pour le savoir.' : t;
+  }
+  function qlRow(r, open) {
+    var q = r.q, s = r.s, e = S.seen[q.id], rq = mk('span', 'rq', nb(q.q)), m = mk('span', 'mk ' + (s === 'ok' ? 'good' : s === 'ko' ? 'bad' : s));
+    if (s === 'new') {
+      var row = mk('div', 'rrow qrow new'), sm = mk('div', 'qsum');
+      m.innerHTML = ICON.ring; rq.appendChild(sr('pas encore répondue'));
+      sm.appendChild(m); sm.appendChild(rq); row.appendChild(sm);
+      return row;
+    }
+    var d = mk('details', 'rrow qrow ' + s), sum = mk('summary'), b = mk('div', 'rbody');
+    d.dataset.id = q.id;
+    m.innerHTML = s === 'ok' ? ICON.ok : s === 'ko' ? ICON.ko : ICON.dash;
+    rq.appendChild(sr(s === 'ok' ? 'dernière réponse juste' : s === 'ko' ? 'dernière réponse fausse' : 'répondue, résultat inconnu'));
+    sum.appendChild(m); sum.appendChild(rq);
+    b.appendChild(mk('p', 'ra', nb('Réponse : ' + q.ok)));
+    b.appendChild(mk('p', 'rn', tally(e, s)));
+    b.appendChild(mk('p', 'rx', nb(q.why)));
+    b.appendChild(starBtn(q.id));
+    d.open = !!open[q.id];
+    d.appendChild(sum); d.appendChild(b);
+    return d;
+  }
+  function drawQlList() {
+    var list = el['ql-list'], open = {}, shown = cur.rows.filter(function (r) { return cur.f === 'all' || r.s === cur.f; });
+    Array.prototype.forEach.call(list.querySelectorAll('details[open]'), function (d) { open[d.dataset.id] = 1; });
+    list.textContent = '';
+    if (!shown.length) { list.appendChild(mk('p', 'muted', QF_EMPTY[cur.f])); return; }
+    [1, 2, 3].forEach(function (lv) {
+      var g = shown.filter(function (r) { return r.q.lvl === lv; });
+      if (!g.length) return;
+      var box = mk('div', 'list');
+      list.appendChild(mk('h2', 'sec', LEVEL[lv]));
+      g.forEach(function (r) { box.appendChild(qlRow(r, open)); });
+      list.appendChild(box);
+    });
+  }
+  function openQl() { cur.f = 'all'; view('qlv'); renderQl(); }
+  function renderQl() {
+    var c = cur.cat, k = { all: 0, ok: 0, ko: 0, 'new': 0, old: 0 }, box = el['ql-flts'];
+    cur.rows = [];
+    BANK.forEach(function (q) { if (q.cat !== c) return; var s = stateOf(q); cur.rows.push({ q: q, s: s }); k.all++; k[s]++; });
+    if (cur.f === 'old' && !k.old) cur.f = 'all';
+    el['ql-t'].textContent = c; addEmo(el['ql-t'], CAT_EMO[c]);
+    paintStack(el['ql-stack'], k);
+    el['ql-stack'].setAttribute('aria-label', plural(k.ok, 'juste', 'justes') + ', ' + plural(k.ko, 'fausse', 'fausses') + ', ' + plural(k['new'], 'inédite', 'inédites') + (k.old ? ', ' + fmt(k.old) + ' au résultat inconnu' : '') + ', sur ' + plural(k.all, 'question', 'questions'));
+    box.textContent = ''; box.className = 'flts' + (k.old ? ' five' : '');
+    QF.forEach(function (f) {
+      if (f === 'old' && !k.old) return;
+      var b = mk('button', 'flt ' + f);
+      b.type = 'button'; b.dataset.f = f; b.setAttribute('aria-pressed', String(cur.f === f));
+      b.appendChild(mk('b', null, fmt(k[f]))); b.appendChild(mk('span', null, QF_NAME[f]));
+      box.appendChild(b);
+    });
+    drawQlList();
+  }
+
+  /* Favoris : liste des questions marquées, avec entraînement */
+  function openFav() { view('favv'); renderFav(); }
+  function renderFavHead() {
+    var n = favList().length;
+    el['fv-t'].textContent = n ? plural(n, 'question', 'questions') : 'Aucun favori';
+    el['fv-d'].textContent = n ? 'Les questions que tu as marquées d’une étoile. Entraîne-toi dessus ou relis les réponses.' : 'Touche l’étoile sous l’explication d’une question pour la garder ici.';
+    el['fv-play'].hidden = !n;
+  }
+  function renderFav() {
+    var items = favList(), list = el['fv-list'];
+    renderFavHead();
+    list.textContent = ''; list.hidden = !items.length;
+    items.forEach(function (q) {
+      var r = mk('div', 'frow');
+      r.appendChild(addEmo(mk('p', 'fcat', q.cat), CAT_EMO[q.cat]));
+      r.appendChild(mk('p', 'rq', nb(q.q)));
+      r.appendChild(mk('p', 'ra', nb('Réponse : ' + q.ok)));
+      r.appendChild(mk('p', 'rx', nb(q.why)));
+      r.appendChild(starBtn(q.id));
+      list.appendChild(r);
+    });
+  }
+
+  /* Revoir ma série : les questions de la série qui vient de se terminer, avec la bonne réponse et l'explication */
+  function openRecap() { if (!game) return; view('rcv'); renderRecap(); }
+  function renderRecap() {
+    var g = game, list = el['rc-list'], nOk = g.log.filter(function (e) { return e.right; }).length;
+    el['rc-d'].textContent = nb(nOk + ' / ' + g.log.length + ' bonnes réponses. Les erreurs sont dépliées ; touche une question pour voir son explication.');
+    list.textContent = '';
+    g.log.forEach(function (e) {
+      var d = mk('details', 'rrow'), s = mk('summary'), m = mk('span', 'mk ' + (e.right ? 'good' : 'bad')), b = mk('div', 'rbody');
+      m.innerHTML = e.right ? ICON.ok : ICON.ko; m.appendChild(sr(e.right ? 'vrai' : 'faux'));
+      s.appendChild(m); s.appendChild(mk('span', 'rq', nb(e.item.q))); s.appendChild(mk('span', 'rp', e.right ? '+' + e.pts : '0'));
+      b.appendChild(mk('p', 'ra', nb('Réponse : ' + e.item.ok)));
+      if (!e.right) b.appendChild(mk('p', 'rw', e.timeout ? 'Temps écoulé' : nb('Ta réponse : ' + e.chosen)));
+      b.appendChild(mk('p', 'rx', nb(e.item.why)));
+      b.appendChild(starBtn(e.item.id));
+      d.open = !e.right;
+      d.appendChild(s); d.appendChild(b); list.appendChild(d);
+    });
+  }
+
+  /* Moyenne générale en direct : pourcentage de bonnes réponses, variation due à la dernière réponse (ou à toute la session), message de niveau.
+     Renvoie la même information en texte pour les lecteurs d'écran. */
+  function avgLine(host, c1, c0, label) {
+    var m1, d, vd, say, tx;
+    host.textContent = '';
+    if (!c1.n) { host.hidden = true; return ''; }
+    host.hidden = false;
+    m1 = 100 * c1.rate; say = label + ' ' + fr1(m1) + ' %';
+    host.appendChild(mk('b', null, nb(say)));
+    d = c0 && c0.n ? Math.round(m1 * 10) / 10 - Math.round(100 * c0.rate * 10) / 10 : null;
+    if (d !== null && Math.abs(d) >= 0.05) {
+      tx = fr1(Math.abs(d)) + (Math.abs(d) < 2 ? ' point' : ' points');
+      host.appendChild(mk('span', d > 0 ? 't-good' : 't-bad', nb((d > 0 ? '▲ +' : '▼ −') + tx)));
+      say += ', ' + (d > 0 ? 'en hausse' : 'en baisse') + ' de ' + tx;
+    }
+    if (c1.n >= 5) { vd = verdictOf(c1.pct); host.appendChild(mk('span', 'v-t t-' + vd.tone, vd.t)); say += ' : ' + vd.t.toLowerCase(); }
+    else host.appendChild(mk('span', null, 'encore quelques questions pour la comparer à la moyenne'));
+    return say + '.';
+  }
+
+  /* Fiche « En savoir plus » d'un thème : l'essentiel, repères datés, notions clés, sources. Contenu rédigé et vérifié à part, sans lien avec les questions. */
+  function openLearn() { if (LEARN[cur.cat]) { view('lnv'); renderLearn(); } }
+  function renderLearn() {
+    var c = cur.cat, L = LEARN[c];
+    el['ln-t'].textContent = c; addEmo(el['ln-t'], CAT_EMO[c]);
+    el['ln-i'].textContent = nb(L.intro);
+    el['ln-dates'].textContent = ''; el['ln-terms'].textContent = ''; el['ln-src'].textContent = '';
+    L.dates.forEach(function (d) { var r = mk('div', 'tl'); r.appendChild(mk('b', null, nb(d[0]))); r.appendChild(mk('span', null, nb(d[1]))); el['ln-dates'].appendChild(r); });
+    L.terms.forEach(function (t) { var r = mk('div', 'nt'), p = mk('p'); p.appendChild(mk('b', null, nb(t[0]))); p.appendChild(document.createTextNode(nb(' — ' + t[1]))); r.appendChild(p); el['ln-terms'].appendChild(r); });
+    L.sources.forEach(function (s) {
+      var a = mk('a', 'row src'), top = mk('span', 'r-top'), ch = mk('span', 'chev', '↗');
+      a.href = s[2]; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      ch.setAttribute('aria-hidden', 'true');
+      top.appendChild(mk('span', 'r-name', s[0])); top.appendChild(ch);
+      a.appendChild(top); a.appendChild(mk('span', 'src-t', nb(s[1]))); a.appendChild(sr('s’ouvre dans un nouvel onglet'));
+      el['ln-src'].appendChild(a);
+    });
+    el['ln-note'].textContent = nb('Fiche vérifiée en ' + L.checked + ' d’après ces sources. Les dates anciennes sont des repères conventionnels.');
+  }
+
+  /* Banque de questions : toutes les questions avec leur seule bonne réponse, par thème. Une ligne s'ouvre sur l'illustration et l'explication ;
+     une seule ligne est ouverte à la fois (la carte du monde est partagée) et son contenu n'est construit qu'à l'ouverture. */
+  var bank = null, bkTimer = null;
+  function norm(s) { return String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
+  function buildBank() {
+    var frag = document.createDocumentFragment();
+    bank = { groups: [], open: null };
+    cats.forEach(function (c) {
+      var h = mk('h2', 'sec', c), box = mk('div', 'list'), g = { cat: c, h: h, box: box, rows: [] };
+      addEmo(h, CAT_EMO[c]);
+      BANK.filter(function (q) { return q.cat === c; }).sort(function (a, b) { return a.lvl - b.lvl; }).forEach(function (q) {
+        var d = mk('details', 'rrow brow'), sum = mk('summary'), bq = mk('span', 'bq'), sub = mk('span', 'bsub'), an = mk('span', 'sans', nb(q.ok));
+        d.dataset.id = q.id;
+        an.appendChild(sr('bonne réponse'));
+        bq.appendChild(mk('span', 'rq', nb(q.q)));
+        sub.appendChild(an); sub.appendChild(mk('span', 'rl', LEVEL[q.lvl]));
+        bq.appendChild(sub); sum.appendChild(bq); d.appendChild(sum); box.appendChild(d);
+        g.rows.push({ d: d, q: q, n: norm(q.q + ' ' + q.ok) });
+      });
+      bank.groups.push(g); frag.appendChild(h); frag.appendChild(box);
+    });
+    el['bk-list'].textContent = ''; el['bk-list'].appendChild(frag);
+  }
+  function applyBank() {
+    var words = norm(el['bk-q'].value.trim()).split(/\s+/).filter(Boolean), cat = el['bk-cat'].value, lv = +el['bk-lvl'].value || 0, total = 0;
+    bank.groups.forEach(function (g) {
+      var shown = 0;
+      g.rows.forEach(function (r) {
+        var on = (!cat || g.cat === cat) && (!lv || r.q.lvl === lv) && words.every(function (w) { return r.n.indexOf(w) >= 0; });
+        if (r.d.hidden === on) r.d.hidden = !on;
+        if (on) shown++;
+      });
+      g.h.hidden = g.box.hidden = !shown; total += shown;
+    });
+    el['bk-t'].textContent = total ? plural(total, 'question', 'questions') : 'Aucune question';
+    el['bk-e'].hidden = total > 0;
+    if (bank.open && bank.open.hidden) { bank.open.open = false; bank.open = null; }
+  }
+  function openBank() { view('bkv'); if (!bank) { buildBank(); applyBank(); } }
+  function onBankToggle(e) {
+    var d = e.target, q;
+    if (!bank || !d || d.tagName !== 'DETAILS' || !d.open) return;
+    q = BYID[d.dataset.id];
+    if (bank.open && bank.open !== d) bank.open.open = false;
+    bank.open = d;
+    if (!d.querySelector('.rbody')) {
+      var b = mk('div', 'rbody');
+      b.appendChild(mk('p', 'bans', nb('Réponse : ' + q.ok))); b.appendChild(mk('figure', 'pic')); b.appendChild(mk('p', 'rx', nb(q.why))); b.appendChild(starBtn(q.id));
+      d.appendChild(b);
+    }
+    picInto(d.querySelector('figure'), q.vis);
+    d.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
+  }
+  function setAns(on) {
+    el['bk-list'].classList.toggle('hide', !on);
+    el['bk-show'].setAttribute('aria-pressed', String(on)); el['bk-hide'].setAttribute('aria-pressed', String(!on));
+  }
+
+  /* Révision continue : toutes les questions à revoir, une par une et sans doublon, jusqu'à la fin ou jusqu'au bouton Finir, puis un bilan. */
+  function logRow(e, open) {
+    var d = mk('details', 'rrow'), s = mk('summary'), m = mk('span', 'mk ' + (e.right ? 'good' : 'bad')), b = mk('div', 'rbody');
+    m.innerHTML = e.right ? ICON.ok : ICON.ko; m.appendChild(sr(e.right ? 'vrai' : 'faux'));
+    s.appendChild(m); s.appendChild(mk('span', 'rq', nb(e.item.q)));
+    b.appendChild(mk('p', 'ra', nb('Réponse : ' + e.item.ok)));
+    if (!e.right) b.appendChild(mk('p', 'rw', e.timeout ? 'Temps écoulé' : nb('Ta réponse : ' + e.chosen)));
+    b.appendChild(mk('p', 'rx', nb(e.item.why)));
+    b.appendChild(starBtn(e.item.id));
+    d.open = !!open; d.appendChild(s); d.appendChild(b);
+    return d;
+  }
+  function endRev() {
+    var g = game;
+    if (!g || g.mode !== 'rev' || g.over) return;
+    stopTimer();
+    if (!g.log.length) { game = null; view('home'); return; }
+    finishRev();
+  }
+  function finishRev() {
+    var g = game, n = g.log.length, nOk = g.log.filter(function (e) { return e.right; }).length;
+    g.over = true; stopTimer();
+    S.sessions.push({ i: uid(), t: Date.now(), m: 'rev', c: '', n: n, r: nOk, p: g.gain });
+    if (S.sessions.length > MAX_SESSIONS) S.sessions.splice(0, S.sessions.length - MAX_SESSIONS);
+    saveLocal(); scheduleWrite();
+    view('bil'); renderBilan(culture());
+  }
+  function renderBilan(c1) {
+    var g = game, log = g.log, n = log.length, by = {}, rows, im = [], due, sm, parts = [], k;
+    var ok = log.filter(function (e) { return e.right; }), ko = log.filter(function (e) { return !e.right; });
+    var learned = ok.filter(function (e) { return e.prevBox === 0 || e.prevLast === 0; });
+    var acq = ok.filter(function (e) { return e.out === 'acquired'; }).length, slow = ok.filter(function (e) { return e.slow; }).length;
+    el['bl-score'].className = 'score t-' + tone(100 * ok.length / n);
+    el['bl-score'].textContent = String(ok.length);
+    sm = mk('small', null, ' / ' + n); el['bl-score'].appendChild(sm);
+    el['bl-lead'].textContent = nb((ok.length > 1 ? 'bonnes réponses' : 'bonne réponse') + ' · ' + Math.max(1, Math.round((Date.now() - g.t0) / 60000)) + ' min');
+    el['bl-gain'].textContent = '+' + plural(g.gain, 'point', 'points');
+    avgLine(el['bl-gen'], c1, g.c0, 'Moyenne générale');
+    // Ce que tu as appris : erreurs d'avant devenues justes, puis questions acquises pour de bon
+    if (learned.length) parts.push(plural(learned.length, 'question ratée avant et juste maintenant', 'questions ratées avant et justes maintenant') + '.');
+    if (acq) parts.push(plural(acq, 'question acquise pour de bon', 'questions acquises pour de bon') + ' : plus de rappel.');
+    var kept = ok.filter(function (e) { return learned.indexOf(e) < 0 && e.out !== 'acquired'; }).length;
+    if (kept) parts.push(plural(kept, 'bonne réponse confirmée', 'bonnes réponses confirmées') + '.');
+    el['bl-ld'].textContent = nb(parts.length ? parts.join(' ') : 'Pas encore de question corrigée : les erreurs reviennent jusqu’à ce que tu les retiennes.');
+    el['bl-learn'].textContent = ''; el['bl-learn'].hidden = !learned.length;
+    learned.forEach(function (e) { el['bl-learn'].appendChild(logRow(e, false)); });
+    // À améliorer : thèmes où il y a des erreurs, du plus fragile au plus solide, et bonnes réponses données en hésitant
+    log.forEach(function (e) { var o = by[e.item.cat] || (by[e.item.cat] = { c: e.item.cat, r: 0, w: 0 }); if (e.right) o.r++; else o.w++; });
+    rows = Object.keys(by).map(function (c) { return by[c]; }).filter(function (o) { return o.w > 0; }).sort(function (a, b) { return a.r / (a.r + a.w) - b.r / (b.r + b.w) || b.w - a.w; });
+    el['bl-imp'].textContent = ''; el['bl-imp'].hidden = !rows.length;
+    rows.forEach(function (o) {
+      var pct = Math.round(100 * o.r / (o.r + o.w)), tn = tone(pct), r = mk('div', 'srow'), top = mk('span', 'r-top'), sub = mk('span', 'r-sub'), m = mk('span', 'meter'), bar = mk('i');
+      top.appendChild(addEmo(mk('span', 'r-name', o.c), CAT_EMO[o.c])); top.appendChild(mk('span', 'r-pct t-' + tn, nb(pct + ' %')));
+      bar.style.width = pct + '%'; bar.className = tn; m.appendChild(bar);
+      sub.appendChild(m); sub.appendChild(mk('span', 'r-n', plural(o.r + o.w, 'question', 'questions')));
+      r.appendChild(top); r.appendChild(sub); el['bl-imp'].appendChild(r);
+    });
+    im.push(rows.length ? 'Du thème le plus fragile au plus solide.' : 'Aucune erreur dans cette session.');
+    if (slow) im.push(plural(slow, 'bonne réponse donnée', 'bonnes réponses données') + ' dans les ' + (SLOW / 1000) + ' dernières secondes : tu hésites encore, ' + (slow > 1 ? 'leur rappel ne s’espace pas.' : 'son rappel ne s’espace pas.'));
+    el['bl-im'].textContent = nb(im.join(' '));
+    // À revoir : les erreurs, avec la bonne réponse et l'explication
+    el['bl-redo'].textContent = ''; el['bl-redo'].hidden = !ko.length;
+    ko.forEach(function (e) { el['bl-redo'].appendChild(logRow(e, ko.length <= 8)); });
+    el['bl-rd'].textContent = ko.length ? (ko.length > 1 ? 'Elles reviennent' : 'Elle revient') + ' dans ta prochaine révision.' + (ko.length <= 8 ? '' : ' Touche une question pour voir la bonne réponse.') : 'Tout est juste : rien à revoir pour le moment.';
+    due = dueList(Date.now()).length;
+    el['bl-again'].hidden = due === 0; el['bl-again'].textContent = nb('Réviser encore · ' + plural(due, 'question', 'questions'));
+    el.live.textContent = 'Bilan de la session : ' + ok.length + ' bonnes réponses sur ' + n + '.';
+    k = el['bl-again'].hidden ? el['bl-home'] : el['bl-again'];
+    k.focus({ preventScroll: true });
+  }
+  /* Tendance : régression linéaire des points selon le numéro de la série (à partir de 3 séries) */
+  function fr2(x) { return (Math.round(x * 100) / 100).toFixed(2).replace('.', ','); }
+  function sgn1(x) { var r = Math.round(x * 10) / 10; return r === 0 ? '0' : (r > 0 ? '+' : '−') + fr1(Math.abs(r)); }
+  function trendOf(ss) { return ss.length < 3 ? null : ST.regress(ss.map(function (s) { return s.p; })); }
+  function trendUnit(g) { return Math.abs(Math.round(g.slope * 10) / 10) < 2 ? 'point' : 'points'; }
+  function trendShort(g) {
+    var r = Math.round(g.slope * 10) / 10;
+    return (r > 0 ? '▲ ' : r < 0 ? '▼ ' : '= ') + (r === 0 ? 'stable' : sgn1(g.slope) + ' ' + trendUnit(g) + ' par série') + (g.r2 === null ? '' : ' (R² = ' + fr2(g.r2) + ')');
+  }
+  function trendReading(g) {
+    var up = g.slope > 0;
+    if (g.r2 === null) return { t: 'Toutes tes séries ont rapporté le même nombre de points : la tendance est plate.', go: false };
+    if (g.r2 < 0.1) return { t: 'Pas de tendance claire : tes points varient surtout d’une série à l’autre.', go: false };
+    if (Math.abs(g.slope) * (g.n - 1) < 0.03 * g.mean) return { t: 'Tes points restent stables au fil des séries.', go: false };   // la droite bouge de moins de 3 % de la moyenne
+    if (g.r2 >= 0.6) return { t: up ? 'Tes points augmentent de façon régulière.' : 'Tes points diminuent de façon régulière.', go: true };
+    if (g.r2 >= 0.3) return { t: (up ? 'Tes points augmentent' : 'Tes points diminuent') + ', avec des écarts d’une série à l’autre.', go: true };
+    return { t: (up ? 'Légère hausse' : 'Légère baisse') + ', mais tes points varient beaucoup d’une série à l’autre.', go: true };
+  }
+  function renderTrend(g) {
+    el.trend.hidden = !g; el['tr-none'].hidden = !!g; el['leg-reg'].hidden = !g;
+    if (!g) return;
+    var rd = trendReading(g), d = rd.t;
+    el['tr-s'].textContent = sgn1(g.slope); el['tr-s'].className = rd.go ? (g.slope > 0 ? 't-good' : 't-bad') : '';
+    el['tr-u'].textContent = ' ' + trendUnit(g) + ' par série';
+    el['tr-r2w'].hidden = g.r2 === null; el['tr-r2'].textContent = g.r2 === null ? '–' : fr2(g.r2);
+    if (rd.go) d += ' Selon la droite, tu passes de ' + fmt(Math.max(0, Math.round(g.at(1)))) + ' points (série 1) à ' + fmt(Math.max(0, Math.round(g.at(g.n)))) + ' (série ' + fmt(g.n) + ').';
+    if (g.n < 10) d += ' Encore peu de séries : la tendance est à confirmer.';
+    el['tr-d'].textContent = nb(d);
+  }
+
+  /* Historique : liste et graphique */
+  function when(t) { var d = new Date(t); return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) + ', ' + d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }); }
+  function openHist() { view('histv'); renderHist(); }
+  function setTab(t) {
+    tab = t;
+    el['tab-list'].setAttribute('aria-pressed', String(t === 'list')); el['tab-chart'].setAttribute('aria-pressed', String(t === 'chart'));
+    el.hlist.hidden = t !== 'list'; el.hchart.hidden = t !== 'chart';
+    if (t === 'chart') drawChart();
+  }
+  function histMeta(s) {   // date · mode · thème, avec un petit emoji devant le mode et le thème
+    var w = mk('span');
+    w.appendChild(document.createTextNode(when(s.t) + ' · '));
+    if (MODE_EMO[s.m]) w.appendChild(emo(MODE_EMO[s.m]));
+    w.appendChild(document.createTextNode(MODE_NAME[s.m] || 'Série'));
+    if (s.c) { w.appendChild(document.createTextNode(' · ')); if (CAT_EMO[s.c]) w.appendChild(emo(CAT_EMO[s.c])); w.appendChild(document.createTextNode(s.c)); }
+    return w;
+  }
+  function renderHist() {
+    var all = S.sessions, ss = series(), n = ss.length, sp = 0, mx = 0, i, no = 0, nums = [];
+    ss.forEach(function (s) { sp += s.p; if (s.p > mx) mx = s.p; });
+    el['hs-n'].textContent = fmt(n); el['hs-avg'].textContent = n ? fmt(Math.round(sp / n)) : '–'; el['hs-max'].textContent = n ? fmt(mx) : '–';
+    el.hempty.hidden = all.length > 0; el.hseg.hidden = !all.length;
+    el.hlist.textContent = '';
+    all.forEach(function (s) { nums.push(isSeries(s) ? ++no : 0); });
+    for (i = all.length - 1; i >= 0; i--) {
+      var s = all[i], r = mk('div', 'hrow'), a = mk('div'), b = mk('div');
+      if (nums[i]) { a.appendChild(mk('b', null, 'Série ' + nums[i])); a.appendChild(histMeta(s)); }
+      else { a.appendChild(addEmo(mk('b', null, MODE_NAME[s.m] || 'Session'), MODE_EMO[s.m])); a.appendChild(mk('span', null, when(s.t) + ' · hors graphique')); }
+      b.appendChild(mk('b', null, nb(fmt(s.p) + ' pts'))); b.appendChild(mk('span', 't-' + tone(100 * s.r / s.n), s.r + ' / ' + s.n));
+      r.appendChild(a); r.appendChild(b); el.hlist.appendChild(r);
+    }
+    if (!all.length) { el.hlist.hidden = true; el.hchart.hidden = true; return; }
+    setTab(tab);
+  }
+
+  function se(name, attrs, text) { var e = document.createElementNS(NS, name); for (var k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; }
+  /* Graphique : une courbe par vue. Inédites = séries en mode Inédites, Aléatoire = séries en mode Aléatoire, Mixte = toutes les séries dans l'ordre
+     (point plein = Inédites, point creux = Aléatoire). La révision et les favoris n'y figurent pas. L'info-bulle disparaît seule au bout de 2 secondes. */
+  var chartSel = -1, tipTimer = null, cmode = 'mix', TIP_MS = 2000;
+  var CM = { 'new': 'Inédites', rand: 'Aléatoire', mix: 'Mixte' };
+  function subset(mode) { var all = series(); return mode === 'mix' ? all : all.filter(function (s) { return (s.m === 'new') === (mode === 'new'); }); }
+  function hideTip() { clearTimeout(tipTimer); tipTimer = null; chartSel = -1; el.tip.hidden = true; }
+  function setCmode(m) {
+    cmode = m; hideTip();
+    ['new', 'rand', 'mix'].forEach(function (k) { el['cm-' + k].setAttribute('aria-pressed', String(k === m)); });
+    drawChart();
+  }
+  function drawChart() {
+    var ss = subset(cmode), N = ss.length, box = el.chart, old = box.querySelector('svg'), reg = trendOf(ss), none = N === 0;
+    if (old) box.removeChild(old);
+    hideTip();
+    box.hidden = none; el.hleg.hidden = none; el['hc-none'].hidden = !none;
+    if (none) {
+      el['hc-none'].textContent = cmode === 'mix' ? 'Termine une série en Inédites ou en Aléatoire pour la voir ici : la révision ne compte pas dans le graphique.' : 'Aucune série en ' + CM[cmode] + ' pour le moment.';
+      el.trend.hidden = true; el['tr-none'].hidden = true; el['leg-reg'].hidden = true; el['leg-mix'].hidden = true;
+      return;
+    }
+    renderTrend(reg);
+    var kinds = { 'new': 0, rand: 0 };
+    ss.forEach(function (s) { kinds[s.m === 'new' ? 'new' : 'rand']++; });
+    var mixed = cmode === 'mix' && kinds['new'] > 0 && kinds.rand > 0;
+    el['leg-mix'].hidden = !mixed;
+    var W = Math.max(260, Math.floor(box.clientWidth - 16)), H = 236, m = { t: 26, r: N === 1 ? 22 : Math.max(22, Math.round(fmt(ss[N - 1].p).length * 7.5) + 14), b: 40, l: 42 }, pw = W - m.l - m.r, ph = H - m.t - m.b;   // marge de droite : place de la dernière valeur
+    var vmax = 0; ss.forEach(function (s) { vmax = Math.max(vmax, s.p, num(s.a) ? s.a : 0); });
+    if (reg) vmax = Math.max(vmax, reg.at(1), reg.at(N));
+    var steps = [10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 5000, 10000], step = steps[steps.length - 1], k, v;
+    for (k = 0; k < steps.length; k++) { if (Math.ceil(vmax / steps[k]) <= 5) { step = steps[k]; break; } }
+    var top = Math.max(step, Math.ceil(vmax / step) * step);
+    function X(i) { return N === 1 ? m.l + pw / 2 : m.l + pw * i / (N - 1); }
+    function Y(val) { return m.t + ph * (1 - val / top); }
+    var svg = se('svg', { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, 'aria-hidden': 'true' });
+    for (v = 0; v <= top; v += step) {
+      svg.appendChild(se('line', { 'class': 'gl', x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v) }));
+      svg.appendChild(se('text', { 'class': 'al', x: m.l - 8, y: Y(v) + 4, 'text-anchor': 'end' }, fmt(v)));
+    }
+    svg.appendChild(se('text', { 'class': 'al', x: m.l - 8, y: 12, 'text-anchor': 'end' }, 'Points'));
+    var xs = [1, 2, 5, 10, 20, 25, 50, 100, 200, 500, 1000], xstep = xs[xs.length - 1];
+    for (k = 0; k < xs.length; k++) { if (N / xs[k] <= 8) { xstep = xs[k]; break; } }
+    for (k = 1; k <= N; k++) { if (k === 1 || k % xstep === 0) svg.appendChild(se('text', { 'class': 'al', x: X(k - 1), y: H - 20, 'text-anchor': 'middle' }, String(k))); }
+    svg.appendChild(se('text', { 'class': 'al', x: m.l + pw / 2, y: H - 4, 'text-anchor': 'middle' }, cmode === 'mix' ? 'Numéro de la série' : 'Numéro de la série (' + CM[cmode] + ')'));
+    function path(key) {
+      var d = '', pen = false;
+      ss.forEach(function (s, i) { if (!num(s[key])) { pen = false; return; } d += (pen ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(s[key]).toFixed(1); pen = true; });
+      return d;
+    }
+    svg.appendChild(se('path', { 'class': 'ln avg', d: path('a') }));
+    if (reg) {   // droite de régression, coupée à 0 point si elle passe sous l’axe
+      var ra = 1, rb = N;
+      if (reg.slope > 0) ra = Math.max(1, -reg.intercept / reg.slope); else if (reg.slope < 0) rb = Math.min(N, -reg.intercept / reg.slope);
+      svg.appendChild(se('path', { 'class': 'ln reg', d: 'M' + X(ra - 1).toFixed(1) + ' ' + Y(Math.max(0, reg.at(ra))).toFixed(1) + 'L' + X(rb - 1).toFixed(1) + ' ' + Y(Math.max(0, reg.at(rb))).toFixed(1) }));
+    }
+    svg.appendChild(se('path', { 'class': 'ln me', d: path('p') }));
+    var dots = N === 1 || pw / (N - 1) >= 14;   // repères seulement s’ils ne se touchent pas
+    ss.forEach(function (s, i) { if (dots || i === N - 1) svg.appendChild(se('circle', { 'class': 'dot' + (mixed && s.m !== 'new' ? ' rand' : ''), cx: X(i), cy: Y(s.p), r: 4 })); });
+    var last = ss[N - 1];   // dernière valeur : à droite du dernier point, où aucun trait ne passe (au-dessus s’il n’y a qu’une série)
+    svg.appendChild(se('text', N === 1 ? { 'class': 'vl', x: X(0), y: Y(last.p) - 11, 'text-anchor': 'middle' } : { 'class': 'vl', x: X(N - 1) + 8, y: Y(last.p) + 4, 'text-anchor': 'start' }, fmt(last.p)));
+    var cross = se('line', { 'class': 'cross', x1: 0, x2: 0, y1: m.t, y2: m.t + ph, visibility: 'hidden' });
+    var hvA = se('circle', { 'class': 'dot2', r: 5, visibility: 'hidden' }), hvP = se('circle', { 'class': 'dot', r: 5, visibility: 'hidden' });
+    svg.appendChild(cross); svg.appendChild(hvA); svg.appendChild(hvP);
+    var hit = se('rect', { x: m.l - 12, y: 0, width: pw + 24, height: H, fill: 'transparent' });
+    svg.appendChild(hit);
+    box.insertBefore(svg, el.tip);
+
+    function hide() {   // masque l'info-bulle et le repère (la position reste pour le clavier)
+      clearTimeout(tipTimer); tipTimer = null;
+      cross.setAttribute('visibility', 'hidden'); hvA.setAttribute('visibility', 'hidden'); hvP.setAttribute('visibility', 'hidden'); el.tip.hidden = true;
+    }
+    function show(i, speak) {
+      chartSel = i;
+      var s = ss[i], x = X(i), tip = el.tip;
+      cross.setAttribute('x1', x); cross.setAttribute('x2', x); cross.setAttribute('visibility', 'visible');
+      hvP.setAttribute('cx', x); hvP.setAttribute('cy', Y(s.p)); hvP.setAttribute('visibility', 'visible');
+      if (num(s.a)) { hvA.setAttribute('cx', x); hvA.setAttribute('cy', Y(s.a)); hvA.setAttribute('visibility', 'visible'); } else hvA.setAttribute('visibility', 'hidden');
+      tip.textContent = '';
+      tip.appendChild(mk('div', 't-h', 'Série ' + (i + 1) + ' · ' + (cmode === 'mix' ? (s.m === 'new' ? 'Inédites' : 'Aléatoire') + ' · ' : '') + when(s.t)));
+      var r1 = mk('div'); r1.appendChild(mk('i', 'key-l')); r1.appendChild(mk('b', null, fmt(s.p))); r1.appendChild(mk('span', 't-r', 'points · ' + s.r + ' / ' + s.n)); tip.appendChild(r1);
+      if (reg) { var r3 = mk('div'); r3.appendChild(mk('i', 'key-l reg')); r3.appendChild(mk('b', null, fmt(Math.max(0, Math.round(reg.at(i + 1)))))); r3.appendChild(mk('span', 't-r', 'points · tendance')); tip.appendChild(r3); }
+      if (num(s.a)) { var r2 = mk('div'); r2.appendChild(mk('i', 'key-l avg')); r2.appendChild(mk('b', null, fmt(s.a))); r2.appendChild(mk('span', 't-r', 'points · moyenne estimée')); tip.appendChild(r2); }
+      tip.hidden = false;
+      var tw = tip.offsetWidth, th = tip.offsetHeight, left = Math.max(4, Math.min(box.clientWidth - tw - 4, 8 + x - tw / 2));
+      var tp = 14 + Y(s.p) - th - 14; if (tp < 4) tp = 14 + Y(s.p) + 16;
+      tip.style.left = left + 'px'; tip.style.top = tp + 'px';
+      clearTimeout(tipTimer); tipTimer = setTimeout(hide, TIP_MS);   // l'info-bulle ne reste jamais affichée
+      if (speak) el.live.textContent = 'Série ' + (i + 1) + ' : ' + s.p + ' points, ' + s.r + ' sur ' + s.n + '.' + (reg ? ' Tendance : ' + Math.max(0, Math.round(reg.at(i + 1))) + ' points.' : '') + (num(s.a) ? ' Moyenne estimée : ' + s.a + ' points.' : '');
+    }
+    function idxAt(clientX) { var r = svg.getBoundingClientRect(), x = clientX - r.left - m.l; return N === 1 ? 0 : Math.max(0, Math.min(N - 1, Math.round(x / pw * (N - 1)))); }
+    hit.addEventListener('pointermove', function (e) { show(idxAt(e.clientX)); });
+    hit.addEventListener('pointerdown', function (e) { show(idxAt(e.clientX)); });
+    hit.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { chartSel = -1; hide(); } });
+    box.onkeydown = function (e) {
+      var i = chartSel;
+      if (e.key === 'ArrowLeft') i = i < 0 ? N - 1 : Math.max(0, i - 1);
+      else if (e.key === 'ArrowRight') i = i < 0 ? 0 : Math.min(N - 1, i + 1);
+      else if (e.key === 'Home') i = 0; else if (e.key === 'End') i = N - 1;
+      else if (e.key === 'Escape') { chartSel = -1; hide(); return; } else return;
+      e.preventDefault(); show(i, true);
+    };
+  }
+  function renderTrack() {
+    var items = el.track.children, g = game, n;
+    if (g.solid) {   // longue révision : une barre pleine (vert = justes, rouge = fausses, gris = restantes)
+      var r = 0, w = 0;
+      g.results.forEach(function (x) { if (x === true) r++; else if (x === false) w++; });
+      el.track.textContent = '';
+      [['ok', r], ['ko', w], ['rest', g.round.length - r - w]].forEach(function (p) {
+        if (p[1] > 0) { var li = document.createElement('li'); li.className = p[0]; li.style.flex = p[1] + ' 1 0%'; el.track.appendChild(li); }
+      });
+      return;
+    }
+    for (n = 0; n < items.length; n++) items[n].className = g.results[n] === true ? 'ok' : g.results[n] === false ? 'ko' : (n === g.i && !g.over ? 'now' : '');
+  }
+  function renderMeta() { el.meta.textContent = (game.i + 1) + ' / ' + game.round.length + ' · ' + fmt(game.gain) + ' pts'; }
+  /* ---------- Minuteur ---------- */
+  function renderTimer(left) {
+    el.bar.style.width = (left / T * 100) + '%'; el.secs.textContent = Math.ceil(left / 1000);
+    el.timer.classList.toggle('low', left <= 5000);
+  }
+  function startTimer() {
+    stopTimer(); game.deadline = Date.now() + T; renderTimer(T);
+    tick = setInterval(onTick, calm ? 1000 : 100);
+  }
+  function stopTimer() { if (tick) { clearInterval(tick); tick = null; } }
+  function onTick() {
+    if (!game || game.answered) return stopTimer();
+    var left = game.deadline - Date.now();
+    if (left <= 0) { renderTimer(0); answer(null); } else renderTimer(left);
+  }
+
+  /* ---------- Une question ---------- */
+  function sr(text) { var s = document.createElement('span'); s.className = 'sr'; s.textContent = ' (' + text + ')'; return s; }
+  function show() {
+    var item = game.round[game.i];
+    game.answered = false;
+    el.cat.textContent = item.cat + ' · ' + LEVEL[item.lvl];
+    addEmo(el.cat, CAT_EMO[item.cat]);
+    el.q.textContent = nb(item.q);
+    el.choices.textContent = '';
+    shuffle(item.all.slice()).forEach(function (text, n) {
+      var b = document.createElement('button'), k = document.createElement('span'), t = document.createElement('span'), m = document.createElement('span');
+      b.type = 'button'; b.className = 'choice'; b.dataset.v = text;
+      k.className = 'key'; k.textContent = 'ABCD'.charAt(n); t.className = 'txt'; t.textContent = nb(text); m.className = 'mark'; m.setAttribute('aria-hidden', 'true');
+      b.appendChild(k); b.appendChild(t); b.appendChild(m);
+      b.addEventListener('click', function () { answer(b); });
+      el.choices.appendChild(b);
+    });
+    el.verdict.hidden = true; el.timer.hidden = false;
+    renderTrack(); renderMeta(); startTimer();
+  }
+  function answer(btn) {
+    var g = game;
+    if (!g || g.answered) return;
+    g.answered = true; stopTimer();
+    var item = g.round[g.i], timeout = !btn, right = !!btn && btn.dataset.v === item.ok;
+    var left = btn ? Math.max(0, g.deadline - Date.now()) : 0, bonus = 0, pts = 0;
+    if (right) { bonus = Math.round(10 * left / T); pts = Math.round((10 + bonus) * MULT[item.lvl]); g.right++; }
+    g.results[g.i] = right; g.gain += pts;
+    var c0 = culture(), prevBox = S.rev[item.id] ? S.rev[item.id][0] : null, prevLast = lastOf(item.id);   // état d'avant la réponse : moyenne en direct et bilan de révision
+    var e = S.seen[item.id], first = !e || e[0] + e[1] === 0, b0 = e || [0, 0, 0];
+    var ne = [b0[0] + (right ? 1 : 0), b0[1] + (right ? 0 : 1), b0[2] + pts];
+    var f = first ? (right ? 1 : 0) : (b0.length > 3 ? b0[3] : null);
+    if (f !== null) ne.push(f);
+    S.seen[item.id] = ne;
+    var now = Date.now(), out = reviewUpdate(item.id, right, right && left <= SLOW, now);
+    S.last[item.id] = [right ? 1 : 0, now];
+    bumpDay(now);
+    if (g.mode === 'rev') g.rv[out || 'later']++;
+    g.log.push({ item: item, right: right, timeout: timeout, chosen: btn ? btn.dataset.v : null, pts: pts, prevBox: prevBox, prevLast: prevLast, out: out, slow: right && left <= SLOW });
+    saveLocal(); scheduleWrite();
+
+    Array.prototype.forEach.call(el.choices.children, function (b) {
+      var mark = b.querySelector('.mark'), label = b.querySelector('.txt');
+      b.disabled = true;
+      if (b.dataset.v === item.ok) { b.classList.add('good'); mark.innerHTML = ICON.ok; label.appendChild(sr('bonne réponse')); }
+      else if (b === btn) { b.classList.add('bad'); mark.innerHTML = ICON.ko; label.appendChild(sr('votre réponse, fausse')); }
+      else b.classList.add('gone');
+    });
+    el.timer.hidden = true;
+    el.v.className = 'v ' + (right ? 'good' : 'bad');
+    el.v.innerHTML = (right ? ICON.ok : ICON.ko) + '<span>' + (right ? 'Vrai' : 'Faux') + '</span>';
+    el.pt.className = 'pt ' + (right ? 'good' : 'bad');
+    el.pt.textContent = right ? '+' + plural(pts, 'point', 'points') : timeout ? 'Temps écoulé · 0 point' : '0 point';
+    el.pd.textContent = right ? '10 de base + ' + bonus + ' de rapidité' + (MULT[item.lvl] > 1 ? ', × ' + String(MULT[item.lvl]).replace('.', ',') + ' (' + LEVEL[item.lvl].toLowerCase() + ')' : '') : '';
+    el.pd.hidden = !right;
+    var say = avgLine(el.pavg, culture(), c0, 'Moyenne générale');
+    drawPic(item.vis);
+    el.why.textContent = '';
+    var lead = right ? '' : nb('Réponse : ' + item.ok + '. ');
+    if (lead) { var bb = document.createElement('b'); bb.textContent = lead; el.why.appendChild(bb); }
+    el.why.appendChild(document.createTextNode(nb(item.why)));
+    el.star.dataset.star = item.id; paintStar(el.star, isFav(item.id));
+    el.next.textContent = g.i === g.round.length - 1 ? (g.mode === 'rev' ? 'Voir le bilan' : 'Voir le résultat') : 'Question suivante';
+    el.live.textContent = (right ? 'Vrai. ' : timeout ? 'Faux, temps écoulé. ' : 'Faux. ') + lead + item.why + ' ' + say;
+    el.verdict.hidden = false;
+    renderTrack(); renderMeta();
+    el.next.focus({ preventScroll: true });
+    el.verdict.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
+  }
+  function nextQ() {
+    if (!game) return;
+    if (game.i >= game.round.length - 1) return game.mode === 'rev' ? finishRev() : finish();
+    game.i++; show(); el.q.focus({ preventScroll: true }); window.scrollTo(0, 0);
+  }
+
+  /* ---------- Fin de série : enregistrement, comparaison à la moyenne estimée, niveau ---------- */
+  function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function finish() {
+    var g = game; g.over = true; renderTrack();
+    var t = totals(), before = ST.level(t.p - g.gain), lv = ST.level(t.p), c = culture(), n = g.round.length;
+    var review = g.mode === 'fav', full = !review || n === ROUND;   // favoris : questions déjà vues, hors graphique et hors moyennes ; moins de dix favoris : rien n'est enregistré
+    if (full) S.sessions.push({ i: uid(), t: Date.now(), m: g.mode, c: g.cat, n: n, r: g.right, p: g.gain, a: Math.round(g.exp.pts), e: Math.round(g.exp.right * 10) / 10, g: c.n >= 5 ? Math.round(c.pct) : null });
+    if (S.sessions.length > MAX_SESSIONS) S.sessions.splice(0, S.sessions.length - MAX_SESSIONS);
+    saveLocal(); scheduleWrite();
+    view('end');
+    var ecl = g.cat || (review ? MODE_NAME[g.mode] : ''), ecode = g.cat ? CAT_EMO[g.cat] : review ? MODE_EMO[g.mode] : '';
+    el.ecat.textContent = 'Résultat';
+    if (ecl) { el.ecat.appendChild(document.createTextNode(' · ')); if (ecode) el.ecat.appendChild(emo(ecode)); el.ecat.appendChild(document.createTextNode(ecl)); }
+    el.escore.className = 'score t-' + tone(100 * g.right / n);
+    el.escore.textContent = String(g.right);
+    var s = document.createElement('small'); s.textContent = ' / ' + n; el.escore.appendChild(s);
+    el.elead.textContent = g.right > 1 ? 'bonnes réponses' : 'bonne réponse';
+    el.egain.textContent = '+' + plural(g.gain, 'point', 'points');
+    var ap = Math.round(g.exp.pts);
+    el.es1.textContent = g.right + ' / ' + n; el.es2.textContent = fr1(g.exp.right) + ' / ' + n;
+    el.ep1.textContent = fmt(g.gain); el.ep2.textContent = fmt(ap);
+    var diff = g.gain - ap, ratio = g.gain / Math.max(1, ap);
+    el.ever.textContent = nb(ratio >= 1.1 ? 'Au-dessus de la moyenne des gens (+' + fmt(diff) + ' points).' : ratio <= 0.9 ? 'Sous la moyenne des gens (−' + fmt(-diff) + ' points).' : 'Dans la moyenne des gens.');
+    el.ever.className = 'ever' + (ratio >= 1.1 ? ' t-good' : ratio <= 0.9 ? ' t-bad' : '');
+    // favoris : ce sont des questions déjà vues, la comparaison à la moyenne des gens n'aurait pas de sens
+    el.ecmp.hidden = review; el.ever.hidden = review;
+    avgLine(el.egen, c, g.c0, 'Moyenne générale');
+    el.eup.hidden = lv.n <= before.n; el.eup.textContent = lv.n > before.n ? 'Niveau ' + lv.n + ' atteint !' : '';
+    el.elv.textContent = 'Niveau ' + lv.n + ' · ' + lv.title;
+    el.elbar.style.width = Math.round(100 * lv.cur / lv.span) + '%';
+    el.eld.textContent = 'Plus que ' + plural(lv.to - t.p, 'point', 'points') + ' pour le niveau ' + (lv.n + 1) + '.';
+    el.etotal.textContent = 'Total : ' + plural(t.p, 'point', 'points');
+    var cnt = todayCount();
+    el.egoal.hidden = !(cnt - n < GOAL && cnt >= GOAL);   // l'objectif du jour vient d'être atteint
+    if (!el.egoal.hidden) el.egoal.textContent = nb('Objectif du jour atteint · ' + plural(streak(), 'jour d’affilée', 'jours d’affilée') + '.');
+    var done = g.mode === 'new' && unseen(g.cat).length === 0, again = el.again;
+    again.hidden = false; again.dataset.mode = done ? 'rand' : g.mode; again.dataset.cat = g.cat;
+    again.textContent = (done ? 'Passer en Aléatoire' : 'Rejouer en ' + MODE_NAME[g.mode]) + (g.cat ? ' · ' + g.cat : '');
+    if (g.mode === 'fav') again.textContent = 'S’entraîner encore sur mes favoris';
+    el.track.hidden = false; (again.hidden ? el.home2 : again).focus({ preventScroll: true });
+  }
+  function revQueue(now) {   // tout ce qui est à revoir, les plus anciens d'abord, mélangés par paquets de dix pour ne pas suivre toujours le même ordre
+    var due = dueList(now), out = [], k;
+    for (k = 0; k < due.length; k += 10) out = out.concat(shuffle(due.slice(k, k + 10)));
+    return out;
+  }
+  function start(mode, cat) {
+    var round, pool;
+    if (mode === 'rev') round = revQueue(Date.now());
+    else if (mode === 'fav') round = shuffle(favList()).slice(0, ROUND);
+    else {
+      pool = BANK.filter(function (q) { return (!cat || q.cat === cat) && (mode !== 'new' || !S.seen[q.id]); });
+      if (!pool.length) return;
+      round = pickRound(pool, ROUND);
+    }
+    if (!round.length) return;
+    var solid = mode === 'rev' && round.length > 12;   // révision : pas de série de dix, la progression devient une barre pleine
+    game = { mode: mode, cat: cat || '', round: round, exp: ST.expected(round.map(function (q) { return q.lvl; })), i: 0, gain: 0, right: 0, results: [], log: [], rv: { again: 0, later: 0, acquired: 0 }, answered: false, over: false, deadline: 0, t0: Date.now(), c0: culture(), solid: solid };
+    el.track.className = 'track' + (solid ? ' solid' : ''); el.track.textContent = '';
+    if (!solid) { el.track.style.setProperty('--n', round.length); round.forEach(function () { el.track.appendChild(document.createElement('li')); }); }
+    view('game'); show();
+  }
+
+  el['m-new'].addEventListener('click', function () { start('new'); });
+  el['m-rand'].addEventListener('click', function () { start('rand'); });
+  el['c-new'].addEventListener('click', function () { start('new', cur.cat); });
+  el['c-rand'].addEventListener('click', function () { start('rand', cur.cat); });
+  el['c-all'].addEventListener('click', openQl);
+  el['c-learn'].addEventListener('click', openLearn);
+  el['ql-flts'].addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.flt') : null;
+    if (!b || !b.dataset.f) return;
+    cur.f = b.dataset.f;
+    Array.prototype.forEach.call(el['ql-flts'].children, function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    drawQlList();
+  });
+  el['m-rev'].addEventListener('click', function () { start('rev'); });
+  el.finish.addEventListener('click', endRev);
+  el['bl-again'].addEventListener('click', function () { start('rev'); });
+  el['bl-home'].addEventListener('click', function () { game = null; view('home'); });
+  el['fav-open'].addEventListener('click', openFav);
+  el['bank-open'].addEventListener('click', openBank);
+  el['sv-open'].addEventListener('click', openSv);
+  el['sv-save'].addEventListener('click', onSave);
+  el['sv-copy'].addEventListener('click', onCopy);
+  el['sv-pick'].addEventListener('click', function () { el['sv-file'].click(); });
+  el['sv-file'].addEventListener('change', onFile);
+  el['sv-code'].addEventListener('input', function () { el['sv-import'].disabled = !el['sv-code'].value.trim(); });
+  el['sv-import'].addEventListener('click', function () { runImport(el['sv-code'].value); });
+  el['sv-get'].addEventListener('click', onGet);
+  el['sv-upd'].addEventListener('click', onUpdate);
+  el['note-b'].addEventListener('click', onNote);
+  window.addEventListener('online', autoCheck);
+  window.addEventListener('online', onNet); window.addEventListener('offline', onNet);
+  el['fv-play'].addEventListener('click', function () { start('fav'); });
+  el['recap-open'].addEventListener('click', openRecap);
+  el['rc-back'].addEventListener('click', function () { view('end'); });
+  el.star.innerHTML = STAR + '<span class="star-t"></span>';
+  el.star.addEventListener('click', function () { if (el.star.dataset.star) toggleFav(el.star.dataset.star); });
+  el['hist-open'].addEventListener('click', openHist);
+  el['tab-list'].addEventListener('click', function () { setTab('list'); });
+  el['tab-chart'].addEventListener('click', function () { setTab('chart'); });
+  ['new', 'rand', 'mix'].forEach(function (k) { el['cm-' + k].addEventListener('click', function () { setCmode(k); }); });
+  cats.forEach(function (c) { var o = document.createElement('option'); o.value = c; o.textContent = c; el['bk-cat'].appendChild(o); });
+  el['bk-q'].addEventListener('input', function () { clearTimeout(bkTimer); bkTimer = setTimeout(function () { if (bank) applyBank(); }, 120); });
+  el['bk-cat'].addEventListener('change', function () { if (bank) applyBank(); });
+  el['bk-lvl'].addEventListener('change', function () { if (bank) applyBank(); });
+  el['bk-show'].addEventListener('click', function () { setAns(true); });
+  el['bk-hide'].addEventListener('click', function () { setAns(false); });
+  el['bk-list'].addEventListener('toggle', onBankToggle, true);
+  el.cats.addEventListener('click', function (e) { var b = e.target.closest ? e.target.closest('.row') : null; if (b && b.dataset.cat) openCat(b.dataset.cat); });
+  el.again.addEventListener('click', function () { start(el.again.dataset.mode, el.again.dataset.cat || ''); });
+  el.next.addEventListener('click', nextQ);
+  el.back.addEventListener('click', function () { if (!el.rcv.hidden) { view('end'); return; } if (!el.qlv.hidden || !el.lnv.hidden) { view('catv'); renderCat(); return; } game = null; view('home'); });
+  el.home2.addEventListener('click', function () { game = null; view('home'); });
+  var rz = null;
+  window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { if (!el.histv.hidden && tab === 'chart') drawChart(); }, 120); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) return;
+    autoCheck();
+    if (game && !game.answered && !el.game.hidden) onTick();
+    else if (!game && !el.home.hidden) renderHome();   // retour sur l'appli le lendemain : objectif du jour et rappels à jour
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey || el.game.hidden || !game) return;
+    if (!game.answered && e.key.length === 1) {
+      var n = 'abcd'.indexOf(e.key.toLowerCase()); if (n < 0) n = '1234'.indexOf(e.key);
+      if (n >= 0 && el.choices.children[n]) { e.preventDefault(); el.choices.children[n].click(); }
+    } else if (game.answered && e.key === 'Enter' && document.activeElement !== el.next && document.activeElement !== el.star) { e.preventDefault(); nextQ(); }
+  });
+
+  [['m-new-i', MODE_EMO['new']], ['m-rand-i', MODE_EMO.rand], ['m-rev-i', MODE_EMO.rev], ['c-new-i', MODE_EMO['new']], ['c-rand-i', MODE_EMO.rand], ['c-all-i', ALL_EMO], ['c-learn-i', LEARN_EMO]].forEach(function (p) { el[p[0]].appendChild(emo(p[1])); });
+  addEmo(document.querySelector('#hist-open .r-name'), HIST_EMO); addEmo(document.querySelector('#fav-open .r-name'), MODE_EMO.fav); addEmo(document.querySelector('#bank-open .r-name'), BANK_EMO); addEmo(document.querySelector('#sv-open .r-name'), SV_EMO);
+  loadLocal(); setSync('local'); renderHome();
+  if (!OFFLINE) { getDl(); initSync(); }   // le fichier hors ligne n'a ni base ni capacités : il ne parle qu'à l'appareil
+  initApp();   // application installable : service worker, bandeau, mises à jour (sans effet ailleurs)
+})();
+</script>

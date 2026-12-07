@@ -1,0 +1,22 @@
+# Cinéma : animation, sagas, acteurs
+1 | Quel film Disney de 1994 met en scène un jeune lion nommé Simba ? | Le Roi lion | Bambi | Le Livre de la jungle | Tarzan | L’intrigue rappelle celle d’« Hamlet », de Shakespeare. | e🐾
+1 | Quel ogre vert est le héros d’un film d’animation sorti en 2001 ? | Shrek | Hulk | Grinch | Gollum | Il part sauver la princesse Fiona avec un âne bavard. | e🧅
+1 | Dans « La Reine des neiges », comment s’appelle la princesse aux pouvoirs de glace ? | Elsa | Anna | Raiponce | Ariel | Sa sœur s’appelle Anna. | e⛄
+1 | Dans « Le Monde de Nemo », comment s’appelle le père de Nemo ? | Marlin | Dory | Bruce | Gill | Il traverse l’océan avec Dory pour retrouver son fils. | e🫧
+1 | Quel film de 1993 ramène des dinosaures à la vie dans un parc ? | Jurassic Park | Godzilla | King Kong | Le Monde perdu | Il est réalisé par Steven Spielberg. | e🦖
+1 | Comment s’appelle l’extraterrestre ami du petit Elliott dans le film de Spielberg ? | E.T. | Alf | Yoda | Stitch | Il cherche un moyen de rentrer chez lui. | e👽
+1 | Quelle saga de George Lucas met en scène les Jedi et les Sith ? | Star Wars | Star Trek | Dune | Matrix | Le premier film est sorti en 1977. | e🌠
+1 | Qui est le père de Luke Skywalker ? | Dark Vador | Obi-Wan Kenobi | Yoda | Han Solo | La révélation figure dans « L’Empire contre-attaque », sorti en 1980. | e🖤
+1 | Quel super-héros se cache derrière Bruce Wayne ? | Batman | Superman | Spider-Man | Iron Man | Il protège la ville de Gotham. | e🦇
+1 | Quel super-héros a été piqué par une araignée radioactive ? | Spider-Man | Batman | Hulk | Flash | Son alter ego est Peter Parker. | e🕸️
+2 | Quel réalisateur japonais a réalisé « Le Voyage de Chihiro », Oscar du meilleur film d’animation en 2003 ? | Hayao Miyazaki | Akira Kurosawa | Takeshi Kitano | Satoshi Kon | Il a cofondé le studio Ghibli. | e🐷
+2 | Quel film de Christopher Nolan se déroule dans les rêves ? | Inception | Interstellar | Dunkerque | Tenet | Une toupie y sert de repère entre rêve et réalité. | e🌀
+2 | Quel studio a produit « Toy Story », premier long-métrage entièrement en images de synthèse, en 1995 ? | Pixar | DreamWorks | Illumination | Blue Sky | Il appartient à Disney depuis 2006. | e🧸
+2 | Quel acteur incarne Harry Potter dans les films ? | Daniel Radcliffe | Elijah Wood | Tom Felton | Rupert Grint | Il avait onze ans lors du tournage du premier film. | e🧙
+2 | Quel acteur britannique incarne James Bond dans « Casino Royale », en 2006 ? | Daniel Craig | Pierce Brosnan | Sean Connery | Roger Moore | Il a joué Bond dans cinq films. | e🍸
+3 | Quel acteur incarne le Joker dans « The Dark Knight », en 2008 ? | Heath Ledger | Joaquin Phoenix | Jack Nicholson | Jared Leto | Il a reçu un Oscar à titre posthume. | e🃏
+3 | Quel compositeur italien a signé la musique des westerns de Sergio Leone ? | Ennio Morricone | Nino Rota | Giorgio Moroder | Luciano Berio | Il a composé plus de 400 musiques de films. | e🌵
+3 | Quel est le premier long-métrage d’animation de Disney, sorti en 1937 ? | Blanche-Neige et les sept nains | Pinocchio | Bambi | Cendrillon | Il a reçu un Oscar spécial en 1939. | e🪞
+3 | Quelle actrice incarne Holly Golightly dans « Diamants sur canapé », en 1961 ? | Audrey Hepburn | Grace Kelly | Marilyn Monroe | Brigitte Bardot | Le film s’ouvre devant la vitrine de Tiffany, à New York. | e💎
+3 | Quel film de Ridley Scott, sorti en 1982, met en scène des « réplicants » ? | Blade Runner | Alien | Gladiator | Total Recall | Il est inspiré d’un roman de Philip K. Dick. | e🌧️
+3 | Quel acteur incarne Hannibal Lecter dans « Le Silence des agneaux » ? | Anthony Hopkins | Gary Oldman | Ralph Fiennes | Jack Nicholson | Il a reçu l’Oscar du meilleur acteur avec une vingtaine de minutes à l’écran. | e🐑

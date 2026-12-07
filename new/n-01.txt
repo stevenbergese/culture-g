@@ -1,0 +1,26 @@
+# Nature : mammifères et oiseaux
+1 | Quel animal est surnommé le roi de la savane ? | Le lion | Le tigre | Le léopard | Le guépard | Contrairement à une idée reçue, ce sont surtout les lionnes qui chassent. | e🦁
+1 | Quel est le plus grand animal terrestre ? | L’éléphant d’Afrique | Le rhinocéros blanc | L’hippopotame | La girafe | Un mâle adulte peut peser plus de six tonnes. | e🐘
+1 | Quel animal a le cou le plus long ? | La girafe | Le chameau | L’autruche | Le flamant rose | Elle a pourtant, comme l’être humain, sept vertèbres cervicales. | e🦒
+2 | Quel marsupial se déplace en bondissant et porte son petit dans une poche ? | Le kangourou | Le wombat | Le diable de Tasmanie | L’opossum | À la naissance, le petit est à peine plus gros qu’un haricot. | e🦘
+1 | De quoi se nourrit principalement le panda géant ? | De bambou | D’eucalyptus | De poisson | De miel | Il passe jusqu’à douze heures par jour à manger. | e🐼
+1 | De quoi se nourrit presque exclusivement le koala ? | De feuilles d’eucalyptus | De bambou | De fruits | D’insectes | Il dort jusqu’à vingt heures par jour, car cette nourriture est peu énergétique. | e🐨
+2 | Quel mammifère pond des œufs ? | L’ornithorynque | Le hérisson | Le paresseux | Le tatou | Avec l’échidné, c’est l’un des seuls mammifères ovipares, les monotrèmes. | e🥚
+2 | Quel oiseau est le seul capable de voler à reculons ? | Le colibri | Le martin-pêcheur | L’hirondelle | Le pigeon | Ses ailes battent plusieurs dizaines de fois par seconde. | e🐦
+1 | Quel oiseau est le symbole de la paix ? | La colombe | Le cygne | L’aigle | La cigogne | L’image vient du rameau d’olivier rapporté à Noé dans la Bible. | e🕊️
+2 | Quel est le plus grand oiseau du monde ? | L’autruche | L’émeu | Le casoar | Le condor | Elle ne vole pas, mais court à plus de 60 km/h. | e🪶
+2 | Quel oiseau est le plus rapide du monde en piqué ? | Le faucon pèlerin | L’aigle royal | Le martinet | Le vautour fauve | En piqué, il dépasse 300 km/h. | e🦅
+1 | Quel mammifère passe sa vie accroché aux branches et se déplace très lentement ? | Le paresseux | Le lémurien | Le tamanoir | Le tapir | Des algues poussent parfois dans son pelage, ce qui le camoufle. | e🦥
+1 | Quel animal a le pelage rayé de noir et de blanc ? | Le zèbre | Le tapir | L’okapi | Le blaireau | Chaque zèbre a un motif de rayures unique. | e🦓
+2 | Quel est le plus grand félin du monde ? | Le tigre | Le lion | Le jaguar | Le léopard | Le tigre de Sibérie peut dépasser 250 kg. | e🐅
+3 | Quel mammifère détient le record de plongée en profondeur, à près de 3 000 m ? | La baleine à bec de Cuvier | Le cachalot | Le grand dauphin | La baleine bleue | Elle peut rester sous l’eau plus de trois heures. | e🐋
+1 | Combien de bosses a un dromadaire ? | Une | Deux | Trois | Aucune | Le chameau de Bactriane, lui, en a deux. | e🐪
+1 | Quel reptile change de couleur et capture ses proies avec une langue très longue ? | Le caméléon | L’iguane | Le gecko | Le varan | Sa langue peut dépasser la longueur de son corps. | e🦎
+2 | Quel grand singe, dont le nom signifie « homme de la forêt », vit à Bornéo et à Sumatra ? | L’orang-outan | Le gorille | Le chimpanzé | Le bonobo | Son nom vient du malais « orang hutan ». | e🦧
+3 | Quel amphibien du Mexique peut régénérer des membres entiers ? | L’axolotl | La salamandre tachetée | Le triton crêté | Le crapaud buffle | Il reste à l’état de larve toute sa vie, tout en se reproduisant. | e🦎
+1 | Quel insecte produit le miel ? | L’abeille | La guêpe | Le frelon | Le bourdon | Une ruche peut compter plusieurs dizaines de milliers d’abeilles. | e🐝
+3 | Quel oiseau marin a la plus grande envergure, jusqu’à plus de 3 mètres ? | L’albatros hurleur | Le pélican | La frégate | Le fou de Bassan | Il peut planer pendant des heures sans battre des ailes. | e🦢
+2 | Quel oiseau sans ailes visibles, symbole de la Nouvelle-Zélande, ne vole pas ? | Le kiwi | Le kakapo | Le pingouin | Le dodo | Il pond un œuf énorme par rapport à sa taille. | e🐤
+3 | Quel mammifère possède le plus gros cerveau du règne animal ? | Le cachalot | L’éléphant | Le dauphin | La baleine bleue | Son cerveau peut peser plus de 7 kg. | e🐳
+3 | Quel oiseau migrateur parcourt la plus longue distance, d’un pôle à l’autre ? | La sterne arctique | L’oie cendrée | La cigogne blanche | L’hirondelle rustique | Elle parcourt plusieurs dizaines de milliers de kilomètres chaque année. | e🐦
+1 | Quel animal est l’un des symboles de la France ? | Le coq | L’aigle | Le lion | Le cygne | L’image du coq gaulois vient d’un jeu de mots latin : gallus signifie « coq » et « Gaulois ». | e🐓

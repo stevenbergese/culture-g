@@ -1,0 +1,23 @@
+# France
+2 | Quelle est la deuxième ville de France par sa population ? | Marseille | Lyon | Toulouse | Nice | Fondée vers 600 av. J.-C. par des Grecs de Phocée, c’est l’une des plus anciennes villes de France. | m 43.3 5.4 FR z6 fFR
+2 | Quelle ville française est le siège officiel du Parlement européen ? | Strasbourg | Bruxelles | Luxembourg | Lille | Les sessions plénières s’y tiennent, mais une partie du travail se fait à Bruxelles. | m 48.6 7.75 FR z6 fFR
+1 | Quel fleuve traverse Bordeaux ? | La Garonne | La Dordogne | La Loire | La Charente | Elle naît dans les Pyrénées espagnoles et forme l’estuaire de la Gironde avec la Dordogne. | m 44.84 -0.58 FR z6
+1 | Quelle ville française est surnommée la Ville rose ? | Toulouse | Nîmes | Bordeaux | Montpellier | Ses nombreux bâtiments en brique rouge prennent des teintes roses au coucher du soleil. | m 43.6 1.44 FR z6 fFR
+3 | Quel est le point culminant du massif des Vosges ? | Le Grand Ballon | Le Hohneck | Le Ballon d’Alsace | Le Donon | Il culmine à 1 424 m, dans le Haut-Rhin. | m 47.9 7.1 FR z6
+1 | Dans quelle région se trouve le Mont-Saint-Michel ? | La Normandie | La Bretagne | Les Pays de la Loire | Les Hauts-de-France | Il se dresse dans une baie, à la limite de la Bretagne, dont le Couesnon le sépare. | m 48.64 -1.51 FR z6
+2 | Quel massif du centre de la France abrite le puy de Dôme ? | Le Massif central | Le Jura | Les Vosges | Les Cévennes | La chaîne des Puys est inscrite au patrimoine mondial de l’UNESCO depuis 2018. | m 45.77 2.96 FR z10
+2 | Quel département français porte le numéro 13 ? | Les Bouches-du-Rhône | Le Gard | Le Var | Le Vaucluse | Son nom évoque les bouches du delta du Rhône. | m 43.5 5.1 FR z6
+3 | Quelle est la plus petite région de France métropolitaine par sa superficie ? | La Corse | L’Île-de-France | Les Pays de la Loire | La Normandie | Avec environ 8 700 km², elle est plus petite que l’Île-de-France, qui en compte 12 000. | m 42.1 9.1 FR z6
+3 | Quel est le plus vaste département de France métropolitaine ? | La Gironde | Les Landes | La Dordogne | La Saône-et-Loire | Il couvre près de 10 000 km², autour de Bordeaux. | m 44.8 -0.6 FR z6
+3 | Quelle île de Charente-Maritime est reliée au continent par un pont ouvert en 1988 ? | L’île de Ré | L’île d’Oléron | L’île d’Aix | L’île Madame | Ce pont de près de 3 km part de La Rochelle. | m 46.2 -1.4 FR z6
+2 | Quelle grande ville du Nord est la préfecture de la région Hauts-de-France ? | Lille | Amiens | Arras | Dunkerque | Louis XIV l’a conquise sur les Espagnols en 1667. | m 50.63 3.06 FR z6 fFR
+3 | Quel est le plus grand lac naturel situé entièrement en France ? | Le lac du Bourget | Le lac d’Annecy | Le lac d’Aiguebelette | Le lac de Paladru | Il s’étend sur près de 45 km², en Savoie. | m 45.73 5.86 FR z6
+2 | Quelle ville est la préfecture de la région Bretagne ? | Rennes | Nantes | Brest | Quimper | Nantes, ancienne capitale des ducs de Bretagne, fait aujourd’hui partie des Pays de la Loire. | m 48.11 -1.68 FR z6 fFR
+3 | Quel est le point culminant du Massif central ? | Le puy de Sancy | Le puy de Dôme | Le Plomb du Cantal | Le mont Mézenc | Il culmine à 1 886 m, dans les monts Dore. | m 45.53 2.81 FR z6
+2 | Quelle grande ville française est arrosée par la Moselle ? | Metz | Strasbourg | Reims | Troyes | La Moselle y rencontre la Seille. | m 49.12 6.18 FR z6 fFR
+2 | Quel massif a donné son nom à la période géologique du Jurassique ? | Le Jura | Les Vosges | Le Morvan | Les Cévennes | Le terme « jurassique » a été forgé d’après ces montagnes au début du XIXe siècle. | m 46.6 6.2 FR,CH z10
+1 | Quelle ville de la Côte d’Azur est célèbre pour sa promenade des Anglais ? | Nice | Cannes | Antibes | Menton | Elle longe la baie des Anges sur environ 7 km. | m 43.7 7.27 FR z6 fFR
+3 | Dans quel département se trouve la cité médiévale de Carcassonne ? | L’Aude | L’Hérault | Le Gard | L’Ariège | Ses remparts ont été restaurés au XIXe siècle par Viollet-le-Duc. | m 43.2 2.35 FR z6
+2 | Quelle ville fut la capitale des ducs de Bourgogne ? | Dijon | Autun | Auxerre | Mâcon | Elle conserve le palais des ducs et des États de Bourgogne. | m 47.32 5.04 FR z6 fFR
+2 | Quelle forêt de pins plantée au XIXe siècle couvre une grande partie des Landes et de la Gironde ? | La forêt des Landes | La forêt d’Orléans | La forêt de Fontainebleau | La forêt de Tronçais | Ces pins maritimes ont été plantés pour assainir des marécages. | m 44.3 -0.8 FR z10
+3 | Quel est le département français le plus peuplé ? | Le Nord | Paris | Les Bouches-du-Rhône | Le Rhône | Il compte plus de 2,6 millions d’habitants ; son chef-lieu est Lille. | m 50.45 3.2 FR z6

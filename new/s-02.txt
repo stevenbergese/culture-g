@@ -1,0 +1,24 @@
+# Sciences : chimie et mathématiques
+1 | Quelle est la formule chimique de l’eau ? | H₂O | CO₂ | H₂O₂ | NaCl | Chaque molécule compte deux atomes d’hydrogène et un atome d’oxygène. | e💧
+2 | Quel est le symbole chimique du sodium ? | Na | So | Sd | S | Son symbole vient du latin natrium. | e🧂
+1 | Quel est le symbole chimique du fer ? | Fe | Fr | F | Ir | Il vient du latin ferrum. | e🧲
+2 | Quel est le symbole chimique de l’argent ? | Ag | Ar | Au | Al | Il vient du latin argentum. | e🥈
+3 | Quel est le symbole chimique du potassium ? | K | P | Po | Pt | Son symbole vient du latin moderne kalium. | e🍌
+2 | Quel gaz rare, plus léger que l’air, rend la voix aiguë quand on l’inhale ? | L’hélium | L’argon | Le néon | Le radon | Il a été repéré dans le spectre du Soleil avant d’être trouvé sur Terre. | e🎈
+2 | Qui a élaboré en 1869 la classification périodique des éléments ? | Dmitri Mendeleïev | Antoine Lavoisier | John Dalton | Niels Bohr | Il avait laissé des cases vides pour des éléments encore inconnus. | e🧪
+1 | Quel est le nom chimique du sel de cuisine ? | Le chlorure de sodium | Le bicarbonate de soude | Le sulfate de cuivre | Le nitrate de potassium | Sa formule est NaCl. | e🥣
+3 | Quel est le métal le plus abondant dans la croûte terrestre ? | L’aluminium | Le fer | Le cuivre | Le magnésium | Il représente environ 8 % de la masse de la croûte. | e🥫
+2 | Quelle est la température du zéro absolu ? | −273,15 °C | −100 °C | −459 °C | −373,15 °C | Le zéro absolu correspond à 0 kelvin. | e🌡️
+3 | Comment appelle-t-on le passage direct d’un solide à l’état gazeux ? | La sublimation | La vaporisation | La condensation | La fusion | La neige carbonique, ou glace sèche, en est un exemple courant. | e🧊
+3 | Quel acide l’estomac produit-il pour digérer les aliments ? | L’acide chlorhydrique | L’acide sulfurique | L’acide acétique | L’acide citrique | Son pH est très bas, entre 1,5 et 3,5. | e🍽️
+2 | Que mesure le pH d’une solution ? | Son acidité | Sa température | Sa densité | Sa couleur | Une valeur inférieure à 7 indique une solution acide. | e🧫
+1 | Quelle est la valeur approchée du nombre pi ? | 3,14 | 2,72 | 1,62 | 9,81 | C’est le rapport entre la circonférence d’un cercle et son diamètre. | e⭕
+1 | Quelle est la somme des angles d’un triangle plan ? | 180° | 90° | 360° | 270° | Sur une sphère, cette somme dépasse 180°. | e📐
+1 | Quel mathématicien grec a donné son nom à un théorème sur les triangles rectangles ? | Pythagore | Euclide | Archimède | Hippocrate | Dans ce théorème, le carré de l’hypoténuse égale la somme des carrés des deux autres côtés. | e📏
+2 | Quelle suite de nombres commence par 0, 1, 1, 2, 3, 5, 8 ? | La suite de Fibonacci | La suite de Pascal | La suite de Collatz | La suite de Fermat | Chaque terme est la somme des deux précédents. | e🐚
+2 | Combien vaut 2 puissance 10 ? | 1 024 | 512 | 2 048 | 1 000 | Cela explique pourquoi un kibioctet compte 1 024 octets. | e💾
+3 | Quel mathématicien français a énoncé un « dernier théorème », démontré en 1994 ? | Pierre de Fermat | Blaise Pascal | René Descartes | Évariste Galois | Andrew Wiles l’a démontré plus de trois siècles après l’énoncé. | e✏️
+3 | Quel mathématicien allemand a inventé le calcul infinitésimal en même temps que Newton ? | Leibniz | Gauss | Euler | Riemann | Les deux hommes se sont disputé la paternité de cette invention. | e♾️
+3 | Quelle Britannique est considérée comme la première programmeuse de l’histoire ? | Ada Lovelace | Grace Hopper | Margaret Hamilton | Hedy Lamarr | Elle a écrit un algorithme pour la machine analytique de Babbage, au XIXe siècle. | e🖥️
+1 | Comment appelle-t-on un polygone à six côtés ? | Un hexagone | Un pentagone | Un heptagone | Un décagone | La France est surnommée l’Hexagone à cause de sa forme. | e🐝
+2 | Combien d’arêtes compte un cube ? | Douze | Six | Huit | Dix | Il compte aussi six faces et huit sommets. | e🎲

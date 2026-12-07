@@ -1,0 +1,22 @@
+# Gastronomie : cuisine française, spécialités, épices
+1 | De quel pays vient la pizza ? | L’Italie | La France | L’Espagne | La Grèce | La pizza margherita reprend les couleurs du drapeau italien. | e🍕
+1 | Dans quelle région de France fabrique-t-on le camembert ? | La Normandie | La Bretagne | L’Alsace | La Provence | Il porte le nom d’un village de l’Orne. | m 48.89 0.15 FR z4
+1 | Quel plat alsacien est composé de chou fermenté et de charcuterie ? | La choucroute | Le cassoulet | La raclette | La fondue | Elle est souvent servie avec des saucisses et du lard. | e🥬
+1 | Dans quelle ville est née la bouillabaisse ? | Marseille | Bordeaux | Lyon | Nantes | Cette soupe de poissons de roche se déguste avec de la rouille. | m 43.3 5.37 FR z4
+1 | Quel plat consiste à faire fondre du fromage pour le racler sur des pommes de terre ? | La raclette | La fondue | La tartiflette | Le gratin dauphinois | Elle tire son nom du verbe « racler ». | e🫕
+1 | Quel est l’ingrédient principal du guacamole ? | L’avocat | La tomate | Le concombre | La courgette | Ce plat est originaire du Mexique. | e🥑
+1 | Quel ingrédient est à la base du houmous ? | Les pois chiches | Les lentilles | Les haricots blancs | Les fèves | On y ajoute de la crème de sésame, du citron et de l’huile d’olive. | e🧆
+1 | De quel pays vient le sushi ? | Le Japon | La Chine | La Corée | La Thaïlande | Il associe du riz vinaigré à du poisson cru ou d’autres garnitures. | e🍣
+1 | Quel fruit sert à fabriquer le vin ? | Le raisin | La pomme | La poire | La cerise | Les raisins sont pressés, puis leur jus fermente. | e🍷
+1 | Quelle boisson est obtenue à partir de pommes pressées et fermentées ? | Le cidre | Le vin | La bière | Le rhum | C’est une spécialité de Bretagne et de Normandie. | e🍏
+1 | Quel est l’ingrédient principal du pesto ? | Le basilic | La coriandre | Le persil | La menthe | Il se prépare avec de l’ail, des pignons, du parmesan et de l’huile d’olive. | e☘️
+2 | Quel fromage français est à pâte persillée ? | Le roquefort | Le camembert | Le comté | Le brie | Il est affiné dans les caves de Roquefort-sur-Soulzon. | e🧀
+2 | Quel plat du Sud-Ouest mijote avec des haricots blancs, du canard et de la saucisse ? | Le cassoulet | La potée | La choucroute | La bouillabaisse | Il tire son nom de la « cassole », le plat de terre où on le cuit. | e🫘
+2 | Quel dessert italien est fait de mascarpone, de café et de biscuits ? | Le tiramisu | La panna cotta | Le cannoli | La pizza | Son nom signifie « remonte-moi » en italien. | e🍰
+2 | Quelle épice rend le curry jaune ? | Le curcuma | Le safran | Le paprika | Le cumin | On l’appelle aussi safran des Indes. | e🟡
+2 | Quelle épice est la plus chère du monde au poids ? | Le safran | La vanille | La cannelle | Le poivre | Il faut près de 150 000 fleurs pour en obtenir un kilo. | e🧡
+3 | Quel chef lyonnais, mort en 2018, était surnommé « le pape de la gastronomie » ? | Paul Bocuse | Alain Ducasse | Joël Robuchon | Auguste Escoffier | Son restaurant a gardé trois étoiles au guide Michelin pendant plus d’un demi-siècle. | e🍳
+3 | Quel chef, auteur du « Guide culinaire » en 1903, a codifié la brigade de cuisine moderne ? | Auguste Escoffier | Marie-Antoine Carême | Paul Bocuse | Alain Ducasse | Il a aussi contribué à la cuisine des grands hôtels, avec César Ritz. | e🔪
+3 | Quel dessert a la forme d’une roue de vélo, créé pour une course cycliste ? | Le paris-brest | Le saint-honoré | Le baba au rhum | La forêt-noire | Il a été créé en 1910 pour la course Paris-Brest-Paris. | e🚲
+3 | Quelle maison parisienne a inventé le macaron « double » garni de ganache, dans les années 1930 ? | Ladurée | Fauchon | Pierre Hermé | Dalloyau | Ses deux coques de meringue sont collées par une crème. | e🧁
+3 | Quel plat japonais de beignets de légumes et de crevettes aurait été introduit par les Portugais ? | La tempura | Le yakitori | Le sukiyaki | Le tonkatsu | Son nom viendrait du latin « tempora », les jours de jeûne. | e🍤

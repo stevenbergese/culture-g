@@ -1,0 +1,26 @@
+# Histoire : Antiquité
+1 | Quel roi de Macédoine a conquis l’Empire perse au IVe siècle av. J.-C. ? | Alexandre le Grand | Philippe II | Darius III | Xerxès Ier | Mort à Babylone en 323 av. J.-C., il n’avait que 32 ans. | e⚔️
+2 | Contre quel adversaire les Athéniens ont-ils vaincu à Marathon, en 490 av. J.-C. ? | Les Perses | Les Spartiates | Les Carthaginois | Les Macédoniens | Selon la légende, un messager aurait couru jusqu’à Athènes pour l’annoncer, d’où le marathon. | m 38.15 23.96 GR z4
+2 | Quel roi de Sparte a défendu le défilé des Thermopyles en 480 av. J.-C. ? | Léonidas Ier | Périclès | Thémistocle | Pausanias | Avec 300 Spartiates et des alliés, il a retardé l’immense armée perse de Xerxès. | m 38.8 22.54 GR z4
+3 | En quelle année av. J.-C. Rome aurait-elle été fondée, selon la tradition ? | 753 | 814 | 509 | 396 | Les Romains comptaient les années à partir de cette date, « ab Urbe condita ». | e🐺
+2 | Quel général romain a franchi le Rubicon en 49 av. J.-C., déclenchant une guerre civile ? | Jules César | Pompée | Marc Antoine | Crassus | « Alea jacta est » : le sort en est jeté, aurait-il dit. | e🎲
+2 | En quelle année av. J.-C. Jules César a-t-il été assassiné, aux ides de mars ? | 44 | 49 | 31 | 27 | Des sénateurs, dont Brutus, l’ont poignardé en pleine séance. | e🗡️
+2 | Qui fut le premier empereur romain ? | Auguste | Jules César | Tibère | Néron | Petit-neveu et héritier de César, il reçoit le titre d’Augustus en 27 av. J.-C. | e🦅
+1 | Quel général carthaginois a traversé les Alpes avec des éléphants en 218 av. J.-C. ? | Hannibal | Hamilcar | Scipion | Hasdrubal | Il a infligé aux Romains la lourde défaite de Cannes en 216 av. J.-C. | e🐘
+2 | En quelle année l’Empire romain d’Occident est-il traditionnellement considéré comme tombé ? | 476 | 410 | 395 | 800 | Cette année-là, Odoacre dépose le dernier empereur, Romulus Augustule. | e🏛️
+1 | Quelle reine d’Égypte s’est alliée à Marc Antoine contre Octave ? | Cléopâtre VII | Néfertiti | Hatshepsout | Nitocris | Leur flotte a été vaincue à Actium en 31 av. J.-C. | e🐍
+2 | Quel pharaon a fait bâtir la Grande Pyramide de Gizeh ? | Khéops | Khéphren | Mykérinos | Ramsès II | Haute de près de 147 m à l’origine, elle est la seule des Sept Merveilles antiques encore debout. | m 29.98 31.13 EG z10
+2 | Quelle pierre a permis à Champollion de déchiffrer les hiéroglyphes ? | La pierre de Rosette | La stèle de Mésha | La pierre de Palerme | Le disque de Phaistos | Découverte en 1799, elle porte un même décret en hiéroglyphes, en démotique et en grec. | e🪨
+2 | Dans quelle ville de Grèce se tenaient les Jeux olympiques de l’Antiquité ? | Olympie | Delphes | Corinthe | Athènes | Les premiers Jeux attestés datent de 776 av. J.-C. | m 37.64 21.63 GR z4
+1 | Quel chef gaulois a été vaincu par Jules César à Alésia, en 52 av. J.-C. ? | Vercingétorix | Brennus | Ambiorix | Dumnorix | Il s’est rendu à César, puis a été exécuté à Rome en 46 av. J.-C. | m 47.54 4.5 FR z4
+2 | Quelle cité fondée par les Phéniciens fut la grande rivale de Rome ? | Carthage | Tyr | Syracuse | Alexandrie | Rome la détruit en 146 av. J.-C., à la fin de la troisième guerre punique. | m 36.85 10.32 TN z6
+2 | Combien de guerres puniques ont opposé Rome à Carthage ? | Trois | Deux | Quatre | Cinq | Elles se sont étalées entre 264 et 146 av. J.-C. | e🛡️
+3 | Quel empereur romain a fait bâtir un mur fortifié dans le nord de la Bretagne ? | Hadrien | Trajan | Marc Aurèle | Septime Sévère | Commencé en 122, ce mur marquait la limite nord de l’Empire. | m 55.0 -2.3 GB z6
+2 | Quel empereur romain est accusé d’avoir chanté pendant l’incendie de Rome, en 64 ? | Néron | Caligula | Domitien | Commode | Il a reporté la faute sur les chrétiens, qui ont ensuite été persécutés. | e🔥
+2 | Quel gladiateur a conduit une grande révolte d’esclaves contre Rome à partir de 73 av. J.-C. ? | Spartacus | Arminius | Viriathe | Jugurtha | La révolte fut écrasée par Crassus en 71 av. J.-C. | e⛓️
+1 | Quelle cité grecque a inventé la démocratie, au Ve siècle av. J.-C. ? | Athènes | Sparte | Corinthe | Thèbes | Les citoyens y votaient les lois à l’assemblée, sur la colline de la Pnyx. | e🗳️
+2 | Quel homme d’État fit bâtir le Parthénon, à l’apogée de l’Athènes classique ? | Périclès | Solon | Clisthène | Démosthène | Le Parthénon a été édifié sur l’Acropole entre 447 et 432 av. J.-C. | m 37.97 23.73 GR z4
+3 | Quel roi a fondé l’Empire perse achéménide, au VIe siècle av. J.-C. ? | Cyrus II le Grand | Darius Ier | Xerxès Ier | Artaxerxès Ier | Il a conquis Babylone en 539 av. J.-C. et autorisé les Hébreux exilés à rentrer chez eux. | m 30.2 53.2 IR z12
+2 | Quel roi de Babylone est célèbre pour un code de lois gravé sur une stèle ? | Hammurabi | Nabuchodonosor II | Sargon d’Akkad | Gilgamesh | La stèle, vieille d’environ 3 800 ans, est exposée au Louvre. | e⚖️
+3 | Quelle civilisation de Mésopotamie a inventé l’écriture cunéiforme ? | Les Sumériens | Les Phéniciens | Les Hittites | Les Minoens | Les premières tablettes d’argile, vers 3300 av. J.-C., servaient à compter des marchandises. | e🧱
+2 | Quel empereur a unifié la Chine en 221 av. J.-C. et repose près d’une armée de terre cuite ? | Qin Shi Huang | Han Wudi | Kubilai Khan | Sun Yat-sen | Son mausolée, près de Xi’an, abrite des milliers de guerriers en terre cuite. | m 34.38 109.27 CN z10

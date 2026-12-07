@@ -1,0 +1,7 @@
+# Sciences : physique, matière et phénomènes naturels
+2 | Dans la formule E = mc², que représente la lettre « c » ? | La vitesse de la lumière | La charge électrique | La constante de gravitation | La capacité thermique | Publiée par Einstein en 1905, la formule relie l’énergie d’un corps à sa masse. | e⚡
+2 | À quelle vitesse approximative le son se propage-t-il dans l’air, à 20 °C ? | Environ 340 m/s | Environ 34 m/s | Environ 3 400 m/s | Environ 300 000 km/s | Cela fait environ 1 200 km/h : c’est la vitesse d’un avion à Mach 1. | e🔊
+2 | Quelle particule du noyau atomique n’a aucune charge électrique ? | Le neutron | Le proton | L’électron | Le positon | Il a été découvert en 1932 par le physicien britannique James Chadwick. | e🔬
+3 | Que mesure l’échelle de Beaufort ? | La force du vent | La température de l’air | La pression atmosphérique | L’humidité de l’air | Graduée de 0 à 12, elle a été imaginée en 1805 par un officier de marine britannique, Francis Beaufort. | e💨
+2 | Quel physicien a imaginé en 1935 une expérience de pensée avec un chat à la fois vivant et mort ? | Erwin Schrödinger | Werner Heisenberg | Niels Bohr | Wolfgang Pauli | Il voulait montrer l’absurdité d’appliquer à notre échelle la superposition d’états de la mécanique quantique. | e🐈
+2 | Quelle roche volcanique, pleine de bulles de gaz, est assez légère pour flotter sur l’eau ? | La pierre ponce | Le basalte | Le granite | L’obsidienne | Elle se forme quand une lave riche en gaz refroidit brutalement ; on s’en sert pour poncer ou exfolier la peau. | e🌋

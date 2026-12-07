@@ -1,0 +1,21 @@
+# Technologie : transports, énergie, espace, inventeurs
+1 | Quel train à grande vitesse français, mis en service en 1981, a atteint 574,8 km/h en 2007 ? | Le TGV | L’Eurostar | Le Thalys | L’ICE | C’est un record du monde de vitesse sur rails conventionnels. | e🚄
+1 | Quels frères ont réalisé le premier vol motorisé, en 1903 ? | Les frères Wright | Les frères Montgolfier | Les frères Lumière | Les frères Goncourt | Leur avion, le Flyer, a volé quelques secondes en Caroline du Nord. | e🛩️
+1 | Quelle énergie les panneaux photovoltaïques transforment-ils en électricité ? | La lumière du soleil | Le vent | La chaleur du sol | L’eau des rivières | Ils équipent de plus en plus de toits et de champs. | e🔆
+1 | Quelle énergie renouvelable utilise la force du vent ? | L’éolien | Le solaire | La géothermie | Le charbon | Les éoliennes transforment le mouvement de l’air en électricité. | e🌬️
+1 | Quelle source d’énergie repose sur la fission d’atomes d’uranium ? | Le nucléaire | Le gaz | Le charbon | L’hydrogène | En France, il produit environ deux tiers de l’électricité. | e☢️
+1 | Quel combustible fossile est utilisé pour le chauffage et la cuisine et composé surtout de méthane ? | Le gaz naturel | Le charbon | Le pétrole | Le bois | On le transporte par gazoducs ou par méthaniers. | e⛽
+1 | Quelle marque de voitures électriques porte le nom d’un célèbre inventeur ? | Tesla | Toyota | Renault | Fiat | Elle doit son nom à Nikola Tesla. | e🚗
+1 | Quel constructeur allemand a fabriqué la Coccinelle ? | Volkswagen | BMW | Mercedes | Audi | Son nom signifie « voiture du peuple ». | e🐞
+1 | Quelle station spatiale tourne autour de la Terre à environ 400 km d’altitude ? | L’ISS | Mir | Skylab | Tiangong | Elle est occupée en permanence depuis novembre 2000. | e🛰️
+1 | Quelle célèbre voiture populaire de Citroën a été produite de 1948 à 1990 ? | La 2 CV | La DS | La Traction | La Méhari | Elle a été conçue pour transporter des paysans et leurs paniers. | e🚙
+2 | Quel Français a traversé la Manche en avion, en 1909 ? | Louis Blériot | Clément Ader | Henri Farman | Alberto Santos-Dumont | Il a volé de Calais à Douvres en une quarantaine de minutes. | m 50.95 1.3 FR,GB z6
+2 | Quel constructeur européen d’avions de ligne a son siège à Toulouse ? | Airbus | Boeing | Dassault | Embraer | L’A380 est le plus gros avion de ligne jamais construit. | m 43.6 1.44 FR z4
+2 | Quel pays a lancé le premier satellite artificiel, Spoutnik, en 1957 ? | L’Union soviétique | Les États-Unis | La France | La Chine | Son « bip-bip » a été capté dans le monde entier. | e📡
+2 | Depuis quelle base de Guyane les fusées Ariane décollent-elles ? | Kourou | Cayenne | Baïkonour | Cap Canaveral | Sa position près de l’équateur est un atout pour les lancements. | m 5.23 -52.77 FR z6
+3 | Quel pays a posé en 2019 une sonde sur la face cachée de la Lune ? | La Chine | Les États-Unis | L’Inde | La Russie | La sonde Chang’e 4 s’y est posée en janvier 2019. | e🌑
+3 | Quelle sonde de la NASA a quitté la bulle du Soleil en 2012 ? | Voyager 1 | Pioneer 10 | Cassini | New Horizons | Elle porte un disque d’or contenant des sons de la Terre. | e💿
+3 | Quel Italien a réussi la première liaison radio transatlantique, en 1901 ? | Guglielmo Marconi | Alessandro Volta | Enrico Fermi | Galilée | Il a reçu le prix Nobel de physique en 1909. | e📻
+3 | Quelle entreprise a réussi en 2015 le premier atterrissage d’un étage de fusée orbitale ? | SpaceX | Blue Origin | Boeing | Arianespace | Cet exploit a ouvert la voie aux lanceurs réutilisables. | e🛬
+3 | Quel industriel américain a popularisé la chaîne de montage avec la Ford T ? | Henry Ford | Louis Chevrolet | Walter Chrysler | Thomas Edison | La chaîne de montage mobile a été mise en service en 1913. | e🛞
+3 | Quel Suédois a inventé la dynamite et créé les prix qui portent son nom ? | Alfred Nobel | Anders Celsius | Carl von Linné | Ingmar Bergman | Il a légué sa fortune pour financer ces récompenses. | e💥

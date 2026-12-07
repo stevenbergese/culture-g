@@ -1,0 +1,23 @@
+# Arts & lettres : peinture, sculpture, architecture
+1 | Quel musée parisien abrite « La Joconde » ? | Le Louvre | Le musée d’Orsay | Le centre Pompidou | Le musée Rodin | C’est l’un des musées les plus visités du monde. | m 48.86 2.34 FR z4
+1 | Dans quelle ville se trouve le Colisée, immense amphithéâtre antique ? | Rome | Athènes | Milan | Florence | Il pouvait accueillir environ 50 000 spectateurs. | m 41.89 12.49 IT z4
+1 | Comment appelle-t-on un portrait que le peintre fait de lui-même ? | Un autoportrait | Un paysage | Une nature morte | Une fresque | Rembrandt et Van Gogh en ont peint un grand nombre. | e🪞
+1 | Comment appelle-t-on un tableau qui représente des fruits, des fleurs ou des objets ? | Une nature morte | Un paysage | Un portrait | Une fresque | Ce genre s’est beaucoup développé aux Pays-Bas au XVIIe siècle. | e🍐
+1 | Quelle couleur obtient-on en mélangeant du bleu et du jaune ? | Le vert | L’orange | Le violet | Le marron | Le bleu, le jaune et le rouge sont les couleurs primaires de la peinture traditionnelle. | e🖌️
+1 | Quel art japonais consiste à plier du papier ? | L’origami | L’ikebana | Le bonsaï | La calligraphie | Le mot signifie littéralement « plier le papier ». | e🦢
+2 | Quel peintre espagnol est célèbre pour ses montres molles ? | Salvador Dalí | Joan Miró | Pablo Picasso | Francisco de Goya | « La Persistance de la mémoire » date de 1931. | e🕰️
+2 | Quel peintre norvégien a réalisé « Le Cri » ? | Edvard Munch | Gustav Klimt | Egon Schiele | Paul Gauguin | La version la plus célèbre date de 1893. | e😱
+2 | Quel peintre a réalisé « La Ronde de nuit », en 1642 ? | Rembrandt | Vermeer | Rubens | Van Dyck | Le tableau est conservé au Rijksmuseum, à Amsterdam. | m 52.36 4.885 NL z4
+2 | Quel sculpteur a réalisé le « David » de marbre conservé à Florence ? | Michel-Ange | Donatello | Rodin | Le Bernin | Haute de plus de cinq mètres, la statue a été achevée en 1504. | m 43.78 11.26 IT z4
+2 | Quel peintre a réalisé les « Nymphéas » dans son jardin de Giverny ? | Claude Monet | Auguste Renoir | Camille Pissarro | Paul Gauguin | Il a peint environ 250 versions de ce motif. | m 49.075 1.534 FR z4
+2 | Quel peintre français a quitté l’Europe pour peindre à Tahiti ? | Paul Gauguin | Paul Cézanne | Henri Rousseau | Georges Seurat | Il s’y installe en 1891, puis rejoint les îles Marquises. | e🏝️
+2 | Quel artiste américain est célèbre pour ses boîtes de soupe Campbell ? | Andy Warhol | Roy Lichtenstein | Jackson Pollock | Jasper Johns | Il a aussi réalisé des portraits en série de Marilyn Monroe. | e🥫
+2 | Quelle peintre mexicaine est célèbre pour ses autoportraits ? | Frida Kahlo | Diego Rivera | Tamara de Lempicka | Georgia O’Keeffe | Elle a peint plus de cinquante autoportraits. | m 19.355 -99.162 MX z6
+3 | Quel peintre néerlandais a réalisé « La Jeune Fille à la perle » ? | Johannes Vermeer | Rembrandt | Frans Hals | Jan Steen | Ce tableau est surnommé la « Joconde du Nord ». | e🦪
+3 | Quel peintre est le chef de file du fauvisme et auteur de papiers découpés ? | Henri Matisse | Paul Cézanne | Georges Braque | Edgar Degas | Malade, il a créé à la fin de sa vie de grandes compositions en papiers découpés. | e✂️
+3 | Quel peintre est célèbre pour « Un dimanche après-midi à l’île de la Grande Jatte » ? | Georges Seurat | Paul Signac | Camille Pissarro | Henri Matisse | Le tableau est composé de milliers de petits points de couleur. | e🔵
+3 | Quel peintre autrichien a réalisé « Le Baiser », tableau orné de feuille d’or ? | Gustav Klimt | Egon Schiele | Edvard Munch | Marc Chagall | Il a utilisé de la feuille d’or, comme dans l’art byzantin. | e💋
+3 | Quel architecte a conçu le musée Guggenheim de Bilbao ? | Frank Gehry | Zaha Hadid | Renzo Piano | Norman Foster | Inauguré en 1997, le bâtiment est recouvert de titane. | m 43.27 -2.93 ES z4
+3 | Quel peintre a réalisé « Le Radeau de la Méduse » ? | Théodore Géricault | Eugène Delacroix | Gustave Courbet | Édouard Manet | Il s’inspire du naufrage d’une frégate française, en 1816. | e🛟
+3 | Quel peintre a fait scandale en 1863 avec « Le Déjeuner sur l’herbe » ? | Édouard Manet | Claude Monet | Gustave Courbet | Camille Pissarro | Refusé au Salon officiel, il a été exposé au Salon des refusés. | e🧺
+3 | Dans quelle ville est peinte « La Cène » de Léonard de Vinci ? | Milan | Florence | Rome | Venise | La fresque orne le mur du réfectoire du couvent Santa Maria delle Grazie. | m 45.466 9.171 IT z4

@@ -1,0 +1,21 @@
+# Langue : vocabulaire, grammaire, langues du monde
+1 | Quel est le pluriel de « cheval » ? | Chevaux | Chevals | Chevaus | Chevales | Les noms en -al font généralement leur pluriel en -aux. | e🐴
+1 | Quel est le féminin du mot « acteur » ? | Actrice | Acteure | Actrix | Acteuse | Le mot vient du latin « actor ». | e🎟️
+1 | Que signifie le mot « bilingue » ? | Qui parle deux langues | Qui parle beaucoup | Qui ne parle pas | Qui parle très fort | Il vient du latin « bis », deux fois, et « lingua », langue. | e🗣️
+1 | Quelle est la langue officielle du Brésil ? | Le portugais | L’espagnol | Le brésilien | L’anglais | C’est le seul grand pays d’Amérique du Sud à parler portugais. | m -14 -52 BR
+1 | Quelle est la langue officielle de l’Autriche ? | L’allemand | L’autrichien | Le français | L’italien | On y parle des variantes régionales de l’allemand. | m 47.5 14.5 AT
+1 | Quel mot anglais signifie « chat » ? | Cat | Dog | Cow | Hat | « Dog » veut dire chien et « cow » vache. | e🐈
+1 | Comment dit-on « merci » en anglais ? | Thank you | Please | Sorry | Welcome | « Please » signifie « s’il vous plaît ». | e🙏
+1 | Comment dit-on « bonjour » en espagnol ? | Hola | Ciao | Hallo | Olá | « Olá » est la forme portugaise. | e👋
+1 | Comment dit-on « bonjour » en italien ? | Buongiorno | Guten Tag | Olá | Bom dia | « Bom dia » est du portugais. | e🍕
+1 | Comment dit-on « merci » en allemand ? | Danke | Bitte | Gracias | Grazie | « Bitte » signifie « s’il vous plaît » ou « de rien ». | e🥨
+1 | Quel alphabet est utilisé pour écrire le russe ? | L’alphabet cyrillique | L’alphabet latin | L’alphabet grec | L’alphabet arabe | Il doit son nom à saint Cyrille, missionnaire du IXe siècle. | e🔠
+1 | Dans quel sens lit-on l’arabe ? | De droite à gauche | De gauche à droite | De haut en bas | En diagonale | L’hébreu s’écrit lui aussi de droite à gauche. | e⬅️
+1 | Quelle langue s’écrit avec des idéogrammes appelés « sinogrammes » ? | Le chinois | Le russe | L’arabe | Le grec | Les Japonais utilisent ces caractères sous le nom de kanji. | e🀄
+2 | Quelle langue est à l’origine du français, de l’espagnol et de l’italien ? | Le latin | Le grec | Le gaulois | L’arabe | On les appelle les langues romanes. | e🏺
+2 | Comment appelle-t-on des mots qui se prononcent pareil mais s’écrivent différemment, comme « pain » et « pin » ? | Des homophones | Des homonymes | Des synonymes | Des antonymes | Le mot vient du grec : « même son ». | e🔉
+2 | À quel temps est conjugué le verbe dans « j’avais mangé » ? | Au plus-que-parfait | À l’imparfait | Au passé composé | Au passé simple | Il exprime une action antérieure à une autre action passée. | e🍴
+3 | De quel mot arabe vient le mot « sucre » ? | Sukkar | Sel | Tamar | Karam | Le mot est arrivé en français par l’italien et le latin. | e🍬
+3 | Quelle langue est, avec le français, langue officielle d’Haïti ? | Le créole haïtien | L’espagnol | L’anglais | Le portugais | Presque toute la population le parle. | m 19 -72.4 HT
+3 | Quelle langue internationale a été inventée en 1887 par Ludwik Zamenhof ? | L’espéranto | Le volapük | L’ido | Le novial | Son nom signifie « celui qui espère ». | e🟢
+3 | Quelle langue d’Europe de l’Ouest n’a aucune parenté connue avec une autre langue ? | Le basque | Le catalan | Le breton | Le gaélique | Elle est parlée de part et d’autre des Pyrénées occidentales. | e🧩

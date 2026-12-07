@@ -1,0 +1,23 @@
+# Villes et sites
+1 | Quelle ville italienne est bâtie sur une lagune et traversée par le Grand Canal ? | Venise | Padoue | Ravenne | Trieste | Elle repose sur plus d’une centaine d’îlots reliés par des ponts. | m 45.44 12.33 IT z6 fIT
+2 | Dans quelle ville espagnole se dresse l’Alhambra ? | Grenade | Séville | Cordoue | Tolède | Ce palais-forteresse fut la résidence des souverains nasrides. | m 37.18 -3.59 ES z6 fES
+1 | Dans quelle ville se trouve la Cité interdite ? | Pékin | Shanghai | Xi’an | Nankin | Ce palais impérial a abrité vingt-quatre empereurs des dynasties Ming et Qing. | m 39.92 116.39 CN z10 fCN
+2 | Dans quelle ville indienne se trouve le Taj Mahal ? | Agra | Delhi | Jaipur | Mumbai | L’empereur Shah Jahan l’a fait bâtir pour son épouse Mumtaz Mahal, morte en 1631. | m 27.17 78.04 IN z10 fIN
+2 | Dans quel pays se trouve la cité rose de Pétra ? | La Jordanie | L’Égypte | La Syrie | L’Arabie saoudite | Cette cité des Nabatéens est creusée dans la roche rose du désert. | m 30.33 35.44 JO fJO
+2 | Dans quel pays se trouve le temple d’Angkor Vat ? | Le Cambodge | La Thaïlande | Le Laos | Le Vietnam | Bâti au XIIe siècle, c’est le plus grand monument religieux du monde. | m 13.41 103.87 KH fKH
+2 | Dans quel pays se trouve le site maya de Chichén Itzá ? | Le Mexique | Le Guatemala | Le Honduras | Le Belize | Sa pyramide de Kukulcán, appelée aussi El Castillo, domine le site. | m 20.68 -88.57 MX z25 fMX
+3 | Dans quel pays se trouve Lalibela, célèbre pour ses églises creusées dans la roche ? | L’Éthiopie | L’Érythrée | Le Soudan | Le Kenya | Ces onze églises monolithes, taillées au Moyen Âge, restent des lieux de pèlerinage. | m 12.03 39.04 ET fET
+1 | Quelle ville italienne abrite la célèbre tour penchée de la piazza dei Miracoli ? | Pise | Florence | Sienne | Bologne | Sa construction a commencé en 1173 ; la tour a penché avant même d’être achevée. | m 43.72 10.4 IT z6 fIT
+1 | Dans quelle ville se trouve la statue du Christ Rédempteur ? | Rio de Janeiro | São Paulo | Brasília | Salvador | Inaugurée en 1931, elle domine la ville depuis le mont du Corcovado. | m -22.95 -43.21 BR z6 fBR
+2 | Dans quelle ville se dresse la basilique Sainte-Sophie, bâtie sous Justinien ? | Istanbul | Ankara | Athènes | Thessalonique | Édifiée au VIe siècle, elle fut d’abord une église, puis une mosquée. | m 41.0 28.98 TR z6 fTR
+1 | Quelle ville est surnommée la Ville éternelle ? | Rome | Athènes | Jérusalem | Florence | Ce surnom remonte à l’Antiquité romaine. | m 41.9 12.5 IT z6 fIT
+1 | Quelle ville est surnommée la Ville lumière ? | Paris | Lyon | Londres | Vienne | Le surnom renvoie au siècle des Lumières et à l’éclairage précoce de ses rues. | m 48.86 2.35 FR z6 fFR
+1 | Dans quelle ville se trouve le Kremlin, qui jouxte la place Rouge ? | Moscou | Saint-Pétersbourg | Kiev | Minsk | Ce complexe fortifié abrite la résidence officielle du président russe. | m 55.75 37.62 RU z6 fRU
+1 | Quelle ville abrite le siège de la Commission européenne ? | Bruxelles | Strasbourg | Luxembourg | La Haye | La ville accueille aussi le siège de l’OTAN. | m 50.85 4.35 BE z6 fBE
+2 | Quelle ville suisse abrite le siège européen de l’ONU ? | Genève | Berne | Lausanne | Zurich | La Croix-Rouge et l’Organisation mondiale de la santé y ont aussi leur siège. | m 46.2 6.15 CH z6 fCH
+2 | Quelle ville marocaine est surnommée la Ville rouge ? | Marrakech | Fès | Casablanca | Tanger | Ses remparts et ses maisons en terre ocre lui valent ce surnom. | m 31.63 -8.0 MA z6 fMA
+2 | Quelle ville d’Écosse est dominée par un château bâti sur un ancien volcan ? | Édimbourg | Glasgow | Aberdeen | Inverness | Le château se dresse sur Castle Rock, un rocher d’origine volcanique. | m 55.95 -3.2 GB z6 fGB
+2 | Dans quelle ville se trouve le musée de l’Ermitage ? | Saint-Pétersbourg | Moscou | Novgorod | Kazan | Il occupe notamment le Palais d’Hiver, ancienne résidence des tsars. | m 59.94 30.3 RU z6 fRU
+3 | Dans quelle ville se dresse le Temple d’or, principal lieu saint des sikhs ? | Amritsar | Delhi | Lahore | Chandigarh | Ce sanctuaire est ouvert aux fidèles de toutes les religions. | m 31.62 74.88 IN z6 fIN
+3 | Quelle ville est le siège de la Cour pénale internationale ? | La Haye | Genève | Bruxelles | Strasbourg | Elle abrite aussi la Cour internationale de justice, organe judiciaire de l’ONU. | m 52.08 4.3 NL z6 fNL
+2 | Quelle ville japonaise fut la capitale impériale de 794 à 1868 ? | Kyoto | Nara | Osaka | Nagoya | Tokyo lui a succédé comme résidence de l’empereur. | m 35.01 135.77 JP z6 fJP

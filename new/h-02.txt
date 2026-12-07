@@ -1,0 +1,25 @@
+# Histoire : Moyen Âge
+1 | Qui a été couronné empereur à Rome le jour de Noël de l’an 800 ? | Charlemagne | Clovis | Pépin le Bref | Charles Martel | Le pape Léon III l’a couronné dans la basilique Saint-Pierre. | e👑
+2 | En quelle année Guillaume le Conquérant a-t-il vaincu les Anglo-Saxons à Hastings ? | 1066 | 1087 | 1215 | 1154 | Il devient roi d’Angleterre ; la tapisserie de Bayeux raconte cette conquête. | e🏹
+2 | Quel roi des Francs s’est fait baptiser vers 496 ? | Clovis | Dagobert | Childéric | Pépin | Son baptême, à Reims, est resté un symbole pour la monarchie française. | e💧
+2 | Quel chef franc a arrêté une armée arabo-musulmane à Poitiers, en 732 ? | Charles Martel | Charlemagne | Pépin le Bref | Clovis | Il était le grand-père de Charlemagne. | m 46.58 0.34 FR z4
+3 | En quelle année les croisés ont-ils pris Jérusalem, lors de la première croisade ? | 1099 | 1066 | 1187 | 1204 | La ville est reprise par Saladin en 1187. | m 31.78 35.22 IL z4
+2 | Quel sultan a repris Jérusalem aux croisés en 1187 ? | Saladin | Soliman | Baybars | Mehmed II | Il avait d’abord vaincu les croisés à la bataille de Hattin. | e🕌
+2 | Quelle épidémie a tué près d’un tiers des Européens au milieu du XIVe siècle ? | La peste noire | Le choléra | La variole | La grippe espagnole | Elle arrive en 1347 par des navires venus de la mer Noire. | e🐀
+2 | Dans quelle ville Jeanne d’Arc a-t-elle été brûlée vive, en 1431 ? | Rouen | Orléans | Reims | Domrémy | Elle avait libéré Orléans en 1429 et fait sacrer Charles VII à Reims. | m 49.44 1.09 FR z6 fFR
+3 | Quel roi d’Angleterre a scellé la Grande Charte, la Magna Carta, en 1215 ? | Jean sans Terre | Richard Cœur de Lion | Henri II | Édouard Ier | Ce texte limite le pouvoir du roi face aux barons. | e📜
+3 | Quelle bataille de 1214 a vu Philippe Auguste vaincre une coalition menée par l’empereur Otton IV ? | Bouvines | Crécy | Azincourt | Poitiers | Cette victoire a renforcé le pouvoir de la monarchie capétienne. | m 50.58 3.21 FR z4
+2 | Quel roi de France est mort à Tunis en 1270, pendant une croisade ? | Saint Louis | Philippe Auguste | Philippe le Bel | Charles V | Louis IX a été canonisé en 1297. | e✝️
+2 | Quel roi de France a fait arrêter les Templiers en 1307 ? | Philippe le Bel | Philippe Auguste | Louis XI | Charles VII | Les arrestations ont lieu le vendredi 13 octobre 1307. | e🔒
+1 | Quel Allemand a mis au point l’imprimerie à caractères mobiles en Europe, vers 1450 ? | Johannes Gutenberg | Martin Luther | Albrecht Dürer | Johannes Kepler | Sa Bible, imprimée à Mayence vers 1455, est son œuvre la plus célèbre. | e🖨️
+2 | En quelle année Constantinople est-elle tombée aux mains des Ottomans ? | 1453 | 1204 | 1492 | 1389 | Le sultan Mehmed II prend la ville, ce qui met fin à l’Empire byzantin. | e🏰
+2 | Quel peuple venu de Scandinavie a atteint l’Amérique du Nord vers l’an 1000 ? | Les Vikings | Les Goths | Les Normands de Sicile | Les Saxons | Leif Erikson aurait fondé un établissement au Vinland, à l’extrémité de Terre-Neuve. | e⛵
+2 | Quel marchand vénitien a séjourné à la cour de Kubilai Khan au XIIIe siècle ? | Marco Polo | Christophe Colomb | Vasco de Gama | Amerigo Vespucci | Son récit de voyage a fait connaître la Chine à l’Europe. | e🐪
+3 | Quel empereur du Mali est célèbre pour son pèlerinage à La Mecque, en 1324 ? | Mansa Moussa | Soundiata Keïta | Askia Mohammed | Sonni Ali Ber | Il distribua tant d’or au Caire que le cours du métal chuta pendant des années. | m 16.8 -3.0 ML z25
+3 | Quel roi a fondé la dynastie capétienne en 987 ? | Hugues Capet | Charles le Chauve | Eudes | Robert le Fort | Ses descendants ont régné sur la France pendant plus de huit siècles. | e⚜️
+3 | Quel traité de 843 a partagé l’empire de Charlemagne entre ses trois petits-fils ? | Le traité de Verdun | Le traité de Troyes | Le traité de Paris | Le traité de Meerssen | Il est souvent vu comme l’acte de naissance de la France et de l’Allemagne. | m 49.16 5.38 FR z4
+3 | Quelles deux maisons se sont disputé le trône d’Angleterre pendant la guerre des Deux-Roses ? | York et Lancastre | Tudor et Stuart | Windsor et Hanovre | Plantagenêt et Normandie | Les Tudor y ont mis fin en 1485, avec Henri VII. | e🌹
+3 | En quelle année les Anglais ont-ils battu les Français à Azincourt ? | 1415 | 1346 | 1356 | 1429 | Les archers gallois et anglais y ont décimé la chevalerie française. | m 50.46 2.14 FR z4
+3 | Quel pape a lancé l’appel à la première croisade à Clermont, en 1095 ? | Urbain II | Grégoire VII | Innocent III | Boniface VIII | On lui attribue le cri « Dieu le veut ! ». | e⛪
+2 | Quel peuple d’Asie centrale, mené par Attila, a menacé Rome au Ve siècle ? | Les Huns | Les Vandales | Les Wisigoths | Les Francs | Attila a été arrêté en 451 aux champs Catalauniques, en Champagne. | e🐎
+3 | Quelle ville fut la capitale de Charlemagne ? | Aix-la-Chapelle | Paris | Rome | Reims | Il y est mort en 814 ; sa chapelle palatine y est toujours visible. | m 50.78 6.08 DE z6 fDE

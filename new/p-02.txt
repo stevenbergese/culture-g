@@ -1,0 +1,20 @@
+# Sport : Jeux olympiques, tennis, cyclisme, rugby
+1 | Tous les combien d’années ont lieu les Jeux olympiques d’été ? | Tous les quatre ans | Tous les deux ans | Tous les trois ans | Tous les cinq ans | La flamme est allumée à Olympie, en Grèce. | e🔥
+1 | Combien d’anneaux compte le symbole olympique ? | Cinq | Quatre | Six | Sept | Ils représentent les cinq continents unis par l’olympisme. | e⭕
+1 | Quelle surface est utilisée à Roland-Garros ? | La terre battue | Le gazon | Le béton | La moquette | Le tournoi se joue à Paris, à la fin du printemps. | e🟧
+1 | Quel tournoi de tennis se joue sur gazon, dans la banlieue de Londres ? | Wimbledon | Roland-Garros | L’US Open | L’Open d’Australie | Les joueurs y sont traditionnellement vêtus de blanc. | e🍓
+1 | Quelle course cycliste, la plus célèbre du monde, se termine traditionnellement sur les Champs-Élysées ? | Le Tour de France | Le Giro | La Vuelta | Paris-Roubaix | Elle a lieu chaque année en juillet. | e🚴
+1 | De quelle couleur est le maillot du leader du Tour de France ? | Jaune | Vert | Rouge | À pois | Il rappelle la couleur du papier du journal L’Auto, qui a créé la course. | e💛
+1 | Combien de joueurs compte une équipe de rugby à XV sur le terrain ? | Quinze | Treize | Onze | Sept | Le rugby à XIII, lui, en compte treize. | e🏉
+1 | Combien de joueurs par équipe sont sur le terrain au basket-ball ? | Cinq | Six | Sept | Onze | Le basket a été inventé en 1891 par James Naismith. | e🏀
+1 | Dans quel sport utilise-t-on un palet ? | Le hockey sur glace | Le curling | Le baseball | Le polo | Ce disque de caoutchouc se nomme « puck » en anglais. | e🏒
+1 | Quel sport pratique le golfeur Tiger Woods ? | Le golf | Le tennis | Le baseball | Le cricket | Il a remporté quinze tournois majeurs. | e⛳
+2 | Quel Français est à l’origine des Jeux olympiques modernes ? | Pierre de Coubertin | Jules Rimet | Henri Desgrange | Georges Carpentier | Les premiers de ces Jeux ont eu lieu à Athènes, en 1896. | e🏺
+2 | Quel joueur espagnol a remporté quatorze fois Roland-Garros ? | Rafael Nadal | Roger Federer | Novak Djokovic | Carlos Alcaraz | Il est surnommé le roi de la terre battue. | e🟠
+2 | Quel pays a remporté le plus de médailles d’or aux Jeux d’été de tous les temps ? | Les États-Unis | La Chine | L’Union soviétique | La France | Ils ont dominé le tableau des médailles lors de la plupart des éditions. | m 39 -98 US
+2 | Quel pilote allemand a remporté sept titres de champion du monde de Formule 1 ? | Michael Schumacher | Sebastian Vettel | Ayrton Senna | Alain Prost | Lewis Hamilton a égalé son record de sept titres. | e🏎️
+2 | Quel nageur américain détient le record de médailles d’or olympiques, avec vingt-trois titres ? | Michael Phelps | Mark Spitz | Ian Thorpe | Ryan Lochte | Il a remporté huit médailles d’or aux Jeux de Pékin, en 2008. | e🏊
+2 | Quelle équipe nationale de rugby est surnommée les Springboks ? | L’Afrique du Sud | La Nouvelle-Zélande | L’Australie | L’Argentine | Elle a remporté la Coupe du monde en 1995, 2007, 2019 et 2023. | e🦌
+2 | Quel rallye-raid se dispute désormais en Arabie saoudite, après avoir quitté l’Afrique ? | Le Dakar | Le Rallye des Pharaons | Le Tour de Corse | Le Rallye Monte-Carlo | Il a quitté l’Afrique en 2009, après des menaces terroristes. | m 24 45 SA
+3 | Quelle gymnaste roumaine a obtenu la première note parfaite de 10 aux Jeux olympiques, en 1976 ? | Nadia Comăneci | Simone Biles | Olga Korbut | Larisa Latynina | Elle avait quatorze ans et a obtenu sept fois cette note à Montréal. | m 45.5 -73.57 CA z6
+3 | Quel coureur kényan a bouclé un marathon en moins de deux heures, en 2019, hors compétition officielle ? | Eliud Kipchoge | Kenenisa Bekele | Haile Gebrselassie | Mo Farah | Il l’a fait à Vienne, en 1 h 59 min 40 s. | m 48.2 16.4 AT z6

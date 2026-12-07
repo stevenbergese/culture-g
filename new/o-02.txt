@@ -1,0 +1,21 @@
+# Société : monnaies, calendrier, fêtes, médias, vie quotidienne
+1 | Quelle est la monnaie du Japon ? | Le yen | Le yuan | Le won | Le baht | Il circule depuis 1871, sous l’ère Meiji. | e💴
+1 | Quelle est la monnaie du Royaume-Uni ? | La livre sterling | L’euro | Le dollar | Le franc | C’est la plus ancienne monnaie encore utilisée dans le monde. | e💷
+1 | Quelle monnaie a précédé l’euro en France ? | Le franc | Le florin | La peseta | Le mark | Un euro valait 6,55957 francs lors du passage à la monnaie unique. | e💱
+2 | Quelle monnaie est utilisée en Inde ? | La roupie | Le dinar | Le dirham | Le taka | Son symbole officiel a été adopté en 2010. | m 22 79 IN
+3 | Quelle monnaie est utilisée en Pologne ? | Le zloty | Le forint | La couronne | Le leu | Son nom signifie « doré » en polonais. | m 52 19.4 PL
+1 | Combien de jours compte une année bissextile ? | 366 | 365 | 364 | 367 | Elle compte un 29 février, ajouté tous les quatre ans en général. | e📅
+1 | À quelle date a lieu la fête du Travail en France ? | Le 1er mai | Le 8 mai | Le 14 juillet | Le 11 novembre | Ce jour-là, on offre traditionnellement du muguet. | e💐
+1 | À quelle fête mange-t-on des crêpes le 2 février ? | La Chandeleur | Mardi gras | L’Épiphanie | La Saint-Valentin | Elle célèbre la présentation de Jésus au Temple, quarante jours après Noël. | e🥞
+1 | Quel gâteau cache une fève et se partage en janvier ? | La galette des rois | La bûche de Noël | Le gâteau d’anniversaire | Le baba au rhum | Celui qui trouve la fève devient roi ou reine et porte la couronne. | e🥧
+1 | Comment appelle-t-on la fête du réveillon du 31 décembre ? | La Saint-Sylvestre | La Saint-Jean | La Toussaint | La Chandeleur | Elle porte le nom d’un pape du IVe siècle, mort un 31 décembre. | e🎆
+1 | Quel pays fête Thanksgiving le quatrième jeudi de novembre ? | Les États-Unis | Le Canada | L’Australie | Le Royaume-Uni | Au Canada, cette fête a lieu le deuxième lundi d’octobre. | e🦃
+2 | Quel calendrier, instauré en 1582 par un pape, est utilisé presque partout aujourd’hui ? | Le calendrier grégorien | Le calendrier julien | Le calendrier républicain | Le calendrier maya | Il corrige les décalages du calendrier julien, créé sous Jules César. | e🗓️
+3 | Combien de jours comptait chaque mois du calendrier républicain français ? | Trente | Vingt-huit | Trente et un | Vingt-cinq | Trois décades de dix jours, plus cinq ou six jours complémentaires par an. | e📆
+3 | Quelle fête de 1790 est commémorée le 14 juillet, en plus de la prise de la Bastille ? | La fête de la Fédération | Le sacre de Louis XVI | La fête de l’Être suprême | La nuit du 4 août | Elle réunit à Paris des délégués de toute la France, un an après la Bastille. | e🎊
+3 | Quel quotidien français a été fondé en 1944 par Hubert Beuve-Méry ? | Le Monde | Le Figaro | Libération | La Croix | Son premier numéro est paru en décembre 1944. | e📰
+3 | Quelle agence de presse française descend de l’agence Havas, créée en 1835 ? | L’AFP | Reuters | Associated Press | Tass | L’Agence France-Presse a été fondée en 1944, à la Libération. | e🗞️
+1 | Quelle encyclopédie en ligne, gratuite, est rédigée par des bénévoles du monde entier ? | Wikipédia | Britannica | Universalis | Larousse | Elle a été lancée en 2001 par Jimmy Wales et Larry Sanger. | e📚
+1 | Quelle est la vitesse maximale autorisée sur autoroute en France par temps sec ? | 130 km/h | 110 km/h | 90 km/h | 150 km/h | Elle est abaissée à 110 km/h en cas de pluie. | e🛣️
+2 | Dans quelle ville a ouvert, en 1863, le premier métro du monde ? | Londres | Paris | New York | Berlin | Sa première ligne reliait Paddington à Farringdon ; les trains roulaient à la vapeur. | m 51.51 -0.13 GB z4
+2 | Dans lequel de ces pays roule-t-on à gauche ? | Le Japon | La Chine | La Corée du Sud | Le Brésil | Le Royaume-Uni, l’Inde et l’Australie roulent aussi à gauche. | m 36 138 JP

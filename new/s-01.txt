@@ -1,0 +1,25 @@
+# Sciences : astronomie et physique
+1 | Comment s’appelle la galaxie dans laquelle se trouve le système solaire ? | La Voie lactée | Andromède | Le Grand Nuage de Magellan | Messier 87 | Elle compte des centaines de milliards d’étoiles. | e🌌
+2 | Quelle étoile est la plus proche du Soleil ? | Proxima du Centaure | Sirius | Bételgeuse | Véga | Elle se trouve à environ 4,2 années-lumière. | e⭐
+1 | Quelle planète est célèbre pour ses anneaux brillants ? | Saturne | Jupiter | Mars | Mercure | Ses anneaux sont faits surtout de blocs de glace d’eau. | e🪐
+2 | Quelle est la planète la plus chaude du système solaire ? | Vénus | Mercure | Mars | Jupiter | Son épaisse atmosphère de dioxyde de carbone provoque un effet de serre extrême. | e☁️
+3 | Quel est le plus gros satellite naturel du système solaire ? | Ganymède | Titan | Callisto | La Lune | Cette lune de Jupiter est plus grande que la planète Mercure. | e🌑
+2 | Quel savant a observé en 1610 les quatre plus grosses lunes de Jupiter ? | Galilée | Kepler | Copernic | Tycho Brahe | Il utilisait une lunette astronomique qu’il avait perfectionnée. | e🔭
+1 | Quelle planète naine a perdu son rang de planète en 2006 ? | Pluton | Cérès | Éris | Makémaké | L’Union astronomique internationale a alors redéfini ce qu’est une planète. | e🧊
+1 | Qu’est-ce qu’une année-lumière ? | Une distance | Une durée | Une vitesse | Une masse | C’est la distance parcourue par la lumière en un an, soit environ 9 500 milliards de km. | e💡
+2 | Quel télescope spatial, lancé en 1990, porte le nom d’un astronome américain ? | Hubble | Kepler | Spitzer | Webb | Il orbite à environ 540 km d’altitude. | e📡
+2 | Comment s’appelle le robot de la NASA qui a atterri sur Mars en février 2021 ? | Perseverance | Curiosity | Opportunity | Spirit | Il cherche des traces de vie ancienne dans le cratère Jezero. | e🤖
+3 | Quel Français est le premier de son pays à avoir voyagé dans l’espace, en 1982 ? | Jean-Loup Chrétien | Patrick Baudry | Michel Tognini | Léopold Eyharts | Il a volé à bord d’un vaisseau soviétique, Soyouz T-6. | e🚀
+1 | Qui a prononcé « un petit pas pour l’homme, un bond de géant pour l’humanité » ? | Neil Armstrong | Buzz Aldrin | Youri Gagarine | John Glenn | Il a marché sur la Lune en juillet 1969, lors de la mission Apollo 11. | e🌕
+1 | Quel phénomène se produit quand la Lune passe entre la Terre et le Soleil ? | Une éclipse solaire | Une éclipse lunaire | Une marée haute | Une aurore boréale | Elle n’est totale que dans une étroite bande de la surface terrestre. | e⚫
+2 | Quelle force est la principale cause des marées océaniques ? | L’attraction de la Lune | Le vent solaire | La rotation de Mars | Le champ magnétique terrestre | Le Soleil y contribue aussi, mais moins que la Lune. | e🌊
+1 | Quelle particule de l’atome porte une charge électrique négative ? | L’électron | Le proton | Le neutron | Le photon | Les électrons se répartissent autour du noyau. | e⚡
+2 | Quelle est l’unité de force dans le Système international ? | Le newton | Le joule | Le pascal | Le watt | Un newton est la force qui communique à 1 kg une accélération de 1 m/s². | e🍎
+2 | Quelle est l’unité de puissance dans le Système international ? | Le watt | Le volt | L’ampère | Le joule | Elle porte le nom de l’ingénieur écossais James Watt. | e🔌
+3 | Quel physicien a découvert la radioactivité en 1896 ? | Henri Becquerel | Wilhelm Röntgen | Ernest Rutherford | Paul Villard | Il a partagé le prix Nobel de physique 1903 avec Pierre et Marie Curie. | e☢️
+3 | Quel physicien allemand a découvert les rayons X en 1895 ? | Wilhelm Röntgen | Max Planck | Heinrich Hertz | Hans Geiger | Il a reçu en 1901 le tout premier prix Nobel de physique. | e🩻
+3 | Quel physicien est considéré comme le père de la théorie des quanta, en 1900 ? | Max Planck | Niels Bohr | Werner Heisenberg | Erwin Schrödinger | Il a reçu le prix Nobel de physique en 1918. | e⚛️
+2 | Quel instrument du CERN, près de Genève, est le plus grand accélérateur de particules du monde ? | Le Grand collisionneur de hadrons | Le synchrotron SOLEIL | Le tokamak ITER | Le laser Mégajoule | Il est installé dans un tunnel circulaire de 27 km de circonférence. | m 46.23 6.05 CH,FR z4
+3 | Quelle particule observée au CERN en 2012 confirmait une prédiction vieille de près d’un demi-siècle ? | Le boson de Higgs | Le neutrino | Le quark top | Le graviton | Elle explique comment les autres particules acquièrent leur masse. | e🔬
+2 | Quel phénomène forme un arc-en-ciel ? | La dispersion de la lumière par les gouttes | La diffraction par les nuages | La réflexion sur l’horizon | La polarisation de l’air | La lumière blanche s’y décompose en couleurs. | e🌈
+1 | Combien de temps la Terre met-elle environ pour faire le tour du Soleil ? | Environ 365 jours | Environ 30 jours | Environ 24 heures | Environ 400 jours | Le quart de jour en plus explique les années bissextiles. | e🌍

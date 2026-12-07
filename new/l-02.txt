@@ -1,0 +1,21 @@
+# Langue : expressions, figures de style, étymologie, francophonie
+1 | Que veut dire l’expression « avoir le cafard » ? | Être triste | Avoir peur | Être en colère | Avoir faim | On dit aussi « avoir le blues » ou « broyer du noir ». | e🪳
+1 | Que signifie l’expression « être dans la lune » ? | Être distrait | Être très riche | Être en avance | Être malade | La personne semble rêver, loin de ce qui se passe autour d’elle. | e🌚
+1 | Que signifie l’expression « tomber dans les pommes » ? | S’évanouir | Se tromper | Manger beaucoup | Tomber amoureux | Elle est utilisée depuis le XIXe siècle. | e🍏
+1 | Que signifie l’expression « coûter les yeux de la tête » ? | Coûter très cher | Faire mal | Faire peur | Être gratuit | On dit aussi « coûter un bras ». | e💸
+1 | Que signifie l’expression « avoir la main verte » ? | Être doué pour le jardinage | Être malade | Être jaloux | Être chanceux | Les plantes semblent pousser toutes seules chez cette personne. | e🪴
+1 | Que dit-on d’une personne qui a « le cœur sur la main » ? | Qu’elle est généreuse | Qu’elle est amoureuse | Qu’elle a un souci de santé | Qu’elle est très honnête | Elle donne volontiers ce qu’elle a. | e🤲
+2 | Que signifie l’expression « mettre son grain de sel » ? | Donner son avis sans qu’on le demande | Ajouter du sel | Se moquer de quelqu’un | Bien cuisiner | Elle s’emploie pour qui se mêle de ce qui ne le regarde pas. | e🧂
+2 | Quelle figure de style consiste à exagérer, comme dans « je meurs de faim » ? | L’hyperbole | La métaphore | La litote | L’antithèse | Le mot vient du grec : « excès ». | e📢
+2 | Que signifie l’expression latine « carpe diem » ? | Cueille le jour | Aime ton prochain | Vis en paix | Pense, donc je suis | Elle vient d’une ode du poète latin Horace. | e🌅
+2 | Qu’est-ce qu’un pléonasme ? | Une répétition inutile | Un mot inventé | Un jeu de mots | Une exagération | Par exemple « monter en haut » ou « au jour d’aujourd’hui ». | e🔁
+3 | Quelle figure de style dit moins pour suggérer plus, comme dans « ce n’est pas mauvais » ? | La litote | L’hyperbole | La métonymie | L’ironie | Elle permet d’atténuer son propos tout en le renforçant. | e🤏
+3 | Comment appelle-t-on l’art de bien parler et de persuader ? | La rhétorique | La grammaire | La phonétique | La syntaxe | Cicéron et Aristote en ont posé les règles dans l’Antiquité. | e🎙️
+3 | Comment appelle-t-on l’étude de l’origine des mots ? | L’étymologie | La phonétique | La sémantique | La syntaxe | Le mot vient du grec « etumos », vrai. | e🔍
+3 | Quelle écriture japonaise sert surtout à noter les mots d’origine étrangère ? | Le katakana | Le hiragana | Le kanji | Le romaji | Les noms de marques étrangères y figurent souvent. | e🎌
+3 | Quelle est la langue officielle de l’Iran ? | Le persan | L’arabe | Le turc | L’ourdou | On l’appelle aussi farsi. | m 32.4 53.7 IR
+3 | Quel pays africain compte le plus grand nombre de francophones ? | La République démocratique du Congo | Le Maroc | Le Sénégal | La Côte d’Ivoire | Kinshasa est l’une des plus grandes villes francophones du monde. | m -4 22 CD
+3 | Combien de personnes parlent le français dans le monde ? | Environ 300 millions | Environ 100 millions | Environ 600 millions | Environ un milliard | Les chiffres de l’Organisation internationale de la Francophonie le placent parmi les langues les plus parlées. | e💬
+3 | De quel nom propre vient le mot « algorithme » ? | Al-Khwârizmî | Archimède | Al-Idrissi | Avicenne | Ce mathématicien perse du IXe siècle a aussi donné son nom à l’algèbre. | e🧮
+3 | Quelle langue a donné au français les mots « balcon », « opéra » et « ballon » ? | L’italien | L’espagnol | L’allemand | Le portugais | L’italien a fourni beaucoup de termes d’art, de musique et d’architecture. | e🎶
+3 | Quelle est la langue la plus parlée dans le monde, tous locuteurs confondus ? | L’anglais | Le mandarin | L’hindi | L’espagnol | Le mandarin compte plus de locuteurs natifs, mais l’anglais est plus répandu. | e🗺️

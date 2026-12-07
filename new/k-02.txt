@@ -1,0 +1,22 @@
+# Gastronomie : produits, boissons, cuisines du monde
+1 | Quel produit sucré les abeilles fabriquent-elles à partir du nectar ? | Le miel | Le sirop d’érable | La mélasse | Le caramel | Une abeille n’en produit que le douzième d’une cuillère à café au cours de sa vie. | e🍯
+1 | Quel sirop est produit à partir de la sève d’un arbre, au Québec ? | Le sirop d’érable | Le sirop d’agave | Le sirop de maïs | Le miel | Il faut environ quarante litres de sève pour obtenir un litre de sirop. | e🍁
+1 | De quel fruit sont faits les pruneaux ? | La prune | La cerise | L’abricot | Le raisin | Les pruneaux d’Agen sont une spécialité du Sud-Ouest. | e🍑
+1 | De quelle plante tire-t-on le café ? | Du caféier | Du cacaoyer | Du théier | Du palmier | Ses graines sont torréfiées avant d’être moulues. | e☕
+1 | De quelle plante tire-t-on le thé ? | Du théier | Du caféier | Du cacaoyer | Du bambou | Ses feuilles sont séchées, puis infusées. | e🍵
+1 | Quel ingrédient est à la base du pain ? | La farine | Le sucre | Le sel | Le riz | Elle est mélangée à de l’eau, du sel et de la levure ou du levain. | e🌾
+1 | Quelle céréale nourrit une grande partie de l’humanité en Asie ? | Le riz | Le blé | Le maïs | L’orge | Environ la moitié de l’humanité en consomme tous les jours. | e🍚
+1 | Quel pays est célèbre pour ses tacos et ses tortillas ? | Le Mexique | Le Pérou | L’Espagne | L’Argentine | La cuisine mexicaine est inscrite au patrimoine immatériel de l’Unesco. | e🌮
+1 | Quel plat espagnol est à base de riz, de safran et de fruits de mer ? | La paella | Le gaspacho | La tortilla | Le chorizo | Il est originaire de la région de Valence. | e🥘
+1 | Quel plat maghrébin est préparé avec de la semoule et des légumes ? | Le couscous | Le tajine | La paella | Le taboulé | Il est inscrit au patrimoine immatériel de l’Unesco depuis 2020. | e🍲
+2 | Quel pays est le premier producteur de café au monde ? | Le Brésil | La Colombie | Le Vietnam | L’Éthiopie | Il assure environ un tiers de la production mondiale. | m -14 -52 BR
+2 | Quel plat marocain porte le nom du récipient conique dans lequel on le cuit ? | Le tajine | Le couscous | La pastilla | Le méchoui | Le couvercle conique garde la vapeur et la chaleur. | e🫕
+2 | Quel dessert, une tarte aux pommes caramélisées retournée, porte le nom de deux sœurs hôtelières ? | La tarte Tatin | Le clafoutis | La charlotte | Le far breton | Elle est née à Lamotte-Beuvron, en Sologne. | m 47.6 2.02 FR z4
+2 | Quelle ville de Bourgogne est célèbre pour sa moutarde ? | Dijon | Beaune | Auxerre | Mâcon | Elle est aussi la capitale historique des ducs de Bourgogne. | m 47.32 5.04 FR z4
+3 | Quelle algue entoure les makis ? | Le nori | Le wakame | La dulse | Le kombu | Ce sont de fines feuilles d’algue séchée. | e🍙
+3 | Quel gâteau breton signifie « gâteau au beurre » dans sa langue d’origine ? | Le kouign-amann | Le far | Le gâteau basque | Le clafoutis | Il a été inventé à Douarnenez, dans le Finistère. | e🧈
+3 | Quel plat de l’Aubrac, à base de purée et de tomme fraîche, s’étire en longs rubans ? | L’aligot | La truffade | La tartiflette | Le gratin dauphinois | Il est traditionnellement servi avec de la saucisse. | e🥔
+3 | Quel fruit d’Asie du Sud-Est, surnommé « roi des fruits », est connu pour son odeur très forte ? | Le durian | Le litchi | Le ramboutan | La mangue | Son odeur le fait interdire dans certains hôtels et transports. | e👃
+3 | Quelle civilisation buvait du cacao avant l’arrivée des Européens ? | Les Aztèques et les Mayas | Les Égyptiens | Les Romains | Les Vikings | Les Aztèques utilisaient aussi les fèves comme monnaie. | e🌽
+3 | Quel spiritueux charentais est obtenu par double distillation du vin blanc ? | Le cognac | L’armagnac | Le calvados | Le rhum | Il vieillit en fûts de chêne. | m 45.7 -0.33 FR z4
+3 | Dans quelle ville tchèque a-t-on brassé en 1842 la première bière blonde à fermentation basse ? | Pilsen | Prague | Brno | Budweis | Elle a donné son nom aux bières de type pilsner. | m 49.75 13.38 CZ z4

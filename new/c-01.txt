@@ -1,0 +1,23 @@
+# Cinéma : classiques, cinéma français, récompenses
+1 | Quel acteur et réalisateur a inventé le personnage de Charlot ? | Charlie Chaplin | Buster Keaton | Harold Lloyd | Stan Laurel | Charlot est un vagabond à la canne et au chapeau melon. | e🦯
+1 | Comment appelle-t-on la récompense du cinéma américain remise sous forme de statuette dorée ? | L’Oscar | Le César | La Palme d’or | Le Lion d’or | Les premiers Oscars ont été remis en 1929. | e🏆
+1 | Dans quelle ville se déroule le festival de cinéma qui décerne la Palme d’or ? | Cannes | Deauville | Venise | Berlin | Il a lieu chaque année en mai, sur la Côte d’Azur. | m 43.55 7.01 FR z4
+1 | Quel film français de 2011 raconte l’amitié entre un homme tétraplégique et son aide à domicile ? | Intouchables | Les Choristes | Taxi | Les Visiteurs | Il est réalisé par Olivier Nakache et Éric Toledano. | e♿
+1 | Quelle comédie française de 2008, réalisée par Dany Boon, se passe dans le Nord ? | Bienvenue chez les Ch’tis | Les Bronzés | Le Dîner de cons | Taxi | Elle a dépassé les vingt millions d’entrées en France. | m 50.97 2.44 FR z4
+1 | Comment appelle-t-on un film sans paroles enregistrées ? | Un film muet | Un film noir | Un court-métrage | Un documentaire | Charlie Chaplin en a tourné de nombreux. | e🔇
+1 | Comment appelle-t-on la personne qui dirige les acteurs et la mise en scène d’un film ? | Le réalisateur | Le producteur | Le scénariste | Le monteur | On parle aussi de metteur en scène. | e🎬
+1 | Quel animal rugit dans le logo du studio Metro-Goldwyn-Mayer ? | Un lion | Un tigre | Un ours | Un aigle | Le lion ouvre les films du studio depuis les années 1920. | e🦁
+1 | Quel acteur incarne Forrest Gump dans le film de 1994 ? | Tom Hanks | Tom Cruise | Kevin Costner | Robin Williams | Le film a reçu six Oscars. | e🏃
+1 | Quel acteur incarne le pirate Jack Sparrow ? | Johnny Depp | Orlando Bloom | Brad Pitt | Geoffrey Rush | Le premier film de la série date de 2003. | e🦜
+1 | Quel personnage de dessin animé est une souris créée par Walt Disney en 1928 ? | Mickey Mouse | Donald Duck | Dingo | Pluto | Il apparaît dans le court-métrage « Steamboat Willie ». | e🐭
+2 | Quel film sud-coréen a reçu l’Oscar du meilleur film en 2020, une première pour un film non anglophone ? | Parasite | Old Boy | Burning | Mademoiselle | Il a aussi obtenu la Palme d’or à Cannes en 2019. | m 36.5 127.8 KR
+2 | Quelle récompense du cinéma français porte le nom d’un sculpteur ? | Le César | L’Oscar | La Palme d’or | Le Molière | Le trophée est une sculpture de l’artiste César. | e🥇
+2 | Quel film de 1966, avec Bourvil et Louis de Funès, met en scène trois aviateurs dans Paris occupé ? | La Grande Vadrouille | Le Corniaud | Les Tontons flingueurs | La Traversée de Paris | Il a longtemps été le plus grand succès du cinéma français. | e🪂
+2 | Quels frères ont organisé la première projection publique payante du cinématographe, en 1895 ? | Les frères Lumière | Les frères Pathé | Les frères Dardenne | Les frères Coen | Elle a eu lieu à Paris, le 28 décembre 1895, dans le salon indien du Grand Café. | m 48.871 2.332 FR z4
+2 | Quel réalisateur a tourné « Le Parrain » ? | Francis Ford Coppola | Martin Scorsese | Brian De Palma | Sidney Lumet | Le premier volet de cette saga mafieuse est sorti en 1972. | e🍊
+2 | Quel réalisateur a adapté « Le Seigneur des anneaux » au cinéma, au début des années 2000 ? | Peter Jackson | James Cameron | Ridley Scott | George Lucas | La trilogie a été tournée en Nouvelle-Zélande. | m -41 173 NZ
+3 | Quel film de 1939 suit Scarlett O’Hara pendant la guerre de Sécession ? | Autant en emporte le vent | Casablanca | Citizen Kane | Le Magicien d’Oz | Il a reçu huit Oscars, un record à l’époque. | e💃
+3 | Quel film d’Orson Welles, sorti en 1941, est souvent cité parmi les meilleurs de l’histoire ? | Citizen Kane | Casablanca | Le Troisième Homme | Sunset Boulevard | Il est célèbre pour sa construction narrative et sa profondeur de champ. | e📰
+3 | Qui a réalisé « Le Voyage dans la Lune », en 1902 ? | Georges Méliès | Louis Lumière | Charlie Chaplin | Abel Gance | Il est l’un des pionniers des effets spéciaux. | e🌛
+3 | Quel film de 1927 est considéré comme le premier long-métrage parlant ? | Le Chanteur de jazz | Metropolis | Les Temps modernes | Le Cabinet du docteur Caligari | Il est sorti aux États-Unis. | e🎷
+3 | Quel réalisateur français a tourné « Léon » en 1994 et « Le Cinquième Élément » en 1997 ? | Luc Besson | Jean-Pierre Jeunet | Claude Lelouch | Jacques Audiard | Les deux films ont été des succès internationaux. | e🪴

@@ -1,0 +1,25 @@
+# Capitales (cartes)
+1 | Quelle est la capitale de l’Espagne ? | Madrid | Barcelone | Séville | Valence | Barcelone, très touristique, n’est que la capitale de la Catalogne. | m 40.4 -3.7 ES fES
+2 | Quelle est la capitale de la Turquie ? | Ankara | Istanbul | Izmir | Bursa | Istanbul est la plus grande ville, mais Atatürk a choisi Ankara pour capitale en 1923. | m 39.9 32.9 TR fTR
+2 | Dans quelle ville siège le gouvernement fédéral suisse ? | Berne | Zurich | Genève | Bâle | Zurich est la plus grande ville, mais Berne est « ville fédérale » depuis 1848. | m 46.9 7.4 CH fCH
+2 | Quelle est la capitale de la Nouvelle-Zélande ? | Wellington | Auckland | Christchurch | Hamilton | Auckland est la plus peuplée, mais Wellington est capitale depuis 1865. | m -41.3 174.8 NZ fNZ
+2 | Quelle est la capitale du Maroc ? | Rabat | Casablanca | Marrakech | Fès | Casablanca est la métropole économique, Rabat abrite les institutions. | m 34.0 -6.8 MA fMA
+3 | Quelle ville est la capitale du Nigeria depuis 1991 ? | Abuja | Lagos | Kano | Ibadan | Ville nouvelle construite au centre du pays, elle a remplacé Lagos. | m 9.1 7.4 NG fNG
+3 | Quelle est la capitale de la Tanzanie ? | Dodoma | Dar es Salaam | Arusha | Zanzibar | Dar es Salaam, plus grande ville et centre économique, n’est pas la capitale officielle. | m -6.2 35.7 TZ fTZ
+3 | Quelle est la capitale officielle de la Côte d’Ivoire ? | Yamoussoukro | Abidjan | Bouaké | San-Pédro | Abidjan est la capitale économique ; Yamoussoukro est capitale depuis 1983. | m 6.8 -5.3 CI fCI
+3 | Quelle ville est la capitale de la Birmanie (Myanmar) depuis 2006 ? | Naypyidaw | Rangoun | Mandalay | Bago | Cette ville nouvelle, construite au centre du pays, a remplacé Rangoun. | m 19.8 96.1 MM fMM
+1 | Quelle est la capitale du Portugal ? | Lisbonne | Porto | Faro | Coimbra | Elle se situe à l’embouchure du Tage. | m 38.7 -9.1 PT fPT
+1 | Quelle est la capitale de la Grèce ? | Athènes | Thessalonique | Patras | Héraklion | La ville est habitée depuis plus de 3 000 ans. | m 38.0 23.7 GR fGR
+2 | Quelle est la capitale du Pérou ? | Lima | Cuzco | Arequipa | Trujillo | Fondée par Pizarro en 1535, elle fut la capitale de la vice-royauté du Pérou. | m -12.0 -77.0 PE fPE
+2 | Quelle est la capitale du Vietnam ? | Hanoï | Hô Chi Minh-Ville | Da Nang | Hué | Hô Chi Minh-Ville, l’ancienne Saïgon, est plus peuplée mais n’est pas la capitale. | m 21.0 105.8 VN z30 fVN
+2 | Quelle est la capitale du Pakistan ? | Islamabad | Karachi | Lahore | Peshawar | Karachi, première capitale, a cédé la place à Islamabad, bâtie dans les années 1960. | m 33.7 73.1 PK fPK
+2 | Quelle est la capitale de l’Islande ? | Reykjavik | Akureyri | Keflavik | Selfoss | C’est la capitale la plus septentrionale du monde pour un État souverain. | m 64.1 -21.9 IS fIS
+2 | Quelle est la capitale du Kenya ? | Nairobi | Mombasa | Kisumu | Nakuru | Son nom vient du maasaï et évoque « l’endroit des eaux fraîches ». | m -1.3 36.8 KE fKE
+1 | Quelle est la capitale de la Norvège ? | Oslo | Bergen | Trondheim | Stavanger | Elle s’est appelée Christiania jusqu’en 1925. | m 59.9 10.8 NO fNO
+2 | Quelle est la capitale de la Roumanie ? | Bucarest | Cluj-Napoca | Timișoara | Iași | Elle abrite le Palais du Parlement, l’un des plus vastes bâtiments administratifs du monde. | m 44.4 26.1 RO fRO
+2 | Quelle est la capitale de la Pologne ? | Varsovie | Cracovie | Gdańsk | Poznań | Cracovie l’a été jusqu’à la fin du XVIe siècle. | m 52.2 21.0 PL fPL
+2 | Quelle est la capitale de l’Éthiopie ? | Addis-Abeba | Gondar | Dire Dawa | Hawassa | Son nom signifie « nouvelle fleur » en amharique. | m 9.0 38.7 ET fET
+1 | Quelle est la capitale de l’Argentine ? | Buenos Aires | Córdoba | Rosario | Mendoza | Elle s’étend sur la rive du Río de la Plata. | m -34.6 -58.4 AR z30 fAR
+2 | Quelle est la capitale de l’Iran ? | Téhéran | Ispahan | Chiraz | Tabriz | Elle est adossée aux monts Elbourz. | m 35.7 51.4 IR fIR
+2 | Quelle est la capitale de l’Irak ? | Bagdad | Bassora | Mossoul | Erbil | Fondée en 762 par le calife al-Mansûr, elle fut la capitale des Abbassides. | m 33.3 44.4 IQ fIQ
+2 | Quelle est la capitale de la Mongolie ? | Oulan-Bator | Karakorum | Erdenet | Darkhan | Son nom signifie « héros rouge ». | m 47.9 106.9 MN fMN

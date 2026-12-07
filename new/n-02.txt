@@ -1,0 +1,25 @@
+# Nature : animaux marins, reptiles, insectes
+2 | Quel est le plus grand requin du monde ? | Le requin-baleine | Le grand requin blanc | Le requin-marteau | Le requin tigre | Malgré sa taille, il se nourrit surtout de plancton. | e🦈
+2 | Quel cétacé arctique est surnommé la licorne des mers ? | Le narval | Le béluga | Le cachalot | L’orque | Sa longue « corne » est en réalité une dent qui peut dépasser 2 m. | e🐋
+1 | Quel animal marin est un mammifère malgré son allure de poisson ? | Le dauphin | Le thon | L’espadon | La raie | Il respire de l’air par un évent et allaite ses petits. | e🐬
+2 | Quel poisson peut produire de fortes décharges électriques ? | L’anguille électrique | La carpe | Le thon | Le requin-marteau | Elle peut produire des décharges de plusieurs centaines de volts. | e🐟
+1 | Quel animal marin à pinces se déplace de côté ? | Le crabe | Le homard | La crevette | L’étoile de mer | Son squelette est externe : il mue pour grandir. | e🦀
+3 | Quel vertébré détiendrait le record de longévité, avec plusieurs siècles de vie ? | Le requin du Groenland | La tortue géante | La baleine boréale | Le saumon | Un individu étudié en 2016 était âgé d’environ 400 ans. | e🦈
+3 | Quel est le plus grand reptile du monde ? | Le crocodile marin | L’alligator du Mississippi | Le varan de Komodo | L’anaconda vert | Il peut dépasser 6 m de long et vit du nord de l’Australie à l’Inde. | e🐊
+2 | Quel est le plus grand lézard du monde ? | Le varan de Komodo | L’iguane vert | Le dragon barbu | Le gecko géant | Il peut mesurer environ 3 m. | e🐉
+1 | Comment appelle-t-on la larve du papillon ? | La chenille | Le ver blanc | L’asticot | La nymphe | Elle se transforme en chrysalide avant de devenir papillon. | e🐛
+1 | Quel insecte est capable de porter dix à cinquante fois son propre poids ? | La fourmi | La mouche | La coccinelle | La libellule | Les fourmis vivent en colonies très organisées. | e🐜
+2 | Quel insecte clignote la nuit grâce à la bioluminescence ? | La luciole | La libellule | La coccinelle | Le grillon | Cette lumière « froide » sert à attirer un partenaire. | e✨
+2 | Combien d’yeux ont la plupart des araignées ? | Huit | Six | Deux | Quatre | Certaines espèces en ont six, quatre, voire aucun. | e🕷️
+1 | Quel arachnide possède un dard venimeux au bout de la queue ? | Le scorpion | La tique | Le cloporte | Le faucheux | Il se repère la nuit grâce à sa fluorescence sous ultraviolets. | e🦂
+2 | Quel insecte transmet à l’être humain le plus de maladies mortelles ? | Le moustique | La mouche tsé-tsé | La puce | Le pou | Il transmet notamment le paludisme, la dengue et la fièvre jaune. | e🦟
+3 | Quel minuscule animal, surnommé l’ours d’eau, résiste même au vide spatial ? | Le tardigrade | Le rotifère | Le nématode | L’acarien | Il peut survivre des années sans eau en se mettant en veille. | e🐻
+3 | Quel papillon d’Amérique du Nord migre jusqu’au Mexique sur des milliers de kilomètres ? | Le monarque | Le machaon | Le paon du jour | Le vulcain | Ce sont les descendants des papillons partis qui terminent le voyage. | e🦋
+2 | Quel poisson naît en rivière, vit en mer, puis remonte son cours pour se reproduire ? | Le saumon | La truite | Le thon | La sardine | Il retrouve sa rivière d’origine grâce à son odorat. | e🐠
+3 | Quel invertébré géant des abysses a des yeux de la taille d’une assiette ? | Le calmar colossal | La pieuvre commune | La seiche | Le nautile | Il vit dans les eaux froides de l’océan Austral. | e🦑
+2 | Quel animal marin sans cerveau peut régénérer un bras perdu ? | L’étoile de mer | La méduse | L’oursin | L’huître | Certaines espèces peuvent même reconstituer un individu entier. | e🌟
+2 | Quel poisson vit en symbiose avec les anémones de mer ? | Le poisson-clown | Le poisson-lune | Le barracuda | La murène | Il est protégé des piqûres par un mucus particulier. | e🐠
+1 | Quel reptile peut se séparer de sa queue pour échapper à un prédateur ? | Le lézard | Le crocodile | La tortue | Le serpent | La queue continue de bouger un moment, ce qui détourne l’attention du prédateur. | e🦎
+1 | Quel serpent déploie un capuchon quand il se sent menacé ? | Le cobra | La vipère | Le python | L’anaconda | Son venin attaque surtout le système nerveux. | e🐍
+2 | Chez quel poisson le mâle porte les œufs et donne naissance aux petits ? | L’hippocampe | Le poisson-chat | L’espadon | Le mérou | La femelle dépose ses œufs dans la poche ventrale du mâle, qui les fait éclore. | e🌊
+2 | Quel insecte construit des termitières et vit en société, avec une reine ? | La termite | La mouche | Le scarabée | Le grillon | Certaines termitières africaines dépassent plusieurs mètres de hauteur. | e🧱

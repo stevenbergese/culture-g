@@ -1,0 +1,23 @@
+# Pays du monde
+2 | Quel est le plus petit pays d’Europe après le Vatican ? | Monaco | Saint-Marin | Le Liechtenstein | Malte | Monaco couvre environ 2 km², soit moins que Central Park, à New York. | m 43.74 7.42 FR z4 fMC
+2 | Quel pays est entièrement enclavé à l’intérieur de l’Afrique du Sud ? | Le Lesotho | L’Eswatini | Le Botswana | La Namibie | Tout son territoire se situe à plus de 1 000 m d’altitude. | m -29.6 28.2 LS z10 fLS
+2 | Quel est le pays le plus peuplé d’Afrique ? | Le Nigeria | L’Éthiopie | L’Égypte | La RD Congo | Il compte plus de 200 millions d’habitants ; Lagos en est la plus grande ville. | m 9.1 8.7 NG fNG
+1 | Quel est le plus vaste pays du monde par sa superficie ? | La Russie | Le Canada | La Chine | Les États-Unis | Il s’étend sur onze fuseaux horaires et dépasse 17 millions de km². | m 60.0 90.0 RU z120 fRU
+2 | Quel pays est le seul au monde dont le drapeau n’est pas un quadrilatère ? | Le Népal | Le Bhoutan | La Suisse | Le Sri Lanka | Il est formé de deux fanions triangulaires superposés. | f NP
+1 | Quel pays est surnommé le pays du Soleil-Levant ? | Le Japon | La Corée du Sud | La Chine | La Thaïlande | Son nom japonais, Nihon, signifie « origine du soleil ». | m 36.0 138.0 JP fJP
+1 | Quel pays a la forme d’une botte ? | L’Italie | La Grèce | L’Espagne | Le Portugal | Elle est entourée par les mers Tyrrhénienne, Ionienne et Adriatique. | m 42.5 12.5 IT fIT
+1 | Quel est le seul pays d’Amérique du Sud où l’on parle principalement portugais ? | Le Brésil | L’Argentine | Le Chili | Le Pérou | Les Portugais y ont débarqué en 1500, avec Pedro Álvares Cabral. | m -10.0 -52.0 BR fBR
+2 | Quel pays s’étire sur plus de 4 000 km, entre la cordillère des Andes et le Pacifique ? | Le Chili | L’Argentine | Le Pérou | La Colombie | Il est plus de vingt fois plus long que large. | m -33.4 -70.7 CL z60 fCL
+3 | Quel pays compte trois capitales : exécutive, législative et judiciaire ? | L’Afrique du Sud | La Bolivie | Le Sri Lanka | Les Pays-Bas | Pretoria abrite l’exécutif, Le Cap le Parlement et Bloemfontein la justice. | m -29.0 24.0 ZA fZA
+1 | Quel pays d’Amérique du Sud tire son nom de la ligne imaginaire qui le traverse ? | L’Équateur | Le Pérou | La Colombie | Le Venezuela | La ligne de l’équateur passe près de Quito, la capitale. | m -1.8 -78.2 EC fEC
+3 | Quel pays européen partage une frontière terrestre avec le Maroc, via Ceuta et Melilla ? | L’Espagne | Le Portugal | La France | L’Italie | Ces deux villes sont des enclaves espagnoles sur la côte nord de l’Afrique. | m 35.9 -5.3 ES,MA z10 fES
+2 | Quel pays scandinave n’est pas membre de l’Union européenne ? | La Norvège | La Suède | Le Danemark | La Finlande | Les Norvégiens ont refusé l’adhésion par référendum en 1972, puis en 1994. | m 61.0 9.0 NO fNO
+1 | Quel pays est célèbre pour ses tulipes et ses moulins à vent ? | Les Pays-Bas | La Belgique | Le Danemark | L’Allemagne | Les polders y ont été gagnés sur la mer grâce à des digues et à des moulins. | m 52.2 5.3 NL fNL
+2 | De quel pays Vilnius est-elle la capitale ? | La Lituanie | L’Estonie | La Lettonie | La Biélorussie | En 1990, ce pays a été la première république soviétique à proclamer son indépendance. | m 54.7 25.3 LT fLT
+1 | Dans quel pays se dressent les pyramides de Gizeh ? | L’Égypte | Le Soudan | La Libye | La Jordanie | La grande pyramide, érigée vers 2560 av. J.-C., fut longtemps la plus haute construction du monde. | m 29.98 31.13 EG z10 fEG
+2 | Quel pays d’Asie du Sud-Est n’a jamais été colonisé par une puissance européenne ? | La Thaïlande | Le Vietnam | Le Cambodge | La Birmanie | Elle s’appelait le Siam avant 1939. | m 15.0 101.0 TH fTH
+3 | Quel est le plus petit État des États-Unis par sa superficie ? | Le Rhode Island | Le Delaware | Le Connecticut | Le New Hampshire | Il couvre environ 4 000 km², dont une partie en eau. | m 41.7 -71.5 US z6
+1 | Quel est le plus grand État des États-Unis par sa superficie ? | L’Alaska | Le Texas | La Californie | Le Montana | Les États-Unis l’ont acheté à la Russie en 1867. | m 64.0 -150.0 US z40
+1 | Quelle ville américaine est surnommée la Grosse Pomme ? | New York | Chicago | Boston | Los Angeles | Ce surnom a été relancé dans les années 1970 par une campagne touristique. | m 40.7 -74.0 US z6 fUS
+2 | Quelle ville américaine, fondée par les Français en 1718, porte le nom d’un régent de France ? | La Nouvelle-Orléans | Détroit | Saint-Louis | Mobile | Elle doit son nom à Philippe d’Orléans, régent pendant la minorité de Louis XV. | m 29.95 -90.07 US z6
+3 | Quelle est la capitale de l’Alaska ? | Juneau | Anchorage | Fairbanks | Sitka | Aucune route ne la relie au reste du continent : on y accède par bateau ou par avion. | m 58.3 -134.4 US z12 fUS

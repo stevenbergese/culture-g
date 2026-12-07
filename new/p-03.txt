@@ -1,0 +1,20 @@
+# Sport : disciplines, règles, champions
+1 | Combien de joueurs compte une équipe de volley-ball sur le terrain ? | Six | Cinq | Sept | Huit | Le filet est haut de 2,43 m chez les hommes. | e🏐
+1 | Dans quel sport s’affronte-t-on sur un ring en lançant des coups de poing ? | La boxe | Le judo | Le karaté | L’escrime | Un combat professionnel compte au maximum douze reprises. | e🥊
+1 | Combien de temps dure un match de football, sans les prolongations ? | 90 minutes | 60 minutes | 80 minutes | 100 minutes | Il se joue en deux mi-temps de 45 minutes. | e⏱️
+1 | Quel sport associe natation, vélo et course à pied ? | Le triathlon | Le pentathlon | Le biathlon | Le décathlon | L’Ironman en est la version la plus longue. | e🏁
+1 | Quel sport japonais se pratique sur un tatami, en kimono et ceinture ? | Le judo | La boxe | Le tennis de table | Le sumo | Il a été fondé par Jigorō Kanō en 1882. | e🥋
+1 | Quel sport se dispute lors du Super Bowl, chaque année aux États-Unis ? | Le football américain | Le baseball | Le basket-ball | Le hockey sur glace | La finale a lieu début février. | e🏈
+1 | Dans quel sport frappe-t-on une balle avec une batte pour réaliser un « home run » ? | Le baseball | Le cricket | Le golf | Le tennis | Il est considéré comme le sport national aux États-Unis. | e⚾
+1 | Quel judoka français a remporté l’or olympique des plus de 100 kg à Paris, en 2024 ? | Teddy Riner | Cyrille Maret | Axel Clerget | Walide Khyar | Il était déjà champion olympique en 2012 et en 2016. | e🥋
+1 | Dans quelle principauté se dispute un célèbre Grand Prix de Formule 1, dans les rues de la ville ? | Monaco | Andorre | Liechtenstein | Luxembourg | Le circuit traverse Monte-Carlo, le long du port. | e🛥️
+1 | Dans quel pays a été codifié le football moderne, en 1863 ? | L’Angleterre | Le Brésil | L’Italie | L’Allemagne | Les règles ont été fixées à Londres par la Football Association. | m 51.5 -0.12 GB z6
+2 | Combien d’épreuves compte le décathlon ? | Dix | Huit | Douze | Sept | Il se déroule sur deux jours. | e🔟
+2 | Quel sport pratique l’équipe de France surnommée « les Experts » ? | Le handball | Le volley-ball | Le basket-ball | Le water-polo | Elle a remporté de nombreux titres mondiaux, européens et olympiques. | e🤾
+2 | Quelle course d’endurance se déroule chaque année en juin dans la Sarthe ? | Les 24 Heures du Mans | Le Dakar | Les 500 miles d’Indianapolis | Le Rallye Monte-Carlo | Les équipages s’y relaient pendant vingt-quatre heures. | m 47.95 0.21 FR z4
+2 | Quel nageur français a remporté quatre médailles d’or aux Jeux de Paris, en 2024 ? | Léon Marchand | Florent Manaudou | Yannick Agnel | Camille Lacourt | Ses courses ont fait vibrer la piscine de La Défense Arena. | e🏊
+2 | Quel sport combine ski de fond et tir à la carabine ? | Le biathlon | Le triathlon | Le pentathlon | Le décathlon | Chaque tir manqué est sanctionné par un tour de pénalité. | e🎿
+3 | Quel sport traditionnel japonais oppose des lutteurs sur un cercle d’argile, le dohyō ? | Le sumo | Le judo | Le kendo | Le karaté | Un combat dure souvent quelques secondes. | e🤼
+3 | Quel trophée récompense le vainqueur de la Coupe du monde de rugby ? | La coupe Webb Ellis | Le Bouclier de Brennus | La Calcutta Cup | Le Trophée Bledisloe | Elle porte le nom d’un élève qui aurait inventé le rugby en 1823. | e🏉
+3 | Combien de médailles d’or la France a-t-elle remportées aux Jeux olympiques de Paris 2024 ? | Seize | Dix | Vingt-deux | Douze | Elle a terminé cinquième du tableau des médailles. | e🥇
+3 | Quel perchiste suédois détient le record du monde, au-delà de 6,30 m ? | Armand Duplantis | Renaud Lavillenie | Sergueï Bubka | Sam Kendricks | Il a battu le record de Bubka, qui datait de vingt-six ans. | e🆙

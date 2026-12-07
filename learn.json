@@ -1,0 +1,904 @@
+{
+ "Histoire": {
+  "intro": "Les historiens découpent le passé en grandes périodes : Antiquité, Moyen Âge, Temps modernes, époque contemporaine. Ces bornes sont des conventions : en France, on place le Moyen Âge entre la chute de l’Empire romain d’Occident et la découverte de l’Amérique, quand d’autres retiennent la prise de Constantinople. Retenir quelques dates-pivots et leurs enchaînements vaut mieux qu’une longue liste : la Révolution ouvre l’époque contemporaine, les deux guerres mondiales redessinent le monde et l’effondrement de l’URSS clôt la guerre froide.",
+  "dates": [
+   [
+    "476",
+    "Le chef germanique Odoacre écarte Romulus Augustule, dernier empereur d’Occident : date conventionnelle de la fin de l’Empire romain d’Occident."
+   ],
+   [
+    "800",
+    "Charlemagne est couronné empereur à Rome par le pape Léon III, le jour de Noël."
+   ],
+   [
+    "1453",
+    "Les Ottomans de Mehmed II prennent Constantinople le 29 mai : fin de l’Empire byzantin, souvent citée comme fin du Moyen Âge."
+   ],
+   [
+    "1492",
+    "Christophe Colomb atteint les Amériques (12 octobre) : borne la plus courante en France pour la fin du Moyen Âge."
+   ],
+   [
+    "1789",
+    "Prise de la Bastille (14 juillet), puis vote de la Déclaration des droits de l’homme et du citoyen (du 20 au 26 août) : début de la Révolution française."
+   ],
+   [
+    "1914–1918",
+    "Première Guerre mondiale. L’armistice avec l’Allemagne est signé à Rethondes le 11 novembre 1918, à 5 h du matin ; les combats cessent à 11 h."
+   ],
+   [
+    "1939–1945",
+    "Seconde Guerre mondiale. La capitulation allemande met fin à la guerre en Europe le 8 mai 1945 ; le Japon capitule le 2 septembre."
+   ],
+   [
+    "1989–1991",
+    "Chute du mur de Berlin (9 novembre 1989), puis dissolution de l’URSS en décembre 1991 : fin de la guerre froide."
+   ]
+  ],
+  "terms": [
+   [
+    "Féodalité",
+    "Organisation sociale du Moyen Âge fondée sur des liens personnels : le seigneur protège son vassal et lui concède un fief ; le vassal lui doit fidélité et aide militaire."
+   ],
+   [
+    "Renaissance",
+    "Mouvement culturel né en Italie au XVe siècle, qui redécouvre l’Antiquité et place l’humain au centre. L’imprimerie, mise au point par Gutenberg vers 1450, accélère la diffusion des idées."
+   ],
+   [
+    "Lumières",
+    "Courant de pensée du XVIIIe siècle (Montesquieu, Voltaire, Rousseau, Diderot) qui défend la raison, la liberté d’expression et l’égalité devant la loi ; il nourrit la Révolution française."
+   ],
+   [
+    "Guerre froide",
+    "Rivalité entre les États-Unis et l’URSS, de 1947 environ à 1991, sans affrontement direct mais avec des crises (Berlin, Cuba en 1962) et des guerres par pays interposés (Corée, Vietnam)."
+   ]
+  ],
+  "sources": [
+   [
+    "Britannica",
+    "Romulus Augustulus (en anglais)",
+    "https://britannica.com/biography/Romulus-Augustulus"
+   ],
+   [
+    "Britannica",
+    "Charlemagne : empereur des Romains (en anglais)",
+    "https://www.britannica.com/biography/Charlemagne/Emperor-of-the-Romans"
+   ],
+   [
+    "Britannica",
+    "La chute de Constantinople, 1453 (en anglais)",
+    "https://www.britannica.com/event/Fall-of-Constantinople-1453"
+   ],
+   [
+    "Larousse",
+    "Moyen Âge",
+    "https://www.larousse.fr/encyclopedie/divers/Moyen_%C3%82ge/71867"
+   ],
+   [
+    "Élysée",
+    "La Déclaration des droits de l’homme et du citoyen",
+    "https://www.elysee.fr/la-presidence/la-declaration-des-droits-de-l-homme-et-du-citoyen"
+   ],
+   [
+    "Britannica",
+    "Première Guerre mondiale : la fin de la guerre contre l’Allemagne (en anglais)",
+    "https://www.britannica.com/event/World-War-I/The-end-of-the-German-war"
+   ],
+   [
+    "Britannica",
+    "Comment la Seconde Guerre mondiale s’est-elle terminée ? (en anglais)",
+    "https://britannica.com/question/How-did-World-War-II-end"
+   ]
+  ],
+  "checked": "décembre 2026"
+ },
+ "Géographie": {
+  "intro": "La géographie étudie comment les sociétés occupent et aménagent la Terre. Quelques ordres de grandeur : l’océan couvre plus de 70 % de la surface du globe et contient environ 97 % de son eau, ce qui fait de la Terre une planète surtout bleue. Pour lire une carte, il faut regarder l’échelle, l’orientation et la projection : aucune carte plane ne conserve à la fois les angles, les surfaces et les distances. Pour les repères humains (nombre d’États, population), retenir des chiffres datés, car ils évoluent.",
+  "dates": [
+   [
+    "1569",
+    "Mercator publie une carte du monde en projection cylindrique : une ligne droite y garde un cap constant, idéal pour naviguer, mais les surfaces gonflent vers les pôles."
+   ],
+   [
+    "1884",
+    "À Washington, 22 des 25 délégations approuvent le méridien de Greenwich comme origine des longitudes ; la France s’abstient et garde son méridien de Paris jusqu’en 1911."
+   ],
+   [
+    "2011",
+    "Le Soudan du Sud devient le 193e État membre de l’ONU (14 juillet)."
+   ],
+   [
+    "2020",
+    "Le Népal et la Chine annoncent une hauteur officielle de 8 848,86 m pour l’Everest (8 décembre)."
+   ],
+   [
+    "2022",
+    "La population mondiale atteint 8 milliards d’habitants, selon l’ONU (15 novembre)."
+   ]
+  ],
+  "terms": [
+   [
+    "Latitude et longitude",
+    "Coordonnées d’un point du globe : la latitude (0° à 90° Nord ou Sud) se mesure depuis l’équateur, la longitude (0° à 180° Est ou Ouest) depuis le méridien de Greenwich."
+   ],
+   [
+    "Projection cartographique",
+    "Procédé qui aplatit la sphère terrestre sur une carte. Aucune projection n’est parfaite : sur celle de Mercator, le Groenland paraît plus étendu que l’Amérique du Sud, alors qu’il est plus petit que la péninsule Arabique."
+   ],
+   [
+    "Bassin versant",
+    "Territoire dont toutes les eaux de ruissellement convergent vers un même cours d’eau ou une même mer. Une ligne de crête sépare deux bassins voisins."
+   ],
+   [
+    "Fuseau horaire",
+    "Zone où l’on applique la même heure légale. La Terre tourne de 15° par heure, d’où 24 fuseaux théoriques de 15° de longitude ; les fuseaux réels suivent souvent les frontières."
+   ]
+  ],
+  "sources": [
+   [
+    "NOAA, Service national de l’océan",
+    "Où se trouve l’eau de la Terre ? (en anglais)",
+    "https://oceanservice.noaa.gov/facts/oceanwater.html"
+   ],
+   [
+    "Britannica",
+    "La projection de Mercator (en anglais)",
+    "https://www.britannica.com/science/Mercator-projection"
+   ],
+   [
+    "Britannica",
+    "La conférence internationale du méridien, 1884 (en anglais)",
+    "https://www.britannica.com/print/article/245421"
+   ],
+   [
+    "ONU Info",
+    "Le Soudan du Sud accueilli comme 193e État membre (en anglais)",
+    "https://news.un.org/en/node/381552"
+   ],
+   [
+    "Al Jazeera",
+    "Everest : le Népal et la Chine annoncent une nouvelle hauteur (en anglais)",
+    "https://www.aljazeera.com/news/2020/12/8/mt-everest-nepal-china-announce-revised-height-at-8848-metres"
+   ],
+   [
+    "ONU, affaires économiques et sociales",
+    "Le jour des huit milliards, 15 novembre 2022 (en anglais)",
+    "https://www.un.org/development/desa/pd/node/4259"
+   ]
+  ],
+  "checked": "décembre 2026"
+ },
+ "Sciences": {
+  "intro": "La science avance en confrontant des hypothèses à l’observation et à l’expérience. Une théorie scientifique (évolution, relativité, tectonique des plaques) n’est pas une simple opinion : c’est un cadre explicatif cohérent, testé et confirmé par de multiples faits. Quelques grandes ruptures : la révolution copernicienne, la gravitation de Newton, la classification périodique des éléments, les relativités d’Einstein, la structure de l’ADN. Comprendre une découverte, c’est aussi savoir ce qu’elle ne dit pas et ce qui reste ouvert.",
+  "dates": [
+   [
+    "1543",
+    "Copernic publie De revolutionibus, qui place le Soleil au centre du système ; Vésale publie la même année son grand traité d’anatomie."
+   ],
+   [
+    "1687",
+    "Newton publie les Principia : lois du mouvement et loi de la gravitation universelle."
+   ],
+   [
+    "1869",
+    "Mendeleïev présente sa classification périodique des éléments, qui lui permet de prévoir des éléments encore inconnus."
+   ],
+   [
+    "1905",
+    "Einstein publie la relativité restreinte et explique l’effet photoélectrique ; la relativité générale suit en 1915."
+   ],
+   [
+    "1953",
+    "Watson et Crick proposent la structure en double hélice de l’ADN, en s’appuyant notamment sur les clichés de Rosalind Franklin ; prix Nobel 1962 pour Crick, Watson et Wilkins."
+   ],
+   [
+    "1969",
+    "Apollo 11 : alunissage le 20 juillet ; Neil Armstrong, puis Buzz Aldrin, marchent sur la Lune."
+   ],
+   [
+    "2012",
+    "Le CERN annonce, le 4 juillet, l’observation d’une particule compatible avec le boson de Higgs (expériences ATLAS et CMS)."
+   ],
+   [
+    "2016",
+    "L’UICPA (IUPAC) nomme les éléments 113, 115, 117 et 118 (nihonium, moscovium, tennessine, oganesson) : la septième ligne du tableau périodique est complète."
+   ]
+  ],
+  "terms": [
+   [
+    "Théorie scientifique",
+    "Explication d’un ensemble de phénomènes, cohérente et confirmée par de nombreuses observations. Ce n’est pas une « simple supposition » : une hypothèse est à tester, une théorie est un cadre déjà éprouvé."
+   ],
+   [
+    "Relativité",
+    "Théories d’Einstein : la restreinte (1905) relie l’espace et le temps et fait de la vitesse de la lumière une limite ; la générale (1915) décrit la gravitation comme une courbure de l’espace-temps."
+   ],
+   [
+    "ADN",
+    "Molécule en double hélice qui porte l’information génétique sous la forme d’une suite de quatre bases (A, T, C, G). Un gène en est un segment qui code, le plus souvent, une protéine."
+   ],
+   [
+    "Élément chimique",
+    "Famille d’atomes de même numéro atomique (nombre de protons). Le tableau périodique en classe 118, de l’hydrogène à l’oganesson."
+   ]
+  ],
+  "sources": [
+   [
+    "Britannica",
+    "La révolution scientifique (en anglais)",
+    "https://www.britannica.com/event/Scientific-Revolution"
+   ],
+   [
+    "Prix Nobel",
+    "Prix Nobel de physiologie ou médecine 1962 (en anglais)",
+    "https://www.nobelprize.org/prizes/medicine/1962/summary"
+   ],
+   [
+    "NASA",
+    "Apollo 11 : aperçu de la mission (en anglais)",
+    "https://www.nasa.gov/missions/apollo/apollo-11/apollo-11-mission-overview/"
+   ],
+   [
+    "CERN",
+    "Des expériences observent une particule compatible avec le boson de Higgs (en anglais)",
+    "https://home.cern/news/press-release/cern/cern-experiments-observe-particle-consistent-long-sought-higgs-boson"
+   ],
+   [
+    "UICPA (IUPAC)",
+    "Les noms des éléments 113, 115, 117 et 118 (en anglais)",
+    "https://iupac.org/iupac-announces-the-names-of-the-elements-113-115-117-and-118/"
+   ]
+  ],
+  "checked": "décembre 2026"
+ },
+ "Nature": {
+  "intro": "Le vivant se décrit à trois niveaux : les gènes, les espèces et les écosystèmes, que l’on regroupe sous le nom de biodiversité. Depuis Darwin, la sélection naturelle explique comment les espèces évoluent et s’adaptent à leur milieu. Aujourd’hui, l’enjeu est la disparition d’espèces : la Liste rouge de l’UICN recense celles qui sont menacées, et les pays réunis à la COP15 ont adopté un objectif mondial de protection des terres et des mers. Pour s’y repérer, retenir quelques notions (écosystème, photosynthèse, espèce menacée) et quelques dates-clés suffit.",
+  "dates": [
+   [
+    "1859",
+    "Darwin publie L’Origine des espèces : l’évolution s’explique, pour l’essentiel, par la sélection naturelle."
+   ],
+   [
+    "1948",
+    "Création de l’UICN (Union internationale pour la conservation de la nature) à Fontainebleau, le 5 octobre."
+   ],
+   [
+    "1964",
+    "L’UICN établit sa Liste rouge des espèces menacées, devenue une référence mondiale sur le risque d’extinction."
+   ],
+   [
+    "1992",
+    "Sommet de la Terre de Rio : la Convention sur la diversité biologique est ouverte à la signature le 5 juin ; elle entre en vigueur le 29 décembre 1993."
+   ],
+   [
+    "2022",
+    "COP15 de Montréal : le cadre mondial de Kunming-Montréal (19 décembre) vise à protéger au moins 30 % des terres et des mers d’ici 2030."
+   ],
+   [
+    "2025",
+    "Liste rouge de l’UICN, mise à jour du 9 avril : 169 420 espèces évaluées, dont 47 187 menacées d’extinction."
+   ]
+  ],
+  "terms": [
+   [
+    "Biodiversité",
+    "Variété du vivant à trois niveaux : la diversité des gènes au sein d’une espèce, celle des espèces et celle des écosystèmes. Le mot est la contraction de « diversité biologique »."
+   ],
+   [
+    "Écosystème",
+    "Ensemble formé par un milieu (sol, eau, climat) et les êtres vivants qui l’habitent, reliés par des échanges d’énergie et de matière : chaînes alimentaires, cycle de l’eau, cycle du carbone."
+   ],
+   [
+    "Photosynthèse",
+    "Les plantes, les algues et certaines bactéries captent l’énergie lumineuse pour fabriquer des sucres à partir du dioxyde de carbone et de l’eau, en libérant du dioxygène. Elle est la base de la plupart des chaînes alimentaires."
+   ],
+   [
+    "Espèce menacée",
+    "Espèce classée « vulnérable », « en danger » ou « en danger critique » dans la Liste rouge de l’UICN. Les catégories moins critiques sont « quasi menacée » et « préoccupation mineure » ; les plus graves, « éteinte à l’état sauvage » et « éteinte »."
+   ]
+  ],
+  "sources": [
+   [
+    "UICN",
+    "Mise à jour de la Liste rouge d’avril 2025 (en anglais)",
+    "https://iucn.org/news/202504/iucn-red-list-update-global-impacts-regional-statuses-and-way-forward"
+   ],
+   [
+    "UICN",
+    "Une brève histoire de l’UICN (en anglais)",
+    "https://iucn.org/about/iucn-a-brief-history"
+   ],
+   [
+    "Convention sur la diversité biologique",
+    "Historique de la Convention (en anglais)",
+    "https://www.cbd.int/convention/about/history-of-the-convention"
+   ],
+   [
+    "Convention sur la diversité biologique",
+    "COP15 : communiqué final, 19 décembre 2022 (en anglais)",
+    "https://www.cbd.int/article/cop15-cbd-press-release-final-19dec2022"
+   ],
+   [
+    "Britannica",
+    "De l’origine des espèces (en anglais)",
+    "https://britannica.com/topic/Origin-of-Species"
+   ]
+  ],
+  "checked": "décembre 2026"
+ },
+ "Arts & lettres": {
+  "intro": "Les arts et les lettres s’éclairent par leurs mouvements, qui se répondent : la Renaissance redécouvre l’Antiquité, le classicisme français du XVIIe siècle recherche l’ordre et la mesure (Molière, Racine), le romantisme valorise l’émotion et l’individu (Hugo, Delacroix), puis l’impressionnisme et les avant-gardes du XXe siècle (cubisme, surréalisme) rompent avec la représentation fidèle du réel. Pour une œuvre, retenir trois choses suffit souvent : l’auteur, l’époque, le mouvement.",
+  "dates": [
+   [
+    "≈ 36 000 ans",
+    "Grotte Chauvet (Ardèche) : peintures vieilles d’environ 36 000 ans ; la grotte est inscrite au patrimoine mondial de l’UNESCO en juin 2014."
+   ],
+   [
+    "Vers 1503",
+    "À Florence, Léonard de Vinci commence le portrait de Lisa Gherardini, dite la Joconde, aujourd’hui conservé au musée du Louvre."
+   ],
+   [
+    "1862",
+    "Victor Hugo publie Les Misérables, fresque romanesque sur la misère et la justice sociale."
+   ],
+   [
+    "1874",
+    "Première exposition impressionniste (15 avril, ancien atelier du photographe Nadar, boulevard des Capucines, à Paris) ; le nom vient d’« Impression, soleil levant », de Monet."
+   ],
+   [
+    "1913",
+    "Marcel Proust publie Du côté de chez Swann, premier volume d’À la recherche du temps perdu."
+   ],
+   [
+    "1924",
+    "André Breton publie le Manifeste du surréalisme, qui fonde le mouvement."
+   ]
+  ],
+  "terms": [
+   [
+    "Classicisme",
+    "Courant français du XVIIe siècle qui recherche l’ordre, la clarté et la mesure en s’appuyant sur les modèles antiques. Au théâtre, il impose les trois unités : temps, lieu, action."
+   ],
+   [
+    "Romantisme",
+    "Mouvement du XIXe siècle qui place au premier plan les sentiments, l’imagination et la liberté de création. Hugo en fait un étendard au théâtre avec Hernani (1830)."
+   ],
+   [
+    "Impressionnisme",
+    "Peinture qui saisit les effets changeants de la lumière par touches visibles, souvent en plein air : Monet, Renoir, Pissarro, Morisot, Sisley."
+   ],
+   [
+    "Surréalisme",
+    "Mouvement lancé par André Breton, qui explore le rêve, l’inconscient et le hasard. En peinture : Dalí, Magritte, Max Ernst."
+   ]
+  ],
+  "sources": [
+   [
+    "Ministère de la Culture",
+    "La grotte Chauvet-Pont d’Arc (en anglais)",
+    "https://archeologie.culture.gouv.fr/en/chauvet-cave"
+   ],
+   [
+    "Musée du Louvre",
+    "Portrait de Monna Lisa, dite La Joconde",
+    "https://www.louvre.fr/oeuvre-notices/portrait-de-lisa-gherardini-epouse-de-francesco-del-giocondo"
+   ],
+   [
+    "Encyclopædia Universalis",
+    "La Joconde (portrait de Mona Lisa)",
+    "https://www.universalis.fr/encyclopedie/la-joconde-portrait-de-mona-lisa/"
+   ],
+   [
+    "Ministère de la Culture",
+    "Les 150 ans de l’impressionnisme",
+    "https://www.culture.gouv.fr/actualites/Pour-ses-150-ans-l-Impressionnisme-se-partage-sur-tout-le-territoire"
+   ]
+  ],
+  "checked": "décembre 2026"
+ },
+ "Cinéma & musique": {
+  "intro": "Le cinéma naît à Paris avec les frères Lumière, devient parlant, puis se renouvelle avec la Nouvelle Vague française. Côté musique, la tradition savante occidentale se lit en grandes périodes : baroque (Bach, Vivaldi, Haendel), classique (Haydn, Mozart, Beethoven), romantique (Chopin, Schubert, Berlioz), puis le XXe siècle, où l’enregistrement, la radio, le jazz, le rock et l’électronique élargissent le paysage. Un repère utile : situer une œuvre dans son époque aide à comprendre ce qu’elle apporte de nouveau.",
+  "dates": [
+   [
+    "1824",
+    "Création à Vienne (7 mai) de la 9e symphonie de Beethoven, dont le finale met en musique l’« Ode à la joie » de Schiller."
+   ],
+   [
+    "1895",
+    "Première séance publique et payante du Cinématographe Lumière, le 28 décembre, au Salon indien du Grand Café, à Paris."
+   ],
+   [
+    "1927",
+    "Le Chanteur de jazz : premier long métrage avec dialogues synchronisés, qui ouvre l’ère du cinéma parlant."
+   ],
+   [
+    "1946",
+    "Premier Festival de Cannes, le 20 septembre ; l’édition prévue en 1939 avait été annulée par la guerre."
+   ],
+   [
+    "1955",
+    "Première Palme d’or du Festival de Cannes, attribuée à Marty ; elle remplace le Grand Prix, décerné jusque-là."
+   ]
+  ],
+  "terms": [
+   [
+    "Septième art",
+    "Surnom du cinéma, qui s’ajoute à l’architecture, la sculpture, la peinture, la musique, la danse et la poésie ; l’expression est généralement attribuée à l’Italien Ricciotto Canudo."
+   ],
+   [
+    "Nouvelle Vague",
+    "Mouvement du cinéma français de la fin des années 1950 (Truffaut, Godard, Chabrol, Rohmer, Rivette), né autour des Cahiers du cinéma : tournages en décors réels, petits budgets, grande liberté de ton."
+   ],
+   [
+    "Baroque, classique, romantique",
+    "Les trois grandes périodes de la musique savante avant le XXe siècle : le baroque (de Monteverdi à Bach et Haendel), le classique (Haydn, Mozart, Beethoven), puis le romantique (XIXe siècle)."
+   ]
+  ],
+  "sources": [
+   [
+    "Cinémathèque française",
+    "Le Cinématographe Lumière (Google Arts & Culture)",
+    "https://artsandculture.google.com/story/zgWBKU2_7WzRLA"
+   ],
+   [
+    "Britannica",
+    "Le Chanteur de jazz, 1927 (en anglais)",
+    "https://www.britannica.com/topic/The-Jazz-Singer-film-1927"
+   ],
+   [
+    "Festival de Cannes",
+    "L’histoire du Festival (en anglais)",
+    "https://www.festival-cannes.com/en/the-history-of-the-festival/"
+   ],
+   [
+    "Britannica",
+    "Neuvième symphonie de Beethoven (en anglais)",
+    "https://www.britannica.com/print/article/578114"
+   ]
+  ],
+  "checked": "décembre 2026"
+ },
+ "Sport": {
+  "intro": "Les grandes compétitions suivent des cycles réguliers : Jeux olympiques et Coupe du monde de football reviennent à intervalles fixes, le Tour de France chaque été. L’histoire du sport moderne se résume en quelques dates : le rétablissement des Jeux par Pierre de Coubertin, la création des grandes courses et des premières coupes du monde. Pour chaque sport, retenir l’épreuve phare, son rythme et quelques noms emblématiques suffit pour s’y repérer.",
+  "dates": [
+   [
+    "776 av. J.-C.",
+    "Premiers Jeux olympiques antiques attestés, à Olympie ; ils prennent fin en 393 apr. J.-C., interdits par l’empereur Théodose Ier."
+   ],
+   [
+    "1894",
+    "Fondation du Comité international olympique (CIO) le 23 juin, à la Sorbonne, à l’initiative de Pierre de Coubertin."
+   ],
+   [
+    "1896",
+    "Premiers Jeux olympiques modernes à Athènes, à partir du 6 avril : 241 athlètes, tous des hommes, de 14 nations."
+   ],
+   [
+    "1903",
+    "Premier Tour de France, lancé par Henri Desgrange, directeur du journal L’Auto : départ le 1er juillet, victoire de Maurice Garin."
+   ],
+   [
+    "1908–1921",
+    "Le marathon des Jeux de Londres (1908) fixe la distance à 42,195 km ; elle est adoptée pour tous les marathons olympiques en 1921."
+   ],
+   [
+    "1930",
+    "Première Coupe du monde de football, en Uruguay (13-30 juillet) : 13 équipes, finale remportée par l’Uruguay contre l’Argentine (4-2)."
+   ]
+  ],
+  "terms": [
+   [
+    "Olympiade",
+    "Période de quatre ans entre deux éditions des Jeux d’été, et non les Jeux eux-mêmes : Paris 2024 était les Jeux de la XXXIIIe Olympiade."
+   ],
+   [
+    "Grand Chelem",
+    "Au tennis, victoire dans les quatre tournois majeurs (Open d’Australie, Roland-Garros, Wimbledon, US Open), traditionnellement la même année civile."
+   ],
+   [
+    "Maillot jaune",
+    "Tunique du leader du classement général du Tour de France, créée en 1919 ; sa couleur rappelle celle du journal L’Auto, organisateur de la course."
+   ]
+  ],
+  "sources": [
+   [
+    "Olympics.com",
+    "L’histoire des Jeux olympiques (en anglais)",
+    "https://olympics.com/en/news/the-history-of-the-olympic-games"
+   ],
+   [
+    "Olympics.com",
+    "Le congrès olympique de Paris, 1894",
+    "https://www.olympics.com/cio/congres-olympique-paris-1894"
+   ],
+   [
+    "Olympics.com",
+    "Athènes 1896 : la renaissance des Jeux (en anglais)",
+    "https://olympics.com/ioc/news/athens-1896-the-revival-of-the-olympic-games"
+   ],
+   [
+    "Larousse",
+    "Tour de France",
+    "https://www.larousse.fr/encyclopedie/divers/Tour_de_France/147181"
+   ],
+   [
+    "Britannica",
+    "Pourquoi un marathon fait 42,195 km (en anglais)",
+    "https://britannica.com/sports/Why-Is-a-Marathon-26-2-Miles"
+   ],
+   [
+    "Olympics.com",
+    "La première Coupe du monde de la FIFA, 1930 (en anglais)",
+    "https://olympics.com/en/news/first-fifa-world-cup-football-1930-uruguay-champion-records"
+   ]
+  ],
+  "checked": "décembre 2026"
+ },
+ "Langue": {
+  "intro": "Le français descend du latin parlé, comme l’italien, l’espagnol, le portugais ou le roumain : ce sont des langues romanes. Il s’est imposé comme langue écrite et administrative au fil de textes et de décisions politiques, puis a été codifié par l’Académie française. Aujourd’hui, il est parlé sur tous les continents. Pour progresser, trois réflexes suffisent : chercher l’étymologie d’un mot, repérer son registre (soutenu, courant, familier) et connaître quelques repères historiques.",
+  "dates": [
+   [
+    "842",
+    "Serments de Strasbourg (14 février), prêtés par Louis le Germanique et Charles le Chauve : parmi les plus anciens textes conservés en langue romane, ancêtres du français."
+   ],
+   [
+    "1539",
+    "Ordonnance de Villers-Cotterêts (août), signée par François Ier : le français remplace le latin dans les actes de justice et les actes notariés."
+   ],
+   [
+    "1634–1635",
+    "Richelieu fonde l’Académie française : première séance le 13 mars 1634, lettres patentes du roi le 25 janvier 1635 ; son Dictionnaire paraît en 1694."
+   ],
+   [
+    "1992",
+    "L’article 2 de la Constitution précise : « La langue de la République est le français » (loi constitutionnelle du 25 juin 1992)."
+   ],
+   [
+    "1994",
+    "Loi Toubon (4 août) : principal texte qui encadre l’usage du français en France."
+   ],
+   [
+    "2025",
+    "Selon le rapport 2026 de l’OIF, environ 396 millions de francophones, dont près de 65 % en Afrique ; le français y est classé 4e langue la plus parlée."
+   ]
+  ],
+  "terms": [
+   [
+    "Langues romanes",
+    "Langues issues du latin parlé : français, italien, espagnol, portugais, roumain, catalan, occitan… Elles se différencient peu à peu après la chute de l’Empire romain d’Occident."
+   ],
+   [
+    "Étymologie",
+    "Origine d’un mot et évolution de sa forme et de son sens. Exemple : « école » vient du latin schola, lui-même emprunté au grec skholê, qui signifiait d’abord « loisir »."
+   ],
+   [
+    "Registres de langue",
+    "Niveaux d’expression selon la situation : soutenu, courant, familier. Un même sens se dit autrement : « automobile », « voiture », « bagnole »."
+   ],
+   [
+    "Francophonie",
+    "Ensemble des personnes qui parlent français ; avec une majuscule, l’espace institutionnel autour de l’Organisation internationale de la Francophonie (OIF), qui rassemble des États et gouvernements."
+   ]
+  ],
+  "sources": [
+   [
+    "Encyclopædia Universalis",
+    "Serments de Strasbourg",
+    "https://www.universalis.fr/encyclopedie/serments-de-strasbourg/"
+   ],
+   [
+    "Encyclopædia Universalis",
+    "Ordonnance de Villers-Cotterêts (1539)",
+    "https://www.universalis.fr/encyclopedie/ordonnance-de-villers-cotterets/"
+   ],
+   [
+    "Larousse",
+    "Académie française",
+    "https://www.larousse.fr/encyclopedie/divers/Acad%C3%A9mie_fran%C3%A7aise/103888"
+   ],
+   [
+    "Ministère de la Culture",
+    "Ressources juridiques : langue française et langues de France",
+    "https://www.culture.gouv.fr/fr/Thematiques/Langue-francaise-et-langues-de-France/Ressources/Ressources-juridiques"
+   ],
+   [
+    "OIF",
+    "La langue française dans le monde 2026 : synthèse",
+    "https://www.francophonie.org/sites/default/files/2026-04/Synthese_rapport_Langue_francaise_dans_le_monde_2026.pdf"
+   ]
+  ],
+  "checked": "décembre 2026"
+ },
+ "Mythologie & religions": {
+  "intro": "Mythes et religions structurent les cultures : récits d’origine, rites, valeurs, calendriers. La mythologie gréco-romaine, très présente dans l’art et la langue (« volcan », « mercredi », « narcissique »), s’organise autour d’un panthéon de dieux qui se ressemblent d’une langue à l’autre. À l’échelle du monde, les grandes religions rassemblent la majorité des habitants, et une part importante ne se rattache à aucune. En France, le cadre est la laïcité : l’État est neutre et garantit la liberté de conscience.",
+  "dates": [
+   [
+    "622",
+    "Hégire : le prophète Muhammad (Mahomet) quitte La Mecque pour Médine, début de l’ère musulmane ; son calendrier est instauré par le calife Omar Ier en 639."
+   ],
+   [
+    "1517",
+    "Martin Luther affiche, selon la tradition, ses quatre-vingt-quinze thèses à Wittenberg (31 octobre) : début de la Réforme, d’où naît le protestantisme."
+   ],
+   [
+    "1801",
+    "Concordat entre Bonaparte et le pape Pie VII : il organise pendant plus d’un siècle les relations entre l’État français et les cultes reconnus."
+   ],
+   [
+    "1905",
+    "Loi de séparation des Églises et de l’État (9 décembre) : « La République assure la liberté de conscience » et « ne reconnaît, ne salarie ni ne subventionne aucun culte »."
+   ],
+   [
+    "2020",
+    "Selon le Pew Research Center : 28,8 % de chrétiens, 25,6 % de musulmans, 24,2 % de personnes sans appartenance religieuse, 14,9 % d’hindous et 4,1 % de bouddhistes."
+   ]
+  ],
+  "terms": [
+   [
+    "Mythe",
+    "Récit traditionnel qui met en scène des dieux ou des héros pour dire l’origine du monde, d’un peuple ou d’un usage. Ce n’est pas un synonyme de « mensonge » : c’est un récit fondateur."
+   ],
+   [
+    "Polythéisme et monothéisme",
+    "Le polythéisme admet plusieurs dieux (Grèce et Rome antiques, par exemple) ; le monothéisme n’en reconnaît qu’un seul (judaïsme, christianisme, islam)."
+   ],
+   [
+    "Panthéon gréco-romain",
+    "Les douze dieux de l’Olympe varient selon les sources : Zeus (Jupiter), Héra (Junon), Poséidon (Neptune), Athéna (Minerve), Arès (Mars), Aphrodite (Vénus), Hermès (Mercure)…"
+   ],
+   [
+    "Laïcité",
+    "Principe français de séparation de l’État et des religions : neutralité de l’État, liberté de conscience et libre exercice des cultes dans les limites de l’ordre public."
+   ]
+  ],
+  "sources": [
+   [
+    "Pew Research Center",
+    "L’évolution du paysage religieux mondial, 2010-2020 (en anglais)",
+    "https://www.pewresearch.org/religion/2025/06/09/how-the-global-religious-landscape-changed-from-2010-to-2020/"
+   ],
+   [
+    "Britannica",
+    "Les douze grands dieux et déesses grecs (en anglais)",
+    "https://www.britannica.com/list/12-greek-gods-and-goddesses"
+   ],
+   [
+    "Britannica",
+    "L’Hégire (en anglais)",
+    "https://www.britannica.com/event/Hijrah-Islam"
+   ],
+   [
+    "Britannica",
+    "La Réforme (en anglais)",
+    "https://www.britannica.com/event/Reformation"
+   ],
+   [
+    "Larousse",
+    "Loi de séparation des Églises et de l’État",
+    "https://www.larousse.fr/encyclopedie/divers/loi_de_s%C3%A9paration_des_%C3%89glises_et_de_l%C3%89tat/143934"
+   ]
+  ],
+  "checked": "décembre 2026"
+ },
+ "Gastronomie": {
+  "intro": "La gastronomie française est un art de la table autant qu’une cuisine : produits de terroir, savoir-faire, rituels du repas partagé. Son histoire se lit à travers trois repères : la cuisine professionnelle modernisée par Auguste Escoffier, les guides et classements comme le Michelin, et la protection des produits par les appellations d’origine. Pour s’y repérer, retenir les cinq saveurs (sucré, salé, acide, amer, umami), la logique des labels (AOC, AOP, IGP) et quelques noms de référence suffit.",
+  "dates": [
+   [
+    "1900",
+    "Premier Guide Michelin, livret publicitaire gratuit de 400 pages édité par le fabricant de pneus."
+   ],
+   [
+    "1903",
+    "Auguste Escoffier publie Le Guide culinaire, avec Philéas Gilbert et Émile Fetu ; il simplifie l’organisation des cuisines professionnelles."
+   ],
+   [
+    "1907",
+    "Le chimiste japonais Kikunae Ikeda isole le glutamate du kombu et nomme « umami » la saveur correspondante, désormais reconnue comme cinquième saveur de base."
+   ],
+   [
+    "1919",
+    "Loi du 6 mai sur la protection des appellations d’origine, première étape vers les AOC."
+   ],
+   [
+    "1926",
+    "Le Guide Michelin attribue sa première étoile ; les deuxième et troisième étoiles apparaissent en 1931."
+   ],
+   [
+    "1935",
+    "Un décret-loi crée les appellations d’origine contrôlées (AOC) et l’institut chargé de les gérer, ancêtre de l’INAO."
+   ],
+   [
+    "2010",
+    "Le « repas gastronomique des Français » est inscrit sur la liste représentative du patrimoine culturel immatériel de l’humanité de l’UNESCO."
+   ]
+  ],
+  "terms": [
+   [
+    "AOC et AOP",
+    "L’appellation d’origine contrôlée (AOC) est le label français, l’appellation d’origine protégée (AOP) son équivalent européen : un produit lié à un terroir et à un savoir-faire reconnus."
+   ],
+   [
+    "Terroir",
+    "Territoire dont le sol, le climat et les savoir-faire donnent leurs caractères propres à un produit (un vin, un fromage). Il est au cœur des appellations d’origine."
+   ],
+   [
+    "Umami",
+    "Saveur de base qui s’ajoute au sucré, au salé, à l’acide et à l’amer ; elle est associée au glutamate, présent dans la sauce soja, le parmesan, la tomate mûre ou l’algue kombu."
+   ],
+   [
+    "Mise en place",
+    "En cuisine, préparation de tous les ingrédients et ustensiles avant le début du service, pour travailler vite et sans erreur."
+   ]
+  ],
+  "sources": [
+   [
+    "UNESCO",
+    "Le repas gastronomique des Français (en anglais)",
+    "https://ich.unesco.org/en/rl/gastronomic-meal-of-the-french-00437"
+   ],
+   [
+    "Guide Michelin",
+    "Le Guide MICHELIN, une longue histoire",
+    "https://guide.michelin.com/fr/fr/article/features/le-guide-michelin-une-longue-histoire"
+   ],
+   [
+    "INAO",
+    "1905-1935 : les débuts des appellations d’origine (en anglais)",
+    "https://www.inao.gouv.fr/en/history-1905-1935"
+   ],
+   [
+    "INAO",
+    "Dates clés de l’INAO (en anglais)",
+    "https://www.inao.gouv.fr/en/history-inao-key-dates"
+   ],
+   [
+    "Britannica",
+    "Auguste Escoffier (en anglais)",
+    "https://www.britannica.com/print/article/192394"
+   ],
+   [
+    "Science History Institute",
+    "La science de la satisfaction : l’umami (en anglais)",
+    "https://www.sciencehistory.org/stories/magazine/the-science-of-satisfaction/"
+   ]
+  ],
+  "checked": "décembre 2026"
+ },
+ "Technologie": {
+  "intro": "Les technologies numériques reposent sur quelques inventions-clés : le transistor, qui permet de fabriquer des processeurs, les réseaux, qui relient les machines, puis le Web, qui a rendu Internet accessible à tous. Il ne faut pas confondre Internet (le réseau mondial d’ordinateurs) et le Web (un service qui y circule : pages, liens, navigateurs). L’intelligence artificielle, née comme champ de recherche au milieu du XXe siècle, a pris une place nouvelle avec les assistants conversationnels grand public.",
+  "dates": [
+   [
+    "1947",
+    "Aux laboratoires Bell, John Bardeen et Walter Brattain réalisent le premier transistor, en décembre ; l’invention est annoncée publiquement en juin 1948."
+   ],
+   [
+    "1956",
+    "Atelier d’été de Dartmouth, organisé par John McCarthy : l’expression « intelligence artificielle » y est lancée et le domaine naît."
+   ],
+   [
+    "1969",
+    "Premier message envoyé sur ARPANET, le 29 octobre, de l’UCLA vers le Stanford Research Institute : « lo », avant que le système ne plante."
+   ],
+   [
+    "1989–1991",
+    "Au CERN, Tim Berners-Lee propose le World Wide Web en mars 1989 ; premier serveur et premier navigateur fin 1990 ; annonce publique en août 1991."
+   ],
+   [
+    "1993",
+    "Le 30 avril, le CERN met le code source du Web à la disposition de tous, sans redevance."
+   ],
+   [
+    "2022",
+    "Le 30 novembre, OpenAI lance ChatGPT, assistant conversationnel qui lance la vague de l’IA générative grand public."
+   ]
+  ],
+  "terms": [
+   [
+    "Internet et Web",
+    "Internet est le réseau mondial qui relie des ordinateurs ; le Web est l’un de ses services (pages liées par des hyperliens, consultées avec un navigateur). La messagerie et le streaming sont d’autres usages d’Internet."
+   ],
+   [
+    "Algorithme",
+    "Suite finie d’instructions précises qui permet de résoudre un problème ou d’effectuer une tâche. Le mot vient du nom du savant al-Khwârizmî, au IXe siècle."
+   ],
+   [
+    "Intelligence artificielle",
+    "Ensemble de techniques qui font réaliser à une machine des tâches associées à l’intelligence humaine. L’apprentissage automatique, où le système apprend à partir d’exemples plutôt que de règles écrites à la main, en est aujourd’hui la branche dominante."
+   ],
+   [
+    "Semi-conducteur",
+    "Matériau (comme le silicium) dont la conduction électrique peut être contrôlée. Les transistors qui en sont faits commutent ou amplifient un signal ; un processeur actuel en contient des milliards."
+   ]
+  ],
+  "sources": [
+   [
+    "CERN",
+    "Une brève histoire du Web (en anglais)",
+    "https://home.cern/science/computing/the-birth-of-the-web/short-history-web/"
+   ],
+   [
+    "Computer History Museum",
+    "1947 : l’invention du transistor à pointes (en anglais)",
+    "https://www.computerhistory.org/siliconengine/invention-of-the-point-contact-transistor/"
+   ],
+   [
+    "ICANN",
+    "Le premier message sur ARPANET (en anglais)",
+    "https://www.icann.org/news/blog/the-first-message-transmission"
+   ],
+   [
+    "Dartmouth",
+    "L’intelligence artificielle est née à Dartmouth (en anglais)",
+    "https://home.dartmouth.edu/about/artificial-intelligence-ai-coined-dartmouth"
+   ],
+   [
+    "TechCrunch",
+    "ChatGPT, lancé il y a trois ans (en anglais)",
+    "https://techcrunch.com/2025/11/30/chatgpt-launched-three-years-ago-today"
+   ]
+  ],
+  "checked": "décembre 2026"
+ },
+ "Société": {
+  "intro": "Comprendre la société, c’est connaître ses règles, ses institutions et leurs conquêtes progressives. En France, le socle est la Constitution de la Ve République, qui se réfère à la Déclaration des droits de l’homme et du citoyen. Les droits se sont élargis par étapes : suffrage, droits sociaux, droits des personnes. À l’échelle mondiale, la Déclaration universelle des droits de l’homme sert de référence commune.",
+  "dates": [
+   [
+    "1848",
+    "Instauration du suffrage universel en France, mais réservé aux hommes ; les femmes en sont exclues."
+   ],
+   [
+    "1944",
+    "Ordonnance du 21 avril : les femmes sont électrices et éligibles dans les mêmes conditions que les hommes. Elles votent pour la première fois aux municipales d’avril-mai 1945."
+   ],
+   [
+    "1945",
+    "Les ordonnances des 4 et 19 octobre créent la Sécurité sociale, fondée sur la solidarité : chacun cotise selon ses moyens et reçoit selon ses besoins."
+   ],
+   [
+    "1948",
+    "L’Assemblée générale de l’ONU adopte à Paris, le 10 décembre, la Déclaration universelle des droits de l’homme (aucune voix contre, huit abstentions)."
+   ],
+   [
+    "1981",
+    "Loi du 9 octobre abolissant la peine de mort en France, portée par le garde des Sceaux Robert Badinter ; adoptée à l’Assemblée par 363 voix contre 117."
+   ]
+  ],
+  "terms": [
+   [
+    "Séparation des pouvoirs",
+    "Principe selon lequel les pouvoirs législatif (faire la loi), exécutif (l’appliquer) et judiciaire (juger) sont confiés à des organes distincts pour éviter les abus. Montesquieu le théorise dans De l’esprit des lois (1748)."
+   ],
+   [
+    "Suffrage universel",
+    "Droit de vote reconnu à tous les citoyens adultes, sans condition de fortune, de sexe ou d’instruction. Il est direct quand les électeurs choisissent eux-mêmes leurs élus (présidentielle), indirect quand ils élisent des grands électeurs (sénatoriales)."
+   ],
+   [
+    "État de droit",
+    "Régime où l’État lui-même est soumis au droit : les lois sont publiques, s’appliquent à tous, et un juge indépendant peut en sanctionner la violation."
+   ]
+  ],
+  "sources": [
+   [
+    "Vie-publique.fr",
+    "Les grandes étapes de la conquête du droit de vote des femmes",
+    "https://www.vie-publique.fr/fiches/23925-grandes-etapes-de-la-conquete-du-droit-de-vote-des-femmes"
+   ],
+   [
+    "Ministère des Solidarités",
+    "La Sécurité sociale célèbre ses 80 ans",
+    "https://solidarites.gouv.fr/pilier-de-la-solidarite-nationale-la-securite-sociale-celebre-ses-80-ans"
+   ],
+   [
+    "ONU",
+    "Histoire de la Déclaration universelle des droits de l’homme (en anglais)",
+    "https://www.un.org/en/about-us/udhr/history-of-the-declaration"
+   ],
+   [
+    "Vie-publique.fr",
+    "L’abolition de la peine de mort : loi du 9 octobre 1981",
+    "https://www.vie-publique.fr/parole-dexpert/38543-labolition-de-la-peine-de-mort-loi-du-9-octobre-1981"
+   ]
+  ],
+  "checked": "décembre 2026"
+ }
+}

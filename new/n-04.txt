@@ -1,0 +1,26 @@
+# Nature : plantes, écologie, climat
+1 | Quel arbre produit des glands ? | Le chêne | Le hêtre | Le marronnier | Le noisetier | Ces fruits nourrissent sangliers, geais et écureuils. | e🌳
+1 | Quel pigment donne leur couleur verte aux feuilles ? | La chlorophylle | La mélanine | L’hémoglobine | Le carotène | Elle capte la lumière du soleil pour réaliser la photosynthèse. | e🍃
+1 | De quelle plante tire-t-on le chocolat ? | Du cacaoyer | Du caféier | Du théier | Du palmier | Ses graines, les fèves de cacao, sont fermentées, séchées puis torréfiées. | e🍫
+1 | Comment appelle-t-on un animal qui ne mange que des végétaux ? | Un herbivore | Un carnivore | Un omnivore | Un insectivore | Le mot vient du latin herba, l’herbe, et vorare, dévorer. | e🥬
+1 | Quelle partie de la plante absorbe l’eau et les sels minéraux du sol ? | Les racines | Les feuilles | Les fleurs | La tige | Elles ancrent aussi la plante dans le sol. | e🥕
+1 | Quel arbre fournit les olives ? | L’olivier | Le figuier | Le palmier | Le citronnier | C’est l’un des symboles de la Méditerranée. | e🫒
+1 | Quel animal de montagne siffle pour alerter les siens et hiberne plusieurs mois ? | La marmotte | Le loup | Le chamois | Le renard | Elle vit notamment dans les Alpes et les Pyrénées. | e🏔️
+1 | Quel animal est devenu le symbole de la fonte de la banquise ? | L’ours polaire | Le phoque | Le renard arctique | Le morse | Il chasse les phoques depuis la glace, qui lui sert de plateforme. | e❄️
+2 | Pourquoi les feuilles de nombreux arbres jaunissent-elles en automne ? | La chlorophylle disparaît | Elles manquent d’eau | Elles meurent de froid | Elles brûlent au soleil | Les pigments jaunes et orangés, déjà présents, deviennent alors visibles. | e🍁
+2 | Quel arbre en fleurs est le symbole du printemps au Japon ? | Le cerisier | Le prunier | Le pommier | L’érable | La tradition du hanami consiste à pique-niquer sous les arbres en fleurs. | e🌸
+2 | Quel fruit porte ses graines à l’extérieur ? | La fraise | La framboise | La mûre | La cerise | Les petits grains visibles sont en réalité des fruits secs, les akènes. | e🍓
+2 | Quel arbre fournit le liège ? | Le chêne-liège | Le hêtre | Le pin parasol | L’eucalyptus | Son écorce est prélevée environ tous les neuf ans, sans abattre l’arbre. | e🍾
+2 | Quelle plante carnivore se referme sur les insectes comme une mâchoire ? | La dionée attrape-mouche | Le nénuphar | Le houx | Le lierre | Elle se referme quand on touche deux fois de suite ses poils sensibles. | e🪤
+2 | Quel accord international, adopté en 2015, vise à limiter le réchauffement climatique ? | L’accord de Paris | Le protocole de Kyoto | Le traité de Rome | La charte de Copenhague | Il vise à contenir la hausse des températures nettement sous 2 °C. | e🥵
+2 | Comment appelle-t-on la grande forêt de conifères qui borde le nord de l’Eurasie ? | La taïga | La toundra | La savane | La steppe | C’est le plus vaste biome forestier de la planète. | m 62 100 RU z100
+2 | Quel récif, au large de l’Australie, est la plus grande structure vivante du monde ? | La Grande Barrière de corail | Le récif de Belize | Le récif de la mer Rouge | Le récif de Ningaloo | Il s’étend sur plus de 2 000 km le long du Queensland. | m -17 148 AU z40
+2 | Quel gaz à effet de serre est notamment produit par l’élevage de ruminants et les rizières ? | Le méthane | L’azote | L’oxygène | L’argon | Sur vingt ans, son pouvoir réchauffant dépasse 80 fois celui du CO₂, à masse égale. | e🐄
+2 | Quel arbre africain, surnommé « arbre à l’envers », stocke de l’eau dans son tronc massif ? | Le baobab | Le palmier | L’acacia | Le teck | Ses branches nues rappellent des racines. | e🪵
+3 | De quelle orchidée tire-t-on une épice, la plus chère après le safran ? | La vanille | La cardamome | Le poivre | La cannelle | Elle est surtout cultivée à Madagascar. | e🌼
+3 | Quel arbre figure sur le drapeau du Liban ? | Le cèdre | Le cyprès | L’olivier | Le palmier | La Bible le cite souvent, notamment pour la construction du temple de Salomon. | f LB
+3 | Quel arbre californien détient le record de hauteur, à plus de 110 m ? | Le séquoia | Le baobab | Le chêne | Le cèdre | Le séquoia côtier Hyperion mesure environ 116 m. | e🌲
+3 | Quel pin américain compte les plus vieux arbres du monde, âgés de près de 5 000 ans ? | Le pin bristlecone | Le pin parasol | Le pin sylvestre | Le pin maritime | Il pousse en altitude, dans des conditions très rudes. | e⏳
+3 | Quel traité de 1987 a permis de réduire les gaz qui détruisent la couche d’ozone ? | Le protocole de Montréal | Le protocole de Kyoto | L’accord de Paris | La convention de Ramsar | Il est souvent cité comme l’un des accords environnementaux les plus efficaces. | e🧴
+3 | Quel arbre tropical porte le plus gros fruit comestible, jusqu’à 40 kg ? | Le jacquier | Le manguier | Le papayer | Le bananier | Ses fruits poussent directement sur le tronc et les grosses branches. | e🌴
+3 | Quelle part des terres émergées les forêts couvrent-elles environ dans le monde ? | Environ 31 % | Environ 10 % | Environ 50 % | Environ 70 % | Cela représente un peu plus de quatre milliards d’hectares. | e🌍

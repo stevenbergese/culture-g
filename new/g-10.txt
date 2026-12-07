@@ -1,0 +1,3 @@
+# Géographie : villes, fleuves et archipels
+3 | Quelle capitale africaine est bâtie au confluent du Nil Blanc et du Nil Bleu ? | Khartoum | Le Caire | Addis-Abeba | Kampala | À partir de cette ville, le fleuve porte simplement le nom de Nil. | m 15.59 32.53 SD z10 fSD
+1 | Quel archipel espagnol de la Méditerranée comprend Majorque, Minorque, Ibiza et Formentera ? | Les Baléares | Les Canaries | Les Cyclades | Les Açores | Majorque en est la plus vaste île, et Palma en est la capitale. | m 39.60 2.90 ES z10 fES

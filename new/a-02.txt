@@ -1,0 +1,25 @@
+# Arts & lettres : littérature étrangère et philosophie
+1 | Qui a créé le détective Sherlock Holmes ? | Arthur Conan Doyle | Agatha Christie | Edgar Allan Poe | Raymond Chandler | Le héros habite au 221B Baker Street, à Londres. | e🔎
+1 | Qui a écrit la série « Harry Potter » ? | J. K. Rowling | Roald Dahl | J. R. R. Tolkien | C. S. Lewis | Le premier tome est paru en 1997. | e🪄
+1 | Qui a écrit « Alice au pays des merveilles » ? | Lewis Carroll | J. M. Barrie | Charles Dickens | Oscar Wilde | De son vrai nom Charles Dodgson, il était aussi mathématicien. | e🫖
+1 | Comment s’appelle la petite fée qui accompagne Peter Pan ? | Clochette | Cendrillon | Aurore | Ariel | Elle apparaît dans l’œuvre de J. M. Barrie, publiée au début du XXe siècle. | e🧚
+1 | Quel écrivain danois a écrit « La Petite Sirène » ? | Hans Christian Andersen | Charles Perrault | Les frères Grimm | Astrid Lindgren | Il est aussi l’auteur de « La Reine des neiges » et du « Vilain Petit Canard ». | e🧜
+1 | Quel héros de Cervantès prend des moulins à vent pour des géants ? | Don Quichotte | Sancho Panza | Cyrano | Don Juan | Son fidèle écuyer s’appelle Sancho Panza. | e🐎
+1 | Qui a écrit « Charlie et la Chocolaterie » ? | Roald Dahl | J. K. Rowling | Lewis Carroll | Enid Blyton | Il est aussi l’auteur de « Matilda » et des « Deux Gredins ». | e🍫
+2 | Quelle romancière britannique a créé Hercule Poirot et Miss Marple ? | Agatha Christie | Jane Austen | Virginia Woolf | Emily Brontë | Elle est l’une des romancières les plus vendues de l’histoire. | e🕵️
+2 | Qui a écrit « Le Seigneur des anneaux » ? | J. R. R. Tolkien | C. S. Lewis | George R. R. Martin | Terry Pratchett | L’œuvre a paru en trois volumes en 1954 et 1955. | e💍
+2 | Quel écrivain russe a écrit « Guerre et Paix » ? | Léon Tolstoï | Fiodor Dostoïevski | Anton Tchekhov | Nicolas Gogol | Le roman évoque l’invasion de la Russie par Napoléon en 1812. | e🪆
+2 | Qui a écrit « Le Vieil Homme et la Mer » ? | Ernest Hemingway | John Steinbeck | Jack London | Mark Twain | Il a reçu le prix Nobel de littérature en 1954. | e🎣
+2 | Quel auteur américain a écrit « Moby Dick » ? | Herman Melville | Jack London | Mark Twain | Edgar Allan Poe | Le capitaine Achab poursuit la baleine blanche pour se venger. | e🪝
+2 | Quel écrivain a écrit « La Métamorphose », où un homme se réveille transformé en insecte ? | Franz Kafka | Stefan Zweig | Thomas Mann | Hermann Hesse | Le héros, Gregor Samsa, est un voyageur de commerce. | e🪲
+2 | Quel romancier britannique est l’auteur d’« Oliver Twist » ? | Charles Dickens | Thomas Hardy | Oscar Wilde | Rudyard Kipling | Il y dénonce la misère des enfants pauvres de l’Angleterre victorienne. | e🥣
+2 | Quelle romancière britannique a imaginé le monstre de Frankenstein ? | Mary Shelley | Jane Austen | Emily Brontë | Agatha Christie | L’idée lui est venue pendant l’été 1816, près du lac Léman. | e⚡
+2 | Quel philosophe grec a été condamné à boire la ciguë ? | Socrate | Platon | Aristote | Diogène | Il a été condamné à mort à Athènes en 399 av. J.-C. | e🌿
+3 | Quel écrivain russe a publié « Crime et Châtiment » ? | Fiodor Dostoïevski | Léon Tolstoï | Ivan Tourgueniev | Alexandre Pouchkine | Le héros, Raskolnikov, est un étudiant pauvre qui commet un meurtre. | e🪓
+3 | Quel romancier américain a écrit « Les Raisins de la colère » ? | John Steinbeck | Ernest Hemingway | William Faulkner | F. Scott Fitzgerald | Ce roman de 1939 évoque la misère des fermiers pendant la Grande Dépression. | e🍇
+3 | Quel poète italien a écrit « La Divine Comédie » ? | Dante Alighieri | Pétrarque | Boccace | Virgile | Il y décrit un voyage à travers l’Enfer, le Purgatoire et le Paradis. | e🔥
+3 | Quel écrivain allemand est l’auteur de « Faust » ? | Goethe | Schiller | Thomas Mann | Hermann Hesse | Le héros conclut un pacte avec le diable, Méphistophélès. | e😈
+3 | Quel écrivain argentin a imaginé, dans une nouvelle, une bibliothèque infinie ? | Jorge Luis Borges | Julio Cortázar | Pablo Neruda | Mario Vargas Llosa | Il est aussi l’auteur de « Fictions » et de « L’Aleph ». | m -34.6 -58.4 AR
+3 | Quel poète chilien a reçu le prix Nobel de littérature en 1971 ? | Pablo Neruda | Octavio Paz | Jorge Luis Borges | Gabriela Mistral | Il est l’auteur des « Vingt poèmes d’amour et une chanson désespérée ». | m -33.45 -70.67 CL
+3 | Quel philosophe allemand a écrit « Ainsi parlait Zarathoustra » ? | Friedrich Nietzsche | Emmanuel Kant | Karl Marx | Arthur Schopenhauer | Il est aussi connu pour la formule « Dieu est mort ». | e🌄
+3 | Quel philosophe allemand a écrit la « Critique de la raison pure » ? | Emmanuel Kant | Hegel | Nietzsche | Schopenhauer | Publiée en 1781, elle a bouleversé la philosophie moderne. | e🧩

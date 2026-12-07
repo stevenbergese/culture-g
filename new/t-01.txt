@@ -1,0 +1,21 @@
+# Technologie : informatique, internet, jeux vidéo
+1 | Quel réseau mondial relie des milliards d’appareils et héberge le web ? | Internet | Le Bluetooth | La 4G | Le Wi-Fi | Il descend d’Arpanet, un réseau américain né en 1969. | e🌐
+1 | Quelle entreprise a lancé l’iPhone ? | Apple | Samsung | Nokia | Microsoft | Steve Jobs l’a présenté en janvier 2007. | e📱
+1 | Quel est le moteur de recherche le plus utilisé au monde ? | Google | Bing | Yahoo | Qwant | Il a été fondé en 1998 par Larry Page et Sergey Brin. | e🔎
+1 | Comment appelle-t-on le « cerveau » d’un ordinateur ? | Le processeur | Le disque dur | L’écran | La souris | Il exécute les instructions des programmes. | e🖥️
+1 | Quel système d’exploitation est développé par Microsoft ? | Windows | macOS | Linux | Android | La première version est sortie en 1985. | e🪟
+1 | Quel jeu vidéo met en scène un plombier moustachu en salopette rouge ? | Super Mario | Sonic | Zelda | Pac-Man | Il a été créé par Shigeru Miyamoto, chez Nintendo. | e🍄
+1 | Quel jeu vidéo de construction en blocs est devenu très populaire chez les enfants ? | Minecraft | Fortnite | FIFA | Tetris | Microsoft l’a racheté en 2014. | e⛏️
+1 | Quel personnage jaune avale des points dans un labyrinthe ? | Pac-Man | Sonic | Kirby | Mario | Le jeu est sorti en 1980. | e🟡
+1 | Quel robot conversationnel d’OpenAI a été lancé en novembre 2022 ? | ChatGPT | Siri | Alexa | Cortana | Il a dépassé cent millions d’utilisateurs en deux mois. | e💬
+1 | Quel réseau social a été lancé en 2004 par Mark Zuckerberg ? | Facebook | MySpace | Twitter | Snapchat | Il était d’abord réservé aux étudiants de Harvard. | e👍
+1 | Quelle application de vidéos courtes appartient à la société chinoise ByteDance ? | TikTok | Snapchat | Vine | Instagram | Elle compte plus d’un milliard d’utilisateurs dans le monde. | e🎵
+2 | Quel système d’exploitation équipe la majorité des smartphones dans le monde ? | Android | iOS | Windows Phone | Symbian | Il est développé par Google. | e🤖
+2 | Que signifie le sigle « USB » ? | Universal Serial Bus | Unified System Board | Ultra Speed Bluetooth | United Storage Base | Il désigne un standard de connexion entre appareils. | e🔌
+2 | Quelle console portable de Nintendo est sortie en 1989 ? | La Game Boy | La Switch | La DS | La PSP | Elle a popularisé Tetris dans le monde entier. | e🎮
+2 | Combien de bits comporte un octet ? | Huit | Quatre | Seize | Dix | Un bit ne peut valoir que 0 ou 1. | e💾
+3 | Quelle machine mise au point à la fin de 1945 est considérée comme le premier ordinateur électronique universel ? | L’ENIAC | L’IBM PC | Le Macintosh | Le Colossus | Il occupait une salle entière et pesait près de trente tonnes. | e🏢
+3 | Quel langage de programmation anime la plupart des pages web interactives ? | JavaScript | Python | C | Java | Il a été créé en dix jours, en 1995. | e🕸️
+3 | Quel chercheur a inventé le World Wide Web au CERN, en 1989 ? | Tim Berners-Lee | Vint Cerf | Bill Gates | Steve Jobs | Il voulait faciliter le partage de documents entre chercheurs. | e🔗
+3 | Quel mathématicien britannique a contribué à déchiffrer Enigma et proposé un test d’intelligence artificielle ? | Alan Turing | Charles Babbage | John von Neumann | Claude Shannon | Ce test date de 1950. | e🕵️
+3 | Quelle machine imaginée par Charles Babbage est l’ancêtre de l’ordinateur ? | La machine analytique | La Pascaline | Le métier Jacquard | L’ENIAC | Ada Lovelace a écrit un programme pour elle. | e⚙️

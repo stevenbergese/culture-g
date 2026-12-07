@@ -1,0 +1,20 @@
+# Sport : football
+1 | Combien de joueurs compte une équipe de football sur le terrain, gardien compris ? | Onze | Dix | Douze | Neuf | Les matchs durent 90 minutes, sans compter les prolongations. | e⚽
+1 | Quel pays a remporté le plus de Coupes du monde masculines, avec cinq titres ? | Le Brésil | L’Allemagne | L’Italie | L’Argentine | Il a été sacré en 1958, 1962, 1970, 1994 et 2002. | e🪘
+1 | Quel pays a organisé la Coupe du monde de football en 1998 ? | La France | L’Italie | L’Allemagne | Les États-Unis | Les Bleus l’ont remportée en battant le Brésil 3-0 en finale. | m 48.92 2.36 FR z4
+1 | Quel joueur français a marqué deux buts de la tête en finale de la Coupe du monde 1998 ? | Zinédine Zidane | Thierry Henry | Didier Deschamps | Emmanuel Petit | Il a reçu le Ballon d’or la même année. | e🥇
+1 | Quel joueur détient le record de huit Ballons d’or ? | Lionel Messi | Cristiano Ronaldo | Michel Platini | Johan Cruyff | Il a remporté la Coupe du monde 2022 avec l’Argentine. | e🐐
+1 | De quelle couleur est le carton qui exclut un joueur ? | Rouge | Jaune | Bleu | Noir | Deux cartons jaunes équivalent à un carton rouge. | e🟥
+1 | Quel joueur brésilien est surnommé « le Roi du football » ? | Pelé | Ronaldo | Neymar | Garrincha | Il a gagné trois Coupes du monde, en 1958, 1962 et 1970. | e🦶
+1 | Quel pays a remporté la Coupe du monde 2026, en battant l’Argentine en finale ? | L’Espagne | La France | L’Angleterre | Le Brésil | C’est son deuxième titre, après 2010, acquis après prolongation. | m 40.4 -3.7 ES
+1 | Quels pays ont organisé ensemble la Coupe du monde 2026 ? | Les États-Unis, le Canada et le Mexique | Le Brésil, l’Argentine et le Chili | La Chine, le Japon et la Corée du Sud | L’Espagne, le Portugal et le Maroc | C’est la première édition jouée avec 48 équipes. | m 38 -100 US,CA,MX z120
+1 | Quel club parisien a remporté sa première Ligue des champions en 2025 ? | Le Paris Saint-Germain | Le Paris FC | Le Red Star | Le Racing Club de France | Il a battu l’Inter Milan 5-0 en finale, à Munich. | e🏆
+2 | Quel joueur français est devenu le meilleur buteur de l’histoire de la Coupe du monde en 2026 ? | Kylian Mbappé | Just Fontaine | Thierry Henry | Antoine Griezmann | Il compte 22 buts en phase finale, dont 10 inscrits en 2026. | e🥅
+2 | Quel joueur argentin a marqué la « main de Dieu » lors de la Coupe du monde 1986 ? | Diego Maradona | Lionel Messi | Gabriel Batistuta | Mario Kempes | Il a mené l’Argentine au titre mondial cette année-là. | e✋
+2 | Quel pays a organisé la Coupe du monde de football 2022 ? | Le Qatar | Les Émirats arabes unis | L’Arabie saoudite | Le Koweït | C’était la première Coupe du monde organisée dans un pays arabe. | m 25.3 51.2 QA
+2 | Quel club français a gagné la Ligue des champions pour la première fois, en 1993 ? | L’Olympique de Marseille | Le Paris Saint-Germain | L’AS Monaco | L’Olympique lyonnais | Il a battu l’AC Milan 1-0 en finale, à Munich. | e⚓
+2 | Quel club anglais joue à Old Trafford ? | Manchester United | Liverpool | Arsenal | Chelsea | Le stade est surnommé « le Théâtre des rêves ». | m 53.46 -2.29 GB z4
+3 | Quel gardien de but a remporté le Ballon d’or en 1963 ? | Lev Yachine | Gianluigi Buffon | Oliver Kahn | Iker Casillas | Il est surnommé « l’Araignée noire ». | e🕷️
+3 | Quel attaquant allemand détenait, avec 16 buts, le record de buts en Coupe du monde avant 2026 ? | Miroslav Klose | Gerd Müller | Rudi Völler | Karl-Heinz Rummenigge | Il a marqué ses 16 buts entre 2002 et 2014. | e🥨
+3 | Quel Français détient le record de buts sur une seule Coupe du monde, avec treize en 1958 ? | Just Fontaine | Michel Platini | Thierry Henry | Zinédine Zidane | Ce record n’a jamais été battu. | e👟
+3 | Dans quelle ville suisse se trouve le siège de la FIFA ? | Zurich | Genève | Berne | Lausanne | Elle y est installée depuis 1932. | m 47.38 8.54 CH z4
