@@ -18,6 +18,10 @@ La progression est gardée sur l’appareil. L’écran « Hors ligne et sauvega
 - `sw.js` : service worker (cache hors ligne et mises à jour)
 - `manifest.json` et `icon-*.png` : informations d’installation
 
+## Fabrication
+
+Le code source (questions, gabarit de l’application, scripts de fabrication et tests) est sur la branche `sources`.
+
 ## Crédits
 
 Illustrations : Twemoji (CC BY 4.0) · drapeaux : flag-icons (MIT) · cartes : Natural Earth · police : Instrument Sans (SIL Open Font License 1.1).
