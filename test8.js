@@ -273,7 +273,7 @@ const fakeClip = (mode) => `
     await page.waitForFunction(() => window.__clip !== null, null, { timeout: 5000 });
     codeA = await page.evaluate(() => window.__clip);
     check(/^CG1:[A-Za-z0-9_-]+$/.test(codeA) && codeA.length < JSON.stringify(j).length, 'code : « CG1: » compressé, plus court que le fichier (' + codeA.length + ' contre ' + JSON.stringify(j).length + ' caractères)');
-    check((await T(page, '#sv-m1')).startsWith('Code copié.') && !(await vis(page, '#sv-out')), 'code : « Code copié » sans afficher le champ de secours');
+    check((await T(page, '#sv-m1')) === 'Code copié (' + Math.max(1, Math.round(codeA.length / 1000)) + ' Ko). Colle-le dans l’autre version, dans « Restaurer ou fusionner ».' && !(await vis(page, '#sv-out')), 'code : « Code copié » avec la taille, sans afficher le champ de secours (hors artefact) : « ' + (await T(page, '#sv-m1')) + ' »');
     done(A); await A.ctx.close();
   }
   {   // B (fichier hors ligne, autre appareil) : fusion par fichier
@@ -335,13 +335,13 @@ const fakeClip = (mode) => `
     await page.click('#sv-open'); await page.clock.runFor(100);
     const base = await LS(page);
     const tryCode = async (txt) => { await page.fill('#sv-code', txt); await page.click('#sv-import'); await page.waitForFunction(() => !document.getElementById('sv-m2').hidden, null, { timeout: 5000 }); const t = await T(page, '#sv-m2'), bad = await page.$eval('#sv-m2', (e) => e.classList.contains('t-bad')); return { t, bad }; };
-    let r = await tryCode('bonjour'); check(r.t === 'Ce texte n’est pas une sauvegarde de Culture G.' && r.bad, 'texte quelconque : « ' + r.t + ' »');
+    let r = await tryCode('bonjour'); check(r.t === 'Ce texte n’est pas une sauvegarde de Culture G (il commence par « bonjour »). Un code valide commence par « CG1: ».' && r.bad, 'texte quelconque : « ' + r.t + ' »');
     r = await tryCode('CG1:AAAA'); check(r.t.startsWith('Ce code n’est pas valide.') && r.bad, 'code invalide : « ' + r.t + ' »');
-    r = await tryCode(codeA.slice(0, Math.floor(codeA.length / 2))); check(r.t.startsWith('Ce code n’est pas valide.') && r.bad, 'code tronqué : « ' + r.t + ' »');
+    r = await tryCode(codeA.slice(0, Math.floor(codeA.length / 2))); check(r.t.startsWith('Ce code n’est pas valide.') && r.t.endsWith('Code reçu : ' + Math.max(1, Math.round(Math.floor(codeA.length / 2) / 1000)) + ' Ko.') && r.bad, 'code tronqué : taille reçue indiquée : « ' + r.t + ' »');
     r = await tryCode('CG1:' + '!!!'); check(r.t.startsWith('Ce texte n’est pas') || r.t.startsWith('Ce code n’est pas valide'), 'code avec caractères interdits : « ' + r.t + ' »');
     r = await tryCode('{"app":"autre-appli","data":{"seen":{}}}'); check(r.t === 'Ce fichier n’est pas une sauvegarde de Culture G.' && r.bad, 'sauvegarde d’une autre appli : « ' + r.t + ' »');
     r = await tryCode('{"app":"culture-g","format":1,"data":{"seen":[]}}'); check(r.t === 'Cette sauvegarde est incomplète ou illisible.' && r.bad, 'questions vues au mauvais format : « ' + r.t + ' »');
-    r = await tryCode('[1,2,3]'); check(r.t === 'Ce texte n’est pas une sauvegarde de Culture G.', 'tableau JSON : « ' + r.t + ' »');
+    r = await tryCode('[1,2,3]'); check(r.t === 'Ce texte n’est pas une sauvegarde de Culture G (il commence par « [1,2,3] »). Un code valide commence par « CG1: ».', 'tableau JSON : « ' + r.t + ' »');
     r = await tryCode('{"seen":{"zz":[1,0,5]}}'); check(r.t.startsWith('Fusion terminée : +1 question vue') && !r.bad, 'simple document de progression (sans en-tête) : accepté : « ' + r.t + ' »');
     check(sameState(Object.assign({}, base, { seen: Object.assign({ zz: [1, 0, 5] }, base.seen) }), await LS(page)) || (await LS(page)).seen.zz, 'entrées invalides : seul le document valide a été fusionné');
     // fichier non JSON, vide et énorme
@@ -358,6 +358,40 @@ const fakeClip = (mode) => `
     check(st2.seen.abc12 && !st2.seen['bad key!'] && !Object.prototype.hasOwnProperty.call(st2.seen, '__proto__') && !st2.seen.constructor_ && Object.keys(st2.fav).every((k) => k !== 'toString' && k !== '__proto__'), 'identifiants piégés : seuls les identifiants plausibles passent (« ' + r.t + ' »)');
     check(await page.evaluate(() => ({}).polluted === undefined && ({}).constructor === Object), 'identifiants piégés : aucun prototype pollué');
     check(st2.sessions.some((s) => s.i === 'x') && st2.days['2026-12-04'] === 3 && !Object.prototype.hasOwnProperty.call(st2.days, '__proto__'), 'identifiants piégés : séries et jours valides conservés');
+    done(B); await B.ctx.close();
+  }
+  {   // Collage : le champ dit tout de suite ce qui est arrivé (et un mauvais collage n'est plus une énigme)
+    const B = await mk({ offlineFile: true, init: initDoc(seedB) });
+    const { page } = B;
+    await page.click('#sv-open'); await page.clock.runFor(100);
+    const hint = async () => ({ t: await T(page, '#sv-m2'), hidden: await page.$eval('#sv-m2', (e) => e.hidden), bad: await page.$eval('#sv-m2', (e) => e.classList.contains('t-bad')) });
+    const KO = (n) => Math.max(1, Math.round(n / 1000)) + ' Ko';
+    const tone = (sel, tok) => page.evaluate(([s, k]) => { const m = document.querySelector(s), t = document.createElement('i'); t.style.color = 'var(--' + k + ')'; document.body.appendChild(t); const ok = getComputedStyle(m).color === getComputedStyle(t).color; t.remove(); return ok; }, [sel, tok]);
+    const addr = 'https://stevenbergese.github.io/culture-g/';
+    await page.fill('#sv-code', addr);
+    let h = await hint();
+    check(!h.hidden && h.bad && h.t === 'Ce texte ne ressemble pas à un code : il commence par « https://stevenbergese.gi… ». Un code commence par « CG1: ».', 'collage d’une adresse : « ' + h.t + ' »');
+    check(!(await page.$eval('#sv-import', (b) => b.disabled)), 'collage d’une adresse : le bouton reste utilisable');
+    await page.click('#sv-import'); await page.waitForFunction(() => !document.getElementById('sv-m2').hidden, null, { timeout: 5000 });
+    h = await hint();
+    check(h.bad && h.t === 'Ce texte n’est pas une sauvegarde de Culture G (il commence par « https://stevenbergese.gi… »). Un code valide commence par « CG1: ».', 'import d’une adresse : « ' + h.t + ' »');
+    check(await tone('#sv-m2', 'bad'), 'message d’erreur : affiché en rouge');
+    await page.fill('#sv-code', codeA);
+    h = await hint();
+    check(!h.hidden && !h.bad && h.t === 'Code reconnu (' + KO(codeA.length) + '). Touche « Importer le code ».', 'collage d’un code : « ' + h.t + ' »');
+    await page.fill('#sv-code', '\u200e' + codeA.replace(/(.{80})/g, '$1\n') + '\u200b\u2060\ufeff');
+    h = await hint();
+    check(h.t.startsWith('Code reconnu (') && !h.bad, 'code coupé en lignes, entouré de marques invisibles : reconnu : « ' + h.t + ' »');
+    await page.click('#sv-import'); await page.waitForFunction(() => !document.getElementById('sv-m2').hidden, null, { timeout: 5000 }); await page.clock.runFor(50);
+    h = await hint();
+    check(/^Fusion terminée : \+/.test(h.t) && !h.bad, 'code avec marques invisibles : importé : « ' + h.t + ' »');
+    check(await tone('#sv-m2', 'good'), 'message de réussite : affiché en vert');
+    check(sameState(afterB, await LS(page)), 'code avec marques invisibles : même résultat que le fichier');
+    await page.fill('#sv-code', '{"seen":{}}');
+    h = await hint();
+    check(h.t === 'Sauvegarde reconnue (1 Ko). Touche « Importer le code ».' && !h.bad, 'collage d’une sauvegarde en clair : « ' + h.t + ' »');
+    await page.fill('#sv-code', '');
+    check((await hint()).hidden && (await page.$eval('#sv-import', (b) => b.disabled)), 'champ vidé : le message disparaît, le bouton se grise');
     done(B); await B.ctx.close();
   }
   {   // Navigateur sans compression : code non compressé, et message clair pour un code compressé
@@ -421,6 +455,12 @@ const fakeClip = (mode) => `
     check((await T(page, '#sv-m1')) === 'L’enregistrement d’un fichier n’est pas disponible ici : copie plutôt le code.' && (await page.$eval('#sv-m1', (e) => e.classList.contains('t-bad'))), 'downloads indisponible : « ' + (await T(page, '#sv-m1')) + ' »');
     await page.click('#sv-copy'); await page.waitForFunction(() => window.__clip !== null, null, { timeout: 5000 });
     check(/^CG1:/.test(await page.evaluate(() => window.__clip)), 'downloads indisponible : « Copier le code » fonctionne quand même');
+    {
+      const clip = await page.evaluate(() => window.__clip), shown = await page.inputValue('#sv-out');
+      check((await T(page, '#sv-m1')) === 'Code copié (' + Math.max(1, Math.round(clip.length / 1000)) + ' Ko). Colle-le dans l’autre version, dans « Restaurer ou fusionner ». Si le collage ne donne rien, copie-le à la main depuis la zone ci-dessous.', 'artefact : message de copie avec repli à la main : « ' + (await T(page, '#sv-m1')) + ' »');
+      check((await vis(page, '#sv-out')) && shown === clip && (await page.evaluate(() => { const o = document.getElementById('sv-out'); return o.selectionStart === 0 && o.selectionEnd === o.value.length; })), 'artefact : le code copié est aussi montré, sélectionné, pour une copie à la main');
+      check(await overflow(page), 'artefact : aucun débordement après la copie');
+    }
     // 4d. télécharger la version hors ligne
     await page.evaluate(() => { window.__dl = 'ok'; });
     await page.click('#sv-get'); await page.waitForFunction(() => window.__saves.length === 2, null, { timeout: 5000 });

@@ -191,7 +191,7 @@ const IPAD_DESKTOP = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKi
     check(m2 === 'Mise à jour prête : relance l’application.', 'v2 : la mise à jour devient prête : « ' + m2 + ' »');
     check((await T(page, '#sv-upd')) === 'Relancer pour mettre à jour', 'écran : le bouton devient « Relancer pour mettre à jour »');
     await page.click('#back'); await wait(200);
-    check(await vis(page, '#note') && (await T(page, '#note-t')) === 'Mise à jour prête : de nouvelles questions t’attendent.' && (await T(page, '#note-b')) === 'Relancer', 'accueil : bandeau « Mise à jour prête » + bouton « Relancer »');
+    check(await vis(page, '#note') && (await T(page, '#note-t')) === 'Une mise à jour est prête.' && (await T(page, '#note-b')) === 'Relancer', 'accueil : bandeau « Mise à jour prête » + bouton « Relancer »');
     check((await T(page, '#total')) === pts, 'la progression n’a pas bougé pendant la mise à jour (' + pts + ')');
     await page.screenshot({ path: path.join(shots, 'maj-bandeau-390.png') });
     const nb = await page.$eval('#note-b', (b) => { const r = b.getBoundingClientRect(); return [r.width, r.height]; });
@@ -205,8 +205,8 @@ const IPAD_DESKTOP = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKi
     // v3 : détectée toute seule au lancement
     st.root = dir3;
     await page.reload();
-    const n3 = await waitText(page, '#note-t', /Mise à jour prête/, 15000);
-    check(/Mise à jour prête/.test(n3) && (await vis(page, '#note')), 'v3 publiée, simple rechargement : le bandeau apparaît tout seul : « ' + n3 + ' »');
+    const n3 = await waitText(page, '#note-t', /Une mise à jour est prête/, 15000);
+    check(/Une mise à jour est prête/.test(n3) && (await vis(page, '#note')), 'v3 publiée, simple rechargement : le bandeau apparaît tout seul : « ' + n3 + ' »');
     await A.ctx.setOffline(true);
     await Promise.all([page.waitForEvent('load'), page.click('#note-b')]); await wait(500);
     check((await page.title()) === 'Culture G 3' && (await T(page, '#total')) === pts, 'v3 appliquée, puis ouverte sans réseau : titre « ' + (await page.title()) + ' », points ' + (await T(page, '#total')));
@@ -288,7 +288,7 @@ const IPAD_DESKTOP = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKi
     await page.evaluate(() => { window.__clip = null; Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (t) => { window.__clip = t; } } }); });
     await wait(400);
     await page.click('#sv-copy'); await wait(300);
-    check(/^CG[01]:/.test(await page.evaluate(() => window.__clip)) && (await T(page, '#sv-m1')).startsWith('Code copié.'), 'copier le code : fonctionne (presse-papiers) : « ' + (await T(page, '#sv-m1')) + ' »');
+    check(/^CG[01]:/.test(await page.evaluate(() => window.__clip)) && /^Code copié \(\d+ Ko\)\. Colle-le dans l’autre version/.test(await T(page, '#sv-m1')) && !(await vis(page, '#sv-out')), 'copier le code : fonctionne (presse-papiers), sans champ de secours : « ' + (await T(page, '#sv-m1')) + ' »');
     done(A); await A.ctx.close();
   }
 

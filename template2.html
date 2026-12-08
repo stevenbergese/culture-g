@@ -337,6 +337,9 @@
   #svv .btn:disabled { opacity: 0.45; cursor: default; }
   a.btn { display: flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; }
   .msg { margin: 10px 0 0; color: var(--ink-2); font-size: 0.875rem; line-height: 1.45; text-wrap: pretty; }
+  .msg.t-good { color: var(--good); }
+  .msg.t-warn { color: var(--warn); }
+  .msg.t-bad { color: var(--bad); }
   .warnbox { margin: 16px 0 0; padding: 12px 14px; color: var(--warn); background: var(--warn-bg); border-radius: 12px; font-size: 0.875rem; font-weight: 500; line-height: 1.45; }
   .fld.area { min-height: 92px; resize: vertical; font: 400 0.8125rem/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
   /* Application installée : bandeau (aide à l'installation sur iPhone, mise à jour prête) */
@@ -481,7 +484,7 @@
     <h2 class="sec">Restaurer ou fusionner</h2>
     <button class="btn ghost" id="sv-pick" type="button" style="margin-top:0">Choisir un fichier</button>
     <input type="file" id="sv-file" accept=".json,.txt,application/json,text/plain" hidden>
-    <textarea class="fld area" id="sv-code" rows="3" placeholder="Ou colle ici un code de sauvegarde" aria-label="Code de sauvegarde à importer" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+    <textarea class="fld area" id="sv-code" rows="3" placeholder="Ou colle ici un code (il commence par CG1:)" aria-label="Code de sauvegarde à importer" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
     <button class="btn ghost" id="sv-import" type="button" disabled>Importer le code</button>
     <p class="msg" id="sv-m2" role="status" hidden></p>
     <p class="muted">La fusion garde le meilleur des deux côtés&nbsp;: rien n’est écrasé, tu peux importer plusieurs fois sans risque.</p>
@@ -932,7 +935,22 @@
      Le fichier hors ligne (OFFLINE) n'a pas de base en ligne : c'est ce passage par fichier ou par code qui relie les deux versions. */
   var FORMAT = 'culture-g', sv = { code: null, rev: 0 }, dlp = null;
   function exportText() { return JSON.stringify({ app: FORMAT, format: 1, exported: new Date().toISOString(), source: PWA ? 'application' : OFFLINE ? 'hors-ligne' : 'en-ligne', build: BUILD, data: doc() }); }
-  function bad(kind) { var e = new Error(kind); e.kind = kind; return e; }
+  function bad(kind, info) { var e = new Error(kind); e.kind = kind; e.info = info; return e; }
+  var INVIS = /[\u200b-\u200f\u202a-\u202e\u2060\ufeff]/g;   // marques invisibles qu'un collage ou une messagerie peut ajouter
+  function clean(t) { return String(t || '').replace(INVIS, '').trim(); }
+  function headOf(t) {   // le début de ce qui a été collé : la personne voit ce qui est vraiment arrivé
+    var s = String(t || '').replace(/\s+/g, ' ').replace(/[\u0000-\u001f\u007f-\u009f\ufffd]/g, '').trim();
+    return s.length > 24 ? s.slice(0, 24) + '…' : s;
+  }
+  function sizeKo(n) { return Math.max(1, Math.round(n / 1000)) + '\u00a0Ko'; }
+  function peek(text) {   // ce que contient le champ de code, sans le décoder
+    var t = clean(text), c;
+    if (!t) return null;
+    c = t.replace(/\s+/g, '');
+    if (/^CG[01]:/.test(c)) return { kind: 'code', size: c.length };
+    if (t.charAt(0) === '{') return { kind: 'json', size: t.length };
+    return { kind: 'other', size: t.length, head: headOf(t) };
+  }
   function b64(bytes) {
     var s = '', i;
     for (i = 0; i < bytes.length; i += 8192) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
@@ -959,11 +977,11 @@
     return gz(bytes, true).then(function (z) { return 'CG1:' + b64(z); }, function () { return 'CG0:' + b64(bytes); });
   }
   function decodeCode(code) {
-    var m = /^CG([01]):([A-Za-z0-9_-]+)$/.exec(code.replace(/\s+/g, '')), bytes;
-    if (!m) return Promise.reject(bad('code'));
-    try { bytes = unb64(m[2]); } catch (e) { return Promise.reject(bad('code')); }
+    var c = code.replace(/\s+/g, ''), m = /^CG([01]):([A-Za-z0-9_-]+)$/.exec(c), bytes;
+    if (!m) return Promise.reject(bad('code', c.length));
+    try { bytes = unb64(m[2]); } catch (e) { return Promise.reject(bad('code', c.length)); }
     if (m[1] === '0') return Promise.resolve(new TextDecoder().decode(bytes));
-    return gz(bytes, false).then(function (b) { return new TextDecoder().decode(b); }, function (e) { throw e && e.kind === 'nogz' ? e : bad('code'); });
+    return gz(bytes, false).then(function (b) { return new TextDecoder().decode(b); }, function (e) { throw e && e.kind === 'nogz' ? e : bad('code', c.length); });
   }
   /* Un fichier peut avoir été modifié à la main : on reconstruit un document propre (identifiants plausibles, valeurs bien formées). */
   function safeKeys(src, ok) {
@@ -975,13 +993,13 @@
     return { v: 3, seen: safeKeys(d.seen, okEntry), sessions: (Array.isArray(d.sessions) ? d.sessions : []).filter(okSession), rev: safeKeys(d.rev, okRev), fav: safeKeys(d.fav, okFav), last: safeKeys(d.last, okLast), days: pick(d.days, okDay) };
   }
   function parseBackup(text) {
-    text = String(text || '').trim();
+    text = clean(text);
     if (!text) return Promise.reject(bad('vide'));
-    var compact = text.replace(/\s+/g, '');
-    return (/^CG[01]:/.test(compact) ? decodeCode(compact) : Promise.resolve(text)).then(function (t) {
-      var o, d;
-      try { o = JSON.parse(t); } catch (e) { throw bad('json'); }
-      if (!o || typeof o !== 'object' || Array.isArray(o)) throw bad('json');
+    var compact = text.replace(/\s+/g, ''), isCode = /^CG[01]:/.test(compact);
+    return (isCode ? decodeCode(compact) : Promise.resolve(text)).then(function (t) {
+      var o, d, shown = isCode ? '' : text;
+      try { o = JSON.parse(t); } catch (e) { throw bad('json', shown); }
+      if (!o || typeof o !== 'object' || Array.isArray(o)) throw bad('json', shown);
       if (o.app !== undefined && o.app !== FORMAT) throw bad('app');
       d = o.app === FORMAT ? o.data : o;   // une sauvegarde complète, ou directement un document de progression
       if (!d || typeof d !== 'object' || !d.seen || typeof d.seen !== 'object' || Array.isArray(d.seen)) throw bad('forme');
@@ -998,7 +1016,18 @@
     lecture: 'Impossible de lire ce fichier.',
     echec: 'L’importation a échoué.'
   };
-  function errMsg(e) { return ERR[e && e.kind] || ERR.echec; }
+  function errMsg(e) {
+    var m = ERR[e && e.kind] || ERR.echec, h;
+    if (e && e.kind === 'json' && e.info && (h = headOf(e.info))) m = m.slice(0, -1) + ' (il commence par « ' + h + ' »). Un code valide commence par « CG1: ».';
+    else if (e && e.kind === 'code' && e.info) m += ' Code reçu : ' + sizeKo(e.info) + '.';
+    return m;
+  }
+  function codeHint() {   // dès le collage : dit ce qui est arrivé, avant même de toucher « Importer le code »
+    var p = peek(el['sv-code'].value);
+    if (!p) say('sv-m2');
+    else if (p.kind === 'other') say('sv-m2', 'Ce texte ne ressemble pas à un code : il commence par « ' + p.head + ' ». Un code commence par « CG1: ».', 'bad');
+    else say('sv-m2', (p.kind === 'code' ? 'Code reconnu' : 'Sauvegarde reconnue') + ' (' + sizeKo(p.size) + '). Touche « Importer le code ».');
+  }
   function countsNow() { return { q: Object.keys(S.seen).length, s: S.sessions.length, f: favList().length, p: totals().p }; }
   function importDoc(d) {
     var a = countsNow(), changed = mergeRemote(d), b = countsNow();
@@ -1055,7 +1084,7 @@
   }
   function legacyCopy(t) {
     var ta = document.createElement('textarea'), ok = false;
-    ta.value = t; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;';
+    ta.value = t; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px;';
     document.body.appendChild(ta); ta.focus(); ta.select();
     try { ta.setSelectionRange(0, t.length); ok = document.execCommand('copy'); } catch (e) {}
     document.body.removeChild(ta);
@@ -1065,10 +1094,16 @@
     try { if (window.navigator.clipboard && window.navigator.clipboard.writeText) return window.navigator.clipboard.writeText(t).then(function () { return true; }, function () { return legacyCopy(t); }); } catch (e) {}
     return Promise.resolve(legacyCopy(t));
   }
+  function framed() { return !OFFLINE && !!(window.claude && window.claude.use); }   // page publiée comme artefact : le presse-papiers n'y est pas toujours fiable
+  function showOut(code) { el['sv-out'].value = code; el['sv-out'].hidden = false; el['sv-out'].focus(); el['sv-out'].select(); }
   function finishCopy(code) {
     return copyNow(code).then(function (ok) {
-      if (ok) { meta.exp = Date.now(); saveMeta(); say('sv-m1', 'Code copié. Colle-le dans l’autre version, dans « Restaurer ou fusionner ».', 'good'); paintSync(); }
-      else { el['sv-out'].value = code; el['sv-out'].hidden = false; el['sv-out'].focus(); el['sv-out'].select(); say('sv-m1', 'Copie automatique impossible : sélectionne le code ci-dessous et copie-le.'); }
+      if (ok) {
+        meta.exp = Date.now(); saveMeta();
+        say('sv-m1', 'Code copié (' + sizeKo(code.length) + '). Colle-le dans l’autre version, dans « Restaurer ou fusionner ».' + (framed() ? ' Si le collage ne donne rien, copie-le à la main depuis la zone ci-dessous.' : ''), 'good');
+        if (framed()) showOut(code);
+        paintSync();
+      } else { showOut(code); say('sv-m1', 'Copie automatique impossible : sélectionne le code ci-dessous et copie-le.'); }
     });
   }
   function onCopy() {
@@ -1090,9 +1125,8 @@
     return dlp;
   }
   function saveFile(name, data) {   // 'saved' (confirmé), 'sent' (téléchargement lancé), 'declined', 'unavailable'
-    var framed = !OFFLINE && !!(window.claude && window.claude.use);
     return getDl().then(function (dl) {
-      if (!dl) return framed ? 'unavailable' : viaLink(name, data);   // dans l'artefact, un lien « download » ne fait rien : seule la capacité enregistre
+      if (!dl) return framed() ? 'unavailable' : viaLink(name, data);   // dans l'artefact, un lien « download » ne fait rien : seule la capacité enregistre
       try { return dl.save({ filename: name, data: data }).then(function () { return 'saved'; }, function (e) { return e && e.code === 'declined' ? 'declined' : 'unavailable'; }); }
       catch (e) { return 'unavailable'; }
     });
@@ -1169,7 +1203,7 @@
     var n = el.note, t = el['note-t'], b = el['note-b'], s;
     if (!PWA) { n.hidden = true; return; }
     if (up.ready) {
-      t.textContent = nb('Mise à jour prête : de nouvelles questions t’attendent.');
+      t.textContent = nb('Une mise à jour est prête.');
       b.textContent = 'Relancer'; b.dataset.act = 'reload'; n.hidden = false;
     } else if (isIOS() && !standalone() && !hintSeen()) {
       t.textContent = nb('Pour jouer sans connexion, installe l’app : touche ');
@@ -2098,7 +2132,7 @@
   el['sv-copy'].addEventListener('click', onCopy);
   el['sv-pick'].addEventListener('click', function () { el['sv-file'].click(); });
   el['sv-file'].addEventListener('change', onFile);
-  el['sv-code'].addEventListener('input', function () { el['sv-import'].disabled = !el['sv-code'].value.trim(); });
+  el['sv-code'].addEventListener('input', function () { el['sv-import'].disabled = !el['sv-code'].value.trim(); codeHint(); });
   el['sv-import'].addEventListener('click', function () { runImport(el['sv-code'].value); });
   el['sv-get'].addEventListener('click', onGet);
   el['sv-upd'].addEventListener('click', onUpdate);
