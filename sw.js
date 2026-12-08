@@ -2,7 +2,7 @@
    Garde l'application en cache pour qu'elle s'ouvre sans réseau. VERSION change à chaque fabrication (elle dépend du contenu) :
    le navigateur voit alors un nouveau sw.js, télécharge la nouvelle version en arrière-plan, la fait prendre la main, et la page propose de relancer.
    La progression de jeu n'est pas ici : elle est dans le localStorage de la page, que ce fichier ne touche jamais. */
-var VERSION = '2026-12-07.d1bbc4c89c';
+var VERSION = '2026-12-08.c532d90063';
 var CACHE = 'culture-g-' + VERSION;
 var FILES = ['index.html', 'manifest.json', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
