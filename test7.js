@@ -315,7 +315,7 @@ const ses = (list) => list.map(([m, p, extra], n) => Object.assign({ i: 's' + n,
     const A = await mk(); const p = A.page;
     check(await p.isVisible('#bank-open') && (await T(p, '#bank-open .r-name')) === 'Banque de questions', 'accueil : rubrique « Banque de questions »');
     await p.click('#bank-open');
-    check(await p.isVisible('#bkv') && !(await p.isVisible('#home')) && (await T(p, '#back')) === '‹ Accueil' && (await T(p, '#bk-t')) === '1 100 questions', 'banque : écran ouvert, 1 100 questions : ' + (await T(p, '#bk-t')));
+    check(await p.isVisible('#bkv') && !(await p.isVisible('#home')) && (await T(p, '#back')) === '‹ Accueil' && (await T(p, '#bk-t')) === '1 300 questions', 'banque : écran ouvert, 1 300 questions : ' + (await T(p, '#bk-t')));
     const data = await p.evaluate(() => {
       const out = []; let cat = null;
       [...document.querySelectorAll('#bk-list > *')].forEach((k) => {
@@ -324,7 +324,7 @@ const ses = (list) => list.map(([m, p, extra], n) => Object.assign({ i: 's' + n,
       });
       return out;
     });
-    check(data.length === 1100 && new Set(data.map((d) => d.id)).size === 1100, 'banque : 1 100 lignes, toutes différentes');
+    check(data.length === 1300 && new Set(data.map((d) => d.id)).size === 1300, 'banque : 1 300 lignes, toutes différentes');
     const cnt = {}; bank.forEach((r) => { cnt[r[0]] = (cnt[r[0]] || 0) + 1; });
     check(CATS.every((c) => data.filter((d) => d.cat === c).length === cnt[c]) && JSON.stringify([...new Set(data.map((d) => d.cat))]) === JSON.stringify(CATS), 'banque : un groupe par thème, dans l’ordre, avec le bon nombre de questions');
     let sorted = true; CATS.forEach((c) => { const ls = data.filter((d) => d.cat === c).map((d) => d.l); const rk = ls.map((l) => ['Facile', 'Moyen', 'Difficile'].indexOf(l)); sorted = sorted && rk.every((x, i) => i === 0 || x >= rk[i - 1]); });
@@ -384,7 +384,7 @@ const ses = (list) => list.map(([m, p, extra], n) => Object.assign({ i: 's' + n,
     await p.fill('#bk-q', 'zzzzqx'); await p.clock.runFor(300);
     check((await vis()) === 0 && (await T(p, '#bk-t')) === 'Aucune question' && await p.isVisible('#bk-e'), 'recherche sans résultat : « Aucune question » et message');
     await p.fill('#bk-q', ''); await p.clock.runFor(300);
-    check((await vis()) === 1100 && !(await p.isVisible('#bk-e')), 'recherche effacée : les 1 100 questions reviennent');
+    check((await vis()) === 1300 && !(await p.isVisible('#bk-e')), 'recherche effacée : les 1 300 questions reviennent');
     // filtres
     await p.selectOption('#bk-cat', 'Sport');
     check((await vis()) === cnt.Sport && (await T(p, '#bk-t')) === cnt.Sport + ' questions' && (await hiddenHeads()) === 1, `filtre thème Sport : ${cnt.Sport} questions : ` + (await T(p, '#bk-t')));
@@ -394,7 +394,7 @@ const ses = (list) => list.map(([m, p, extra], n) => Object.assign({ i: 's' + n,
     await p.fill('#bk-q', 'jeux'); await p.clock.runFor(300);
     check((await vis()) === nmatch('jeux', 'Sport', 3), 'filtres + recherche combinés : ' + (await vis()) + ' / ' + nmatch('jeux', 'Sport', 3));
     await p.fill('#bk-q', ''); await p.clock.runFor(300); await p.selectOption('#bk-cat', ''); await p.selectOption('#bk-lvl', '');
-    check((await vis()) === 1100, 'filtres retirés : 1 100 questions');
+    check((await vis()) === 1300, 'filtres retirés : 1 300 questions');
     // une question ouverte puis masquée par un filtre se referme
     await p.locator('#bk-list details.brow:not([hidden])').first().locator('summary').click();
     await p.selectOption('#bk-cat', 'Technologie');
@@ -414,7 +414,7 @@ const ses = (list) => list.map(([m, p, extra], n) => Object.assign({ i: 's' + n,
     await p.click('#back');
     check(await p.isVisible('#home') && !(await p.isVisible('#bkv')), 'banque : retour à l’accueil');
     await p.click('#bank-open');
-    check((await vis()) === 1100 && (await p.inputValue('#bk-q')) === '', 'banque : rouverte, elle est dans son état d’origine (filtres retirés)');
+    check((await vis()) === 1300 && (await p.inputValue('#bk-q')) === '', 'banque : rouverte, elle est dans son état d’origine (filtres retirés)');
     check(await overflow(p), 'banque : pas de défilement horizontal');
     errorsAll.push(...A.errors); await A.ctx.close();
 
@@ -429,7 +429,7 @@ const ses = (list) => list.map(([m, p, extra], n) => Object.assign({ i: 's' + n,
       check(await overflow(pb) && clipped === 0 && outside === 0, `banque (${dark ? 'sombre' : 'clair'} ${w} px) : rien ne dépasse, aucune question coupée (${clipped} coupée, ${outside} hors écran)`);
       errorsAll.push(...B.errors); await B.ctx.close();
     }
-    // temps d’ouverture réel de la banque (1 100 lignes)
+    // temps d’ouverture réel de la banque (1 300 lignes)
     const R = await mk({ realClock: true }); const pr = R.page;
     const ms = await pr.evaluate(async () => { const t = performance.now(); document.getElementById('bank-open').click(); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); return performance.now() - t; });
     check(ms < 1500, 'banque : ouverture en ' + Math.round(ms) + ' ms');

@@ -2028,7 +2028,7 @@
     var say = avgLine(el.pavg, culture(), c0, 'Moyenne générale');
     drawPic(item.vis);
     el.why.textContent = '';
-    var lead = right ? '' : nb('Réponse : ' + item.ok + '. ');
+    var lead = right ? '' : nb('Réponse : ' + item.ok + (/[.!?…]$/.test(item.ok) ? ' ' : '. '));
     if (lead) { var bb = document.createElement('b'); bb.textContent = lead; el.why.appendChild(bb); }
     el.why.appendChild(document.createTextNode(nb(item.why)));
     el.star.dataset.star = item.id; paintStar(el.star, isFav(item.id));

@@ -125,7 +125,7 @@ const fakeClip = (mode) => `
     check((await T(page, '#sv-t')) === 'Version hors ligne' && (await T(page, '#sv-d')).startsWith('Tout fonctionne sans connexion'), 'écran : état « Version hors ligne » : « ' + (await T(page, '#sv-d')) + ' »');
     check(!(await vis(page, '#sv-app-on')) && (await vis(page, '#sv-app-off')) && !(await vis(page, '#sv-get')), 'écran : pas de téléchargement du fichier, seulement « Nouvelles questions »');
     check((await page.getAttribute('#sv-link', 'href')) === ONLINE_URL && (await page.getAttribute('#sv-link', 'target')) === '_blank' && (await page.getAttribute('#sv-link', 'rel')) === 'noopener', 'écran : lien « Ouvrir la version en ligne » (nouvel onglet)');
-    check((await T(page, '#sv-ver')).startsWith('Version du ') && /1\s?100 questions\.$/.test(await T(page, '#sv-ver')), 'écran : date de version et nombre de questions : « ' + (await T(page, '#sv-ver')) + ' »');
+    check((await T(page, '#sv-ver')).startsWith('Version du ') && /1\s?300 questions\.$/.test(await T(page, '#sv-ver')), 'écran : date de version et nombre de questions : « ' + (await T(page, '#sv-ver')) + ' »');
     check((await T(page, '#sv-last')) === 'Pas encore de sauvegarde sur cet appareil.', 'écran : « Pas encore de sauvegarde »');
     check(!(await vis(page, '#sv-warn')), 'écran : pas d’avertissement de stockage');
     check(await page.$eval('#sv-import', (b) => b.disabled), 'écran : « Importer le code » désactivé tant que rien n’est collé');
